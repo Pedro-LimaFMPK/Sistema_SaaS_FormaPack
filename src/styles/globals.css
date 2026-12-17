@@ -1,0 +1,427 @@
+/*
+ * Sistema Interno Formapack — estilos globais.
+ * 1) Tailwind 4  2) tokens do design system (cópia de design-system/tokens.css, com .dark)
+ * 3) exposição dos tokens no @theme inline  4) base, utilitários de tipografia e barra de rolagem.
+ * Nenhum valor de cor, fonte, raio ou espaço fora dos tokens (docs/10-design-system.md).
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource/arimo/400.css";
+@import "@fontsource/arimo/700.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- 2) Tokens (gerado de design-system/tokens.css; não editar à mão) ---------- */
+/* Formapack — generated from tokens.json */
+:root,
+.light {
+  --marca-laranja: #f36218; /* Laranja exato da logo (#F36218). Símbolo, destaques de marca, ícones e texto ≥24px. Não use em texto pequeno sobre branco (3,2:1). */
+  --marca-verde: #176042; /* Verde exato da logo (#176042). Fundos de marca, cabeçalho de login e materiais impressos. No tema escuro use `primary`, não este. */
+  --marca-cinza: #656262; /* Cinza exato da tagline "Premium Packaging" (#656262). Textos de apoio sobre branco (6,0:1). Só em fundos claros: no tema escuro fica em 3,1:1, use `muted-foreground`. */
+  --background: #ffffff; /* Fundo da página (escritório). No chão de fábrica também: o claro é o padrão. */
+  --foreground: #031027; /* Texto principal (#031027, azul-marinho quase preto, no tema claro) sobre `background`, `card` e `muted` nos dois temas. */
+  --card: #ffffff; /* Cartões, painéis, tabelas. */
+  --card-foreground: #031027; /* Texto sobre `card`. */
+  --popover: #ffffff; /* Menus, popovers, diálogos. */
+  --popover-foreground: #031027; /* Texto sobre `popover`. */
+  --muted: #f2f1f1; /* Fundos secundários: cabeçalho de tabela, área de filtros, linha zebrada. */
+  --muted-foreground: #656262; /* Texto de apoio (legendas, metadados) sobre `background`, `card` e `muted`. */
+  --sidebar: #002415; /* Fundo da barra lateral de navegação. */
+  --sidebar-foreground: #e4f0e9; /* Itens de menu sobre `sidebar`. */
+  --sidebar-accent: #094c32; /* Item de menu ativo ou em hover sobre `sidebar`. */
+  --sidebar-accent-foreground: #ffffff; /* Texto do item ativo sobre `sidebar-accent`. */
+  --primary: #176042; /* Ação principal (Salvar, Confirmar, Iniciar produção). Uma por tela. Verde da marca no claro. */
+  --primary-foreground: #ffffff; /* Texto e ícone sobre `primary`. */
+  --primary-hover: #094c32; /* `primary` em hover/pressionado. */
+  --secondary: #e4f0e9; /* Ação secundária com peso: filtros ativos, botão "Duplicar". */
+  --secondary-foreground: #094c32; /* Texto sobre `secondary`. */
+  --accent: #fee7df; /* Destaque laranja suave: item selecionado, linha em foco, novidade. */
+  --accent-foreground: #83340f; /* Texto sobre `accent`. */
+  --destaque: #c54a04; /* Botão laranja de chamada (ex.: "Novo orçamento", "Ler QR Code"). Laranja da marca escurecido (#C54A04) para passar 4,5:1 com texto branco. */
+  --destaque-foreground: #ffffff; /* Texto e ícone sobre `destaque`. */
+  --destructive: #b42318; /* Excluir, cancelar O.S., erros de formulário. */
+  --destructive-foreground: #ffffff; /* Texto sobre `destructive`. */
+  --border: #e5e4e4; /* Bordas de cartões, divisores, tabelas. */
+  --input: #888585; /* Borda de campos de formulário (3:1 sobre `background`). */
+  --ring: #f36218; /* Anel de foco: 2px sólido com 2px de folga na cor do fundo. Laranja da marca em todos os temas. */
+  --scrollbar-track: #f2f1f1; /* Trilho da barra de rolagem em páginas, cartões, tabelas e menus. */
+  --scrollbar-thumb: #888585; /* Alça da barra de rolagem sobre `scrollbar-track` (≥3:1 nos dois temas). */
+  --scrollbar-thumb-hover: #656262; /* Alça da barra de rolagem em hover ou sendo arrastada. */
+  --scrollbar-sidebar-thumb: #447a60; /* Alça da barra de rolagem dentro da `sidebar`; o trilho é a própria `sidebar`. */
+  --status-aguardando: #656262; /* O.S. aguardando: barra do Gantt, ponto de status. */
+  --status-aguardando-bg: #f2f1f1; /* Fundo do selo "Aguardando". */
+  --status-aguardando-fg: #4f4c4c; /* Texto do selo "Aguardando" sobre `status-aguardando-bg`. */
+  --status-on: #ffffff; /* Texto e ícone sobre as barras sólidas de status (aguardando, produção, parada, concluída). Para setup use `status-setup-on`. */
+  --status-setup: #b7791f; /* Em setup / preparação de máquina: barra do Gantt. */
+  --status-setup-on: #2a1c00; /* Texto sobre `status-setup`. */
+  --status-setup-bg: #fdf3d8; /* Fundo do selo "Em setup". */
+  --status-setup-fg: #7a4e00; /* Texto do selo "Em setup". */
+  --status-producao: #1d5fb0; /* Em produção: barra do Gantt, ponto de status. */
+  --status-producao-bg: #e8f0fb; /* Fundo do selo "Em produção". */
+  --status-producao-fg: #174a8a; /* Texto do selo "Em produção". */
+  --status-parada: #b42318; /* Parada / ocorrência registrada no apontamento. */
+  --status-parada-bg: #fdecea; /* Fundo do selo "Parada". */
+  --status-parada-fg: #912018; /* Texto do selo "Parada". */
+  --status-concluida: #176042; /* Concluída: barra do Gantt, ponto de status. */
+  --status-concluida-bg: #e4f0e9; /* Fundo do selo "Concluída". */
+  --status-concluida-fg: #094c32; /* Texto do selo "Concluída". */
+  --chart-1: #176042; /* Série 1 de gráficos (métricas). */
+  --chart-2: #f36218; /* Série 2. */
+  --chart-3: #1d5fb0; /* Série 3. */
+  --chart-4: #888585; /* Série 4. */
+  --chart-5: #b7791f; /* Série 5. */
+  --laranja-50: #fef4f0; /* Escala do laranja da marca (500 = exato). Primitiva: prefira os tokens semânticos. */
+  --laranja-100: #fee7df; /* Escala do laranja da marca (500 = exato). */
+  --laranja-200: #ffccb8; /* Escala do laranja da marca (500 = exato). */
+  --laranja-300: #ffab8a; /* Escala do laranja da marca (500 = exato). */
+  --laranja-400: #ff8554; /* Escala do laranja da marca (500 = exato). */
+  --laranja-500: #f36218; /* Escala do laranja da marca (500 = exato). */
+  --laranja-600: #c95115; /* Escala do laranja da marca (500 = exato). */
+  --laranja-700: #a44212; /* Escala do laranja da marca (500 = exato). */
+  --laranja-800: #83340f; /* Escala do laranja da marca (500 = exato). */
+  --laranja-900: #65280c; /* Escala do laranja da marca (500 = exato). */
+  --laranja-950: #411907; /* Escala do laranja da marca (500 = exato). */
+  --verde-50: #f0f9f4; /* Escala do verde da marca (700 = exato). Primitiva: prefira os tokens semânticos. */
+  --verde-100: #e4f0e9; /* Escala do verde da marca (700 = exato). */
+  --verde-200: #ccded4; /* Escala do verde da marca (700 = exato). */
+  --verde-300: #aec8ba; /* Escala do verde da marca (700 = exato). */
+  --verde-400: #8bae9b; /* Escala do verde da marca (700 = exato). */
+  --verde-500: #69957e; /* Escala do verde da marca (700 = exato). */
+  --verde-600: #447a60; /* Escala do verde da marca (700 = exato). */
+  --verde-700: #176042; /* Escala do verde da marca (700 = exato). */
+  --verde-800: #094c32; /* Escala do verde da marca (700 = exato). */
+  --verde-900: #003823; /* Escala do verde da marca (700 = exato). */
+  --verde-950: #002415; /* Escala do verde da marca (700 = exato). */
+  --cinza-50: #fbfafa; /* Escala neutra quente da tagline (600 = exato). Primitiva: prefira os tokens semânticos. */
+  --cinza-100: #f2f1f1; /* Escala neutra quente da tagline (600 = exato). */
+  --cinza-200: #e5e4e4; /* Escala neutra quente da tagline (600 = exato). */
+  --cinza-300: #d2d0d0; /* Escala neutra quente da tagline (600 = exato). */
+  --cinza-400: #b2b0b0; /* Escala neutra quente da tagline (600 = exato). */
+  --cinza-500: #888585; /* Escala neutra quente da tagline (600 = exato). */
+  --cinza-600: #656262; /* Escala neutra quente da tagline (600 = exato). */
+  --cinza-700: #4f4c4c; /* Escala neutra quente da tagline (600 = exato). */
+  --cinza-800: #373535; /* Escala neutra quente da tagline (600 = exato). */
+  --cinza-900: #232121; /* Escala neutra quente da tagline (600 = exato). */
+  --cinza-950: #121111; /* Escala neutra quente da tagline (600 = exato). */
+  --shadow-sm: 0 1px 2px rgba(35, 33, 33, 0.08); /* Cartões em repouso (opcional: prefira `border`). */
+  --shadow-md: 0 4px 12px rgba(35, 33, 33, 0.1); /* Menus, popovers, cartão arrastado no Gantt. */
+  --shadow-lg: 0 12px 32px rgba(35, 33, 33, 0.16); /* Diálogos e o painel de apontamento sobreposto. */
+}
+.dark {
+  --background: #121111;
+  --foreground: #fbfafa;
+  --card: #1b1a1a;
+  --card-foreground: #fbfafa;
+  --popover: #232121;
+  --popover-foreground: #fbfafa;
+  --muted: #262424;
+  --muted-foreground: #b2b0b0;
+  --sidebar: #0f0e0e;
+  --sidebar-foreground: #e5e4e4;
+  --sidebar-accent: #262424;
+  --primary: #8bae9b;
+  --primary-foreground: #002415;
+  --primary-hover: #aec8ba;
+  --secondary: #24312b;
+  --secondary-foreground: #ccded4;
+  --accent: #3a2417;
+  --accent-foreground: #ffab8a;
+  --destaque: #ff8554;
+  --destaque-foreground: #411907;
+  --destructive: #f97066;
+  --destructive-foreground: #2b0805;
+  --border: #353232;
+  --input: #656262;
+  --ring: #ff8554;
+  --scrollbar-track: #1b1a1a;
+  --scrollbar-thumb: #888585;
+  --scrollbar-thumb-hover: #b2b0b0;
+  --scrollbar-sidebar-thumb: #888585;
+  --status-aguardando: #b2b0b0;
+  --status-aguardando-bg: #2a2828;
+  --status-aguardando-fg: #e5e4e4;
+  --status-on: #121111;
+  --status-setup: #f0b54a;
+  --status-setup-bg: #33270d;
+  --status-setup-fg: #f6cf7d;
+  --status-producao: #6ea8f2;
+  --status-producao-bg: #152437;
+  --status-producao-fg: #a9cdf8;
+  --status-parada: #f97066;
+  --status-parada-bg: #3a1512;
+  --status-parada-fg: #fdb0aa;
+  --status-concluida: #8bae9b;
+  --status-concluida-bg: #1b2a23;
+  --status-concluida-fg: #ccded4;
+  --chart-1: #8bae9b;
+  --chart-2: #ff8554;
+  --chart-3: #6ea8f2;
+  --chart-4: #b2b0b0;
+  --chart-5: #f0b54a;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+:root {
+  --space-0: 0px; /* Sem espaço. */
+  --space-1: 4px; /* Ícone ↔ texto; gap mínimo. */
+  --space-2: 8px; /* Gap entre itens de um grupo (selos, botões). */
+  --space-3: 12px; /* Padding vertical de campos; gap de formulário compacto. */
+  --space-4: 16px; /* Padding de cartão; gap padrão entre campos. */
+  --space-5: 20px; /* Gap entre grupos de campos. */
+  --space-6: 24px; /* Padding de seção, margem do conteúdo da página. */
+  --space-8: 32px; /* Separação entre seções. */
+  --space-10: 40px; /* Margem de página em telas largas. */
+  --space-12: 48px; /* Respiro de blocos grandes; gap no terminal de chão de fábrica. */
+  --space-16: 64px; /* Topo de páginas vazias, capa. */
+  --radius-none: 15px; /* Tabelas, barras do Gantt encostadas, faixas. */
+  --radius-sm: 15px; /* Selos de status, checkboxes, tags, barras do Gantt. */
+  --radius-md: 15px; /* Botões, campos, cartões. Padrão. */
+  --radius-lg: 15px; /* Diálogos, painéis do terminal de chão de fábrica. */
+  --radius-full: 9999px; /* Pontos de status, círculo do `BotaoSimbolo` e alça da barra de rolagem. */
+  --alvo-toque: 40px; /* Altura mínima de botões e campos no escritório (mouse + toque). */
+  --alvo-toque-chao: 72px; /* Altura mínima de botões no terminal de chão de fábrica (toque com luva). */
+  --icone-sm: 16px; /* Ícone em texto `small`/`body`. */
+  --icone-md: 20px; /* Ícone em botões e menus. */
+  --icone-chao: 32px; /* Ícone em botões do chão de fábrica. */
+  --linha-tabela: 44px; /* Altura da linha de tabela densa (PCP, listas de O.S.). */
+  --sidebar-largura: 248px; /* Largura da barra lateral aberta. */
+  --barra-rolagem: 8px; /* Espessura da barra de rolagem (alça com 2px de folga para o trilho). */
+  --font-sans: Helvetica, "Helvetica Neue", Arimo, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  --text-display: 700 40px/44px var(--font-sans); /* Número de destaque em dashboards (KPI principal). */
+  --text-h1: 700 32px/38px var(--font-sans); /* Título da página: um por tela. */
+  --text-h2: 700 24px/30px var(--font-sans); /* Título de seção ou de cartão grande. */
+  --text-h3: 700 19px/26px var(--font-sans); /* Título de cartão, cabeçalho de diálogo. */
+  --text-body-lg: 400 17px/26px var(--font-sans); /* Texto de leitura longa, descrições de produto. */
+  --text-body: 400 15px/22px var(--font-sans); /* Texto padrão da interface: formulários, tabelas, listas. */
+  --text-small: 400 13px/18px var(--font-sans); /* Metadados, ajuda de campo, rodapé de tabela. */
+  --text-rotulo: 400 12px/16px var(--font-sans); /* Rótulo em MAIÚSCULAS: cabeçalho de tabela, nome de campo, selos. Sempre com espaçamento. */
+  --text-codigo: 400 14px/20px var(--font-mono); /* Códigos: número de O.S., SKU, lote. Números tabulares. */
+  --text-chao-numero: 700 64px/68px var(--font-sans); /* Número da O.S. no terminal de apontamento: legível a 2 m. */
+  --text-chao-titulo: 700 32px/38px var(--font-sans); /* Nome do setor / da etapa no terminal. */
+  --text-chao-corpo: 400 22px/30px var(--font-sans); /* Instruções e dados da O.S. no terminal. */
+  --text-chao-botao: 700 24px/28px var(--font-sans); /* Rótulo de botão grande no terminal, em Helvetica Bold. */
+}
+
+/* ---------- 3) Tokens expostos ao Tailwind ---------- */
+/* Remove as escalas padrão do Tailwind: só os tokens do design system existem como classes. */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+}
+
+@theme inline {
+  --spacing: var(--space-1);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destaque: var(--destaque);
+  --color-destaque-foreground: var(--destaque-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-marca-laranja: var(--marca-laranja);
+  --color-marca-verde: var(--marca-verde);
+  --color-marca-cinza: var(--marca-cinza);
+  --color-status-on: var(--status-on);
+  --color-status-aguardando: var(--status-aguardando);
+  --color-status-aguardando-bg: var(--status-aguardando-bg);
+  --color-status-aguardando-fg: var(--status-aguardando-fg);
+  --color-status-setup: var(--status-setup);
+  --color-status-setup-on: var(--status-setup-on);
+  --color-status-setup-bg: var(--status-setup-bg);
+  --color-status-setup-fg: var(--status-setup-fg);
+  --color-status-producao: var(--status-producao);
+  --color-status-producao-bg: var(--status-producao-bg);
+  --color-status-producao-fg: var(--status-producao-fg);
+  --color-status-parada: var(--status-parada);
+  --color-status-parada-bg: var(--status-parada-bg);
+  --color-status-parada-fg: var(--status-parada-fg);
+  --color-status-concluida: var(--status-concluida);
+  --color-status-concluida-bg: var(--status-concluida-bg);
+  --color-status-concluida-fg: var(--status-concluida-fg);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --radius-none: var(--radius-none);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-full: var(--radius-full);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  --spacing-alvo-toque: var(--alvo-toque);
+  --spacing-alvo-toque-chao: var(--alvo-toque-chao);
+  --spacing-icone-sm: var(--icone-sm);
+  --spacing-icone-md: var(--icone-md);
+  --spacing-icone-chao: var(--icone-chao);
+  --spacing-linha-tabela: var(--linha-tabela);
+  --spacing-sidebar: var(--sidebar-largura);
+  --spacing-barra-rolagem: var(--barra-rolagem);
+  --spacing-simbolo: calc(var(--alvo-toque-chao) + var(--space-6));
+}
+
+/* ---------- 4) Base ---------- */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    font: var(--text-body);
+    background: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--background),
+      0 0 0 4px var(--ring);
+  }
+}
+
+/* Tipografia: um utilitário por estilo do design system (seção 4 de docs/10-design-system.md). */
+@utility texto-display {
+  font: var(--text-display);
+  font-variant-numeric: tabular-nums;
+}
+@utility texto-h1 {
+  font: var(--text-h1);
+}
+@utility texto-h2 {
+  font: var(--text-h2);
+}
+@utility texto-h3 {
+  font: var(--text-h3);
+}
+@utility texto-body-lg {
+  font: var(--text-body-lg);
+}
+@utility texto-body {
+  font: var(--text-body);
+}
+@utility texto-small {
+  font: var(--text-small);
+}
+@utility texto-rotulo {
+  font: var(--text-rotulo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility texto-codigo {
+  font: var(--text-codigo);
+  font-variant-numeric: tabular-nums;
+}
+@utility texto-chao-numero {
+  font: var(--text-chao-numero);
+  font-variant-numeric: tabular-nums;
+}
+@utility texto-chao-titulo {
+  font: var(--text-chao-titulo);
+}
+@utility texto-chao-corpo {
+  font: var(--text-chao-corpo);
+  font-variant-numeric: tabular-nums;
+}
+@utility texto-chao-botao {
+  font: var(--text-chao-botao);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Barra de rolagem (D-017) */
+::-webkit-scrollbar {
+  width: var(--barra-rolagem);
+  height: var(--barra-rolagem);
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background: var(--scrollbar-thumb-hover);
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+.rolagem-sidebar::-webkit-scrollbar-track,
+.rolagem-sidebar::-webkit-scrollbar-corner {
+  background: var(--sidebar);
+}
+.rolagem-sidebar::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-sidebar-thumb);
+  border-color: var(--sidebar);
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+  .rolagem-sidebar {
+    scrollbar-color: var(--scrollbar-sidebar-thumb) var(--sidebar);
+  }
+}
+
+/* Rótulo do BotaoSimbolo: valores de design-system/components/bundle.css (.fp-simbolo-rotulo). */
+@utility texto-simbolo-rotulo {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 22px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Foco do BotaoSimbolo (bundle.css: 3px de folga + 3px de anel). */
+@utility foco-simbolo {
+  :where(.group):focus-visible & {
+    box-shadow:
+      0 0 0 3px var(--background),
+      0 0 0 6px var(--ring);
+  }
+}
