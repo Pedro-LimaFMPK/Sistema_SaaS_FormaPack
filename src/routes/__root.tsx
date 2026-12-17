@@ -54,7 +54,18 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider delayDuration={300}>
         <Outlet />
-        <Toaster position="top-right" />
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            unstyled: true,
+            classNames: {
+              toast:
+                "flex w-full items-center gap-3 rounded-md border border-border bg-popover p-4 texto-body text-popover-foreground shadow-md",
+              actionButton:
+                "ml-auto min-h-8 cursor-pointer rounded-md bg-secondary px-3 texto-small text-secondary-foreground",
+            },
+          }}
+        />
       </TooltipProvider>
     </QueryClientProvider>
   );

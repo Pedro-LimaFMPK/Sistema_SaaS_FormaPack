@@ -262,7 +262,7 @@ function lerCsv(texto: string): Linha[] {
 }
 
 async function lerTabelaPrevia(tabela: string): Promise<Linha[]> {
-  const r = await fetch(`/docs/dados/seeds/${tabela}.csv`);
+  const r = await fetch(`/__previa/seeds/${tabela}.csv`);
   if (!r.ok) throw new Error(`CSV ${tabela} não encontrado`);
   return lerCsv(await r.text());
 }

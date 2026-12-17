@@ -104,7 +104,7 @@ export function DataTable<T>({
                         className={cn(
                           "h-linha-tabela border-b border-border px-3",
                           c.numero && "text-right num",
-                          c.codigo && "texto-codigo",
+                          c.codigo && "texto-codigo whitespace-nowrap",
                         )}
                       >
                         {c.valor(l) ?? "—"}
