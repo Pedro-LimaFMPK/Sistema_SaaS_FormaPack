@@ -89,6 +89,21 @@
 **Decisão:** o sistema tem dois temas, fundo branco e fundo preto, com os mesmos tokens. O terminal de chão de fábrica usa sempre o fundo branco (proposta do design system, a validar com o Pedro na operação).
 **Motivo:** os dois temas foram apresentados lado a lado (canvas "Formapack — Programação da produção" e componente TelaPCP do design system); o fundo branco lê melhor no ambiente iluminado da fábrica.
 
+## D-019 · 17/12/2026 · Pedro
+**Decisão:** um único projeto Supabase na nuvem (região São Paulo) para o sistema. Sem Supabase local, sem Docker e sem projeto de homologação separado. O repositório local guarda os arquivos; antes de publicar qualquer versão, o Claude mostra uma prévia local para validação.
+**Substitui:** a linha "Ambientes: homologação e produção como projetos Supabase separados" do CLAUDE.md.
+**Motivo:** simplicidade de operação nesta fase.
+
+## D-020 · 17/12/2026 · Pedro
+**Decisão:** enquanto a Daniela não definir tokens próprios por módulo, as cores dos módulos usam a paleta azul-marinho, verde, branco e laranja, só com tokens existentes: Comercial `primary` (verde), Compras `destaque` (laranja), Produção `foreground` (azul-marinho), Estoque `secondary` (verde claro), Expedição `accent` (laranja claro), Financeiro/Administrativo `card` com borda `foreground` (branco), Cadastros e Configurações `muted`.
+**Substitui:** a proposta de cores por módulo do mapa (`06-mapa-modulos.md` §6, item 6: roxo, magenta, azul).
+**Motivo:** manter o sistema dentro da marca sem criar cores fora do design system.
+
+## D-021 · 17/12/2026 · Pedro
+**Decisão:** papéis base do sistema: `admin`, `gestor`, `usuario`, `operador`. Acesso aos módulos pelo modelo do S2: setores com módulos padrão e módulos liberados por usuário (que substituem os do setor). Nenhum usuário vira administrador automaticamente; o primeiro admin é definido por `npm run criar-admin`.
+**Motivo:** base técnica preparada para a D-009, que continua pendente (admin vê tudo).
+**Detalhamento:** `docs/11-plano-etapa-3.md` §5 e `supabase/migrations/20261217010000_acesso.sql`.
+
 ---
 
 ## Prompt padrão de fim de conversa

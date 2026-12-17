@@ -2,7 +2,7 @@
 
 > Fonte: "sessões_sistema.pdf", desenhado pelo Júlio César (17/12/2026), com os ajustes combinados no mesmo dia. Sugestões do Claude ainda não aprovadas estão marcadas com 💡.
 > Whiteboard do mapa: https://claude.ai/artifact/9eQqxheNUBJdzc7SSDpS42
-> Última atualização: 17/12/2026 — por Júlio César
+> Última atualização: 17/12/2026 — por Júlio César; etapa 3 (wireframe + HUB) concluída em 17/12/2026 por Pedro, com o Claude
 > Origem: 🟢 aproveitar e otimizar o que existe nos sistemas Lovable (S1 = formapackorc, S2 = controledevigencias) · 🆕 construir do zero
 
 ## 1. HUB Formapack
@@ -46,7 +46,9 @@ Dados tratados no pacote `Formapack_cadastros_mestres_v2` (ver `08-cadastros-mes
 
 **Cadastros a criar:** clichês, operadores, condições de pagamento.
 
-## 6. Próxima tarefa no Claude Code: wireframe inicial + HUB
+## 6. Etapa 3 no Claude Code: wireframe inicial + HUB — ✅ concluída (17/12/2026)
+> Implementação em `docs/11-plano-etapa-3.md`. Paletização ficou fora (decisão do Pedro); as cores dos módulos seguem a D-020.
+
 **Escopo:** estrutura navegável de telas, sem regras de negócio.
 1. Criar o repositório novo do sistema (TanStack Start + Supabase, mesma stack dos legados), com `CLAUDE.md` e `docs/` (D-003).
 2. Migração dos cadastros mestres (`schema.sql`) e carga (`seed.sql`) do pacote v2.

@@ -18,7 +18,7 @@ Idioma: interface, documentação e mensagens de commit em português do Brasil.
 - **TanStack Start** (React 19, funções de servidor), TanStack Router, React Query, Tailwind CSS 4, componentes shadcn/Radix. Mesma stack dos legados, para reaproveitar código.
 - **Supabase** (Postgres, Auth, Storage, Realtime), região São Paulo. Migrações em `supabase/migrations`, carga em `supabase/seed.sql`.
 - **Vercel** para a aplicação, funções na região São Paulo. Funções de servidor do TanStack Start rodam no Vercel; Edge Functions do Supabase só para rotinas agendadas e webhooks (D-005, em revisão).
-- Ambientes: homologação e produção como projetos Supabase separados.
+- Ambiente: um único projeto Supabase na nuvem, sem Supabase local nem homologação (D-019). Antes de publicar, mostrar prévia local (`npm run dev`) para validação.
 
 ## Interface (D-012 a D-018)
 - Seguir `docs/10-design-system.md`. Copiar `design-system/tokens.css` para o `globals.css` (trocar `[data-theme="dark"]` por `.dark`) e expor os tokens no `@theme inline` do Tailwind 4.
@@ -52,5 +52,6 @@ Idioma: interface, documentação e mensagens de commit em português do Brasil.
 HUB → Comercial · Compras · Produção · Estoque · Expedição · Financeiro/Administrativo, mais Cadastros e Configurações. Produção tem as seções: Pré-Impressão/Desenvolvimento (recebe as S.O.D. do Comercial, D-008), PCP, Almoxarifado, Qualidade, Corte/Refile, Impressão Offset, Impressão Silk (inclui verniz), Laminação, Corte e Vinco, Hotstamping, Fresa, Colagem Automática, Montagem de Caixa Rígida, Acabamento (D-010). Cada setor terá apontamento por QR Code no tablet.
 
 ## Como trabalhar
+- Comandos: `npm run dev` (prévia em http://localhost:3000), `npm run build`, `npm run typecheck`, `npm run lint`, `npm run verificar-tokens` (barra cor, fonte ou raio fixo em `src/`). Ver `README.md`.
 - Etapas pequenas e validadas: antes de codar uma etapa, mostrar o plano (pastas, rotas, tabelas) e esperar a validação do Júlio.
 - Ao concluir uma etapa, atualizar `docs/` e listar o que precisa ser registrado no Projeto.

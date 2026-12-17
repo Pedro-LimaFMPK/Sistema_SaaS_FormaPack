@@ -1,7 +1,7 @@
 # Pendências para regularizar
 
 > Lista única de tudo que depende da equipe. Responsáveis sugeridos: confirmar e ajustar. Ao resolver um item, marcar [x] e registrar a data.
-> Última atualização: 17/12/2026 — por Júlio César; seção "Design system" incluída em 17/12/2026 por Daniela Novais
+> Última atualização: 17/12/2026 — por Júlio César; seção "Design system" incluída em 17/12/2026 por Daniela Novais; seção "Sistema novo — etapa 3" incluída em 17/12/2026 por Pedro, com o Claude
 > Detalhes de cada registro: planilha `Revisao_cadastros_Formapack.xlsx` (pacote de cadastros v2).
 
 ## Segurança — urgente (sistemas em produção)
@@ -40,6 +40,15 @@
 - [ ] Validar com o Pedro o uso do fundo branco fixo nos terminais de chão de fábrica (D-018). — Daniela, Pedro
 - [ ] Comparar com o `.lovable/design-system.json` do S1 e listar o que muda na migração das telas. — Daniela, Júlio
 - [ ] Apresentar o design system à diretoria e validar. — Daniela, Giorgio
+
+## Sistema novo — etapa 3
+- [ ] Criar (ou confirmar) o projeto Supabase da nuvem, região São Paulo, e preencher `.env.local` a partir de `.env.example`. — Pedro
+- [ ] Aplicar as migrações e o seed no projeto (`npx supabase link` + `npx supabase db push --include-seed`, ou pelo conector do Supabase no Claude). — Pedro, com o Claude
+- [ ] No painel do Supabase (Authentication → Sign In / Providers), **desligar o cadastro público** (Allow new users to sign up): os usuários são convidados pelo admin. — Pedro
+- [ ] Definir o primeiro administrador: `npm run criar-admin -- email@formapack.ind.br`. — Pedro
+- [ ] Criar os setores de acesso e seus módulos padrão (exportar os do S2). — Júlio
+- [ ] Tokens próprios de cor por módulo (hoje provisórios, D-020). — Daniela
+- [ ] Status "Pausada" no terminal: hoje o Pausar volta a O.S. para "Aguardando" na simulação (ver pendência do design system). — Daniela, Pedro
 
 ## Decisões em aberto
 - [ ] Permissões por perfil (D-009). — Júlio, Giorgio

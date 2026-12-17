@@ -1,6 +1,6 @@
 # Plano da etapa 3 — wireframe inicial + HUB
 
-> Proposto pelo Claude em 17/12/2026, a pedido do Pedro. **Validado pelo Pedro em 17/12/2026**, com as respostas da seção 8.
+> Proposto pelo Claude em 17/12/2026, a pedido do Pedro. **Validado pelo Pedro em 17/12/2026**, com as respostas da seção 8. **Implementado em 17/12/2026** (seção 9).
 > Escopo: `docs/06-mapa-modulos.md` §6. Sem regras de negócio.
 
 ## 1. Ambiente encontrado
@@ -118,3 +118,13 @@ Regras de negócio, orçamento, pedidos, O.S., migração de dados dos legados a
 2. **Cores por módulo:** usar a paleta azul-marinho, verde, branco e laranja (tokens `foreground`, `primary`, `background`, `destaque` e derivados) até a Daniela definir tokens próprios.
 3. **Papéis:** `admin`, `gestor`, `usuario`, `operador` aprovados como base até a D-009.
 4. **Paletização:** fora desta etapa.
+
+## 9. Como ficou (17/12/2026)
+- **Rotas:** `/login`, `/hub`, `/$modulo/$secao` (frames), `/cadastros/$secao` (leitura), `/configuracoes/$secao` (frames), `/terminal` e `/terminal/$setor`. Paletização ficou fora.
+- **Módulos e seções:** `src/lib/modulos.ts` é a fonte única da navegação (HUB, barra lateral, frames).
+- **Acesso:** `meu_acesso()` no banco devolve papéis, setor e módulos; `useAcesso()` filtra HUB e barra lateral; telas de módulo não liberado voltam ao HUB. Quem garante o acesso é o RLS.
+- **Design system:** tokens em `src/styles/globals.css` (escalas padrão do Tailwind removidas: só existem classes dos tokens); utilitários `texto-*` para a tipografia; `npm run verificar-tokens` barra valores fixos.
+- **Modo prévia:** com `VITE_MODO_PREVIA=1` no `.env.local`, o `npm run dev` mostra as telas sem Supabase (admin fictício, cadastros lidos dos CSVs). Só existe no servidor de desenvolvimento; o build de produção não o contém (conferido).
+- **Banco:** as duas migrações e o seed foram validados num Postgres limpo (PGlite), com testes das regras de acesso (admin vê os 8 módulos; usuário vê os do setor ou a lista própria; usuário comum não consegue se dar o papel admin). Ainda **não** foram aplicados no projeto Supabase da nuvem (pendência).
+- **Verificação:** build, typecheck, lint e verificar-tokens sem erros; prévia conferida no navegador (login, HUB, módulo, cadastros, terminal; temas claro e escuro; celular).
+- **Diferença do plano:** cadastros e configurações usam a mesma rota de frame; só Cadastros tem rota própria com tabela.
