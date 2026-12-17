@@ -1,0 +1,15 @@
+slug,nome,ordem,origem
+pcp,PCP,1,mapa
+almoxarifado,Almoxarifado,2,mapa
+qualidade,Qualidade,3,mapa
+pre-impressao-desenvolvimento,Pré-Impressão / Desenvolvimento,4,mapa
+corte-refile,Corte / Refile,5,mapa
+impressao-offset,Impressão Offset,6,mapa
+impressao-silk,Impressão Silk,7,mapa
+laminacao,Laminação,9,mapa
+corte-vinco,Corte e Vinco,10,mapa
+hotstamping,Hotstamping,11,mapa
+fresa,Fresa,12,mapa (incluído em 17/12)
+colagem-automatica,Colagem Automática,13,mapa
+montagem-caixa-rigida,Montagem de Caixa Rígida,14,mapa (incluído em 17/12)
+acabamento,Acabamento,15,mapa

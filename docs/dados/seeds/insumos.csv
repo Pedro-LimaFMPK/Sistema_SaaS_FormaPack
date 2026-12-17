@@ -1,0 +1,173 @@
+id,fornecedor_id,grupo,codigo_fornecedor,nome,uso,prazo_entrega_dias,prazo_dias_uteis,condicao_pagamento,frete,ficha_tecnica_arquivo,validade_meses
+972bab1d-868d-5e7b-b56e-99dcfd874ea0,edf288d9-a510-5259-a867-7290d990d29e,Produtos Químicos Silk,59032628,"TIRA BUFFALO DUR 80 SHOR 3X50X9,5 - AM",Utilizado nas máquinas de Silk,4,True,faturado,,,36
+a6fdc6c9-7513-54cd-bee3-8a6e161dde1c,43369785-4759-549b-b808-f259e173d0ac,,,Facas de corte e vinco,Para máquina automatica e manual,3,True,a_vista,,,
+54a46bff-70e7-5386-837f-daadee5b98fc,43369785-4759-549b-b808-f259e173d0ac,,,Clichês,Para máquina automatica e manual,3,True,a_vista,,,
+5bfa1cbd-1604-571f-bd82-8b977ce68cf8,34e8bc40-11f5-5c82-8964-6229e6a8b689,Alças/Fitas,,CORDÃO P.P 4/2 BEGE ELAN - 33 CM - C/P,Para alças de sacolas / caixas,30,True,a_vista,,,
+9a44c8f3-e050-56f5-aab3-04e2b5c39e00,34e8bc40-11f5-5c82-8964-6229e6a8b689,Alças/Fitas,,,Para alças de sacolas / caixas,30,True,a_vista,,,
+6f4310b6-df66-5caa-ba92-8a3cb9865bdb,5798ffcb-abf9-5dbb-b4d5-d07a4436b7eb,Clichês,,CLICHÊS DE LATÃO E ALUMINIO,Para máquina de hot stamping,5,True,a_vista,,,
+fa1b0302-7955-5046-98f7-621c1af803d1,bb593dba-5ea3-57a5-b4e2-6fbdd1353fec,Ilhoses,,ILHOS N 51 DOURADO,Para itens da Ofner,,False,a_prazo,,ficha_tecnica_ilhos_51_boca_lisa.pdf,
+75d5435b-dbf2-5e91-b6bf-45c60aacfcd0,f9dcbdb7-2b65-581d-baeb-0d76c1f6c6a1,Tinta Offset,,41BR1495-0101 - LARANJA PANTONE 1495,Tinta para kba,4,False,a_vista,,10P033_en_RAPIDA_ECO.pdf,24
+5718ce77-54f7-5b83-b958-59962a78df2c,f9dcbdb7-2b65-581d-baeb-0d76c1f6c6a1,Tinta Offset,,41RPE250/2 - RAPIDA ECO YELLOW ( K ),Tinta para kba,4,False,a_vista,,10P033_en_RAPIDA_ECO.pdf,24
+7df9dbc1-93c0-5f42-8475-88b79ac0198a,f9dcbdb7-2b65-581d-baeb-0d76c1f6c6a1,Tinta Offset,,41RPE250/NI - RAPIDA AMARELO ( Y ),Tinta para kba,4,False,a_vista,,10P033_en_RAPIDA_ECO.pdf,24
+1030dae1-cd91-540c-bef2-eef2c7230387,f9dcbdb7-2b65-581d-baeb-0d76c1f6c6a1,Tinta Offset,,42BR036932 - ROSA PAYOT FP SOLIDEZ - CLARO,Tinta para kba,4,False,a_vista,,10P033_en_RAPIDA_ECO.pdf,24
+b7e83b15-04f5-5559-a9a8-2fb5081a09ac,f9dcbdb7-2b65-581d-baeb-0d76c1f6c6a1,Tinta Offset,,42BR036934 ROSA INTENDO PAYOT FP SOLIDEZ 7 - ESCUR,Tinta para kba,4,False,a_vista,,10P033_en_RAPIDA_ECO.pdf,24
+85c176f1-c4ae-503c-8a00-3dfaf83ea696,f9dcbdb7-2b65-581d-baeb-0d76c1f6c6a1,Tinta Offset,,42RPE250/N2 - RAPIDA ECO MAGENTA ( M ),Tinta para kba,4,False,a_vista,,10P033_en_RAPIDA_ECO.pdf,24
+b0d97270-1219-5ec3-9731-fee00d6bfdc1,f9dcbdb7-2b65-581d-baeb-0d76c1f6c6a1,Tinta Offset,,43RPE250 - RAPIDA ECO CYAN ( C ),Tinta para kba,4,False,a_vista,,10P033_en_RAPIDA_ECO.pdf,24
+6b54f60a-fd3f-5aad-91e7-2de1d980270e,f9dcbdb7-2b65-581d-baeb-0d76c1f6c6a1,Tinta Offset,,47BR0000-0101 - BRANCO TRANSPARENTE PANTONE,Tinta para kba,4,False,a_vista,,10P033_en_RAPIDA_ECO.pdf,24
+55c7708a-42cf-5326-996f-b801b900ebd9,f9dcbdb7-2b65-581d-baeb-0d76c1f6c6a1,Tinta Offset,,49RPE250 - RAPIDA ECO BLACK ( K ),Tinta para kba,4,False,a_vista,,10P033_en_RAPIDA_ECO.pdf,24
+31b48632-a6a8-57c8-9ede-0ec768843ab8,8d3d8b5c-c330-5e52-8e86-3034fecac52f,Produtos Químicos e Materiais de Limpeza Industrial KBA,00801812,FR1000 SOLVENTE LIMPEZA,Utilizado na Kba,3,True,a_vista,,1520969910_böttcherin-fr-1000.pdf,12
+6bd1ad2b-ca01-52fb-acfe-03c84cc23ea3,8d3d8b5c-c330-5e52-8e86-3034fecac52f,Produtos Químicos e Materiais de Limpeza Industrial KBA,,BOTTCHERIN TWISTER (LAVAGEM DE ROLARIA KBA )-20L,Utilizado na Kba,3,True,a_vista,,1520970588_böttcherin-twister.pdf,12
+d86dd18b-71c2-5d33-84e9-aaab0b918926,8d3d8b5c-c330-5e52-8e86-3034fecac52f,Produtos Químicos e Materiais de Limpeza Industrial KBA,,BOTTCHER - TEX ULTIMA 1070MMx500M - PANO KBA,Utilizado na Kba,3,True,a_vista,,1559068645_böttchertex-ultima.pdf,12
+0fd37d57-86a7-54b9-8e14-8d2469b0d2a7,788cd29f-6314-558d-a21a-e337c478e10f,Colas,,322 - AQUENCE LA 9187,Usado na coladeira,4,True,a_vista,,Aquence LA 9187 FISPQ.PDF,24
+d0778bac-9dee-5698-b488-4801643f7fd8,788cd29f-6314-558d-a21a-e337c478e10f,Colas,,138 - 8127 COLA (TECHNOMELT) HENKEL C/ 25KG,Usado na coladeira,4,True,a_vista,,BOLETIM TECNICO - TECHNOMELT 8127 - 409689.PDF,24
+5cf94c5f-279a-5060-8b01-2c3531d3cc1a,5fe710b4-a78a-549b-a2a9-e5ebe29a1035,Caixas de Embarque,,CX Nº03,(420 C X 320 L X 200 H),15,True,a_vista,,caixa 3.pdf,12
+97057b36-be09-5e27-9321-c25e01c55109,5fe710b4-a78a-549b-a2a9-e5ebe29a1035,Caixas de Embarque,,CX Nº06,(620 C x 370 L x 435 H),15,True,a_vista,,caixa 6.pdf,12
+7c382de3-cb42-5e33-9849-acba0a36097a,5fe710b4-a78a-549b-a2a9-e5ebe29a1035,Caixas de Embarque,,CX Nº07,(425 C X 245 L X 215 H),15,True,a_vista,,caixa 7.pdf,12
+ec7bea3d-7042-5744-b179-4d2f7bd3fa2f,885f771d-acf2-5be2-a098-f36f2492c38b,Cola Bastão e Technomelt,,COLA BASTÃO QUENTE BRANCA COD 101 - 11MM GROSSO,Utilizado nas Pistolas,2,True,faturado,,Cola bastão.pdf,24
+04181505-0aef-592c-b8a7-de0a6ec6f371,885f771d-acf2-5be2-a098-f36f2492c38b,Cola Bastão e Technomelt,,CQ-4143 - COLA CONTRATIPO TECHMELT (8127) 138,Utilizado nas máquinas,2,True,faturado,,Cola granulada.pdf,24
+5f68f1fe-f11b-5b42-97e9-4443a863101a,0ad76aed-7cb4-5ea7-86ea-b33377618b0f,Hot Stamping,,Linha Sp,Máquina Hot stamping (Apenas para acabamento em verniz),5,True,a_vista,100,crown Ficha técnica hot SP (1).pdf,24
+1357e67e-119b-5201-9b1f-b1a23feb5714,0ad76aed-7cb4-5ea7-86ea-b33377618b0f,Hot Stamping,,Linha Xp,Máquina Hot stamping (Para acabamento em verniz e bopp) Cartuchos no geral,5,True,a_vista,100,crown Ficha técnica hot XP (1).pdf,24
+ec55616f-5b70-5fba-ba29-a67819cec2cc,edf288d9-a510-5259-a867-7290d990d29e,Produtos Químicos Silk,,REMOVEDOR MONO DECACLEAN HR GEL C/ 3.600 ML,Utilizado nas máquinas de Silk,4,True,faturado,,Decaclean HR Gel (BR).pdf,36
+d008f2e2-7025-5de0-b1b7-8e3afdf896fc,edf288d9-a510-5259-a867-7290d990d29e,Produtos Químicos Silk,004566,DIZANO F4 4GRS FEAT VEDANTE,Utilizado nas máquinas de Silk,4,True,faturado,,"Diazo D, E, F, G e H (BR).pdf",36
+96c408e2-58a9-5322-a392-9e283e7d9cdf,edf288d9-a510-5259-a867-7290d990d29e,Produtos Químicos Silk,004907,EMULSAO VEDANTE DUALFILM AZ7 900ML,Utilizado nas máquinas de Silk,4,True,faturado,,Dualfilm AZ7 (BR).pdf,36
+b8c31509-2b5f-526a-89e7-6308f803517a,96e9a8ae-232a-5666-8b9d-8f7d2cd723bf,Bopp,,BOPP BRILHO,Usado para laminação,4,True,a_vista_ou_faturado,,ESPECIFICAÇÕES TÉCNICAS - BOPP TERMO LAMINADO BRILHO (1).pdf,6
+3793dd27-eb12-5100-8383-56166d8977ca,96e9a8ae-232a-5666-8b9d-8f7d2cd723bf,Bopp,,BOPP FOSCO,Usado para laminação,4,True,a_vista_ou_faturado,,ESPECIFICAÇÕES TÉCNICAS BOPP FOSCO (3) (1).pdf,6
+0454ecd2-6501-5f4d-84e5-df9e8f667c09,96e9a8ae-232a-5666-8b9d-8f7d2cd723bf,Bopp,,ANTI-RISCO,Usado para laminação,4,True,a_vista_ou_faturado,,ESPECIFICAÇÕES TÉCNICAS BOPP TERMO LAMINADO ANTI STUFF.pdf,6
+3f28962d-b326-5682-9815-78d14897edad,96e9a8ae-232a-5666-8b9d-8f7d2cd723bf,Bopp,,SOFT TOUCH,Usado para laminação,4,True,a_vista_ou_faturado,,ESPECIFICAÇÕES TÉCNICAS BOPP TERMO LAMINADO SOFT TOUCH.pdf,6
+19102c8a-48eb-5b5b-a952-1d06c2faf3ec,96e9a8ae-232a-5666-8b9d-8f7d2cd723bf,Bopp,,BOPP PRETO BRILHO,Usado para laminação,4,True,a_vista_ou_faturado,,ESPECIFICAÇÕES TÉCNICAS BOPP TERMO PRETO BRILHO.pdf,6
+b269d7b7-00be-51c9-9145-950bee4ab406,96e9a8ae-232a-5666-8b9d-8f7d2cd723bf,Bopp,,BOPP PRETO FOSCO,Usado para laminação,4,True,a_vista_ou_faturado,,ESPECIFICAÇÕES TÉCNICAS BOPP TERMO PRETO FOSCO.pdf,6
+c2399da4-d982-5814-a0ad-e30e025376d3,96e9a8ae-232a-5666-8b9d-8f7d2cd723bf,Bopp,,BOPP PRATA,Usado para laminação,4,True,a_vista_ou_faturado,,ESPECIFICAÇÕES TÉCNICAS PET TERMO LAMINADO PRATA (4).pdf,6
+929a3303-eb13-575f-85dc-632e3d37afe3,96e9a8ae-232a-5666-8b9d-8f7d2cd723bf,Bopp,,BOPP OURO,Usado para laminação,4,True,a_vista_ou_faturado,,ESPECIFICAÇÕES TÉCNICAS PET TERMOLAMINADO OURO.pdf,6
+4767b930-2a33-5b70-8c15-a96a712703fb,2f323ebe-9358-598d-b41a-4a6d9073d515,Cola Animal e Fita para Caixa Rígida,011751,ADESIVO COLA ZK20M - CAPA DURA,Máquina cx Rigida Secagem lenta,2,True,a_vista,,FICHA TECNICA COLA ZK20 - FURNAX.pdf,12
+e27c8d96-7124-59ba-b927-97c013cf7c2b,2f323ebe-9358-598d-b41a-4a6d9073d515,Cola Animal e Fita para Caixa Rígida,011750,ADESIVO COLA ZK32Q - CAPA DURA,Máquina cx Rigida Secagem rápida,2,True,a_vista,,FICHA TECNICA COLA ZK32 - FURNAX.pdf,12
+28f0ddda-27fb-56f5-a5d9-5631b5e47dd4,66b4808e-782b-53a8-bc11-02093b5e0c39,Hot Stamping,,LINHA MKC,LINHA MKC PARA PAPEL CAMURÇA,5,True,a_vista,,Ficha técnica hot MKC (1).pdf,24
+b0e0f9e3-5ab1-5750-badc-e977776638f5,66b4808e-782b-53a8-bc11-02093b5e0c39,Hot Stamping,,LINHA M816,LINHA MKC PARA PAPEL PET,5,True,a_vista,,Ficha técnica hot M816 (2).pdf,24
+e94a810e-f7ab-52f3-a407-b98f7dd63670,66b4808e-782b-53a8-bc11-02093b5e0c39,Hot Stamping,,LINHA WAP,PARA CARTUCHOS NO GERAL,5,True,a_vista,,Ficha técnica hot WAP (1).pdf,24
+d694320e-8310-592c-8c69-e52d931ebdb9,84be0f8d-a19b-55ce-8d3e-8726da7e8306,Bopp,,ANTI-RISCO,Usado para laminação,4,True,a_vista,,FICHA TÉCNICA OFICIAL - BOPP ANTI SCUFF FRANTIN.pdf,6
+e10c383a-0520-5d76-84b0-0fe5b750d274,84be0f8d-a19b-55ce-8d3e-8726da7e8306,Bopp,,BOPP BRILHO,Usado para laminação,4,True,a_vista,,FICHA TÉCNICA OFICIAL - BOPP BRILHO 17 FRANTIN (1).pdf,6
+92086dcf-560d-5941-b560-778b07892029,84be0f8d-a19b-55ce-8d3e-8726da7e8306,Bopp,,BOPP FOSCO,Usado para laminação,4,True,a_vista,,FICHA TÉCNICA OFICIAL - BOPP FOSCO 18 FRANTIN (1).pdf,6
+97074112-7fb3-5df4-bd7e-da8d1365a063,84be0f8d-a19b-55ce-8d3e-8726da7e8306,Bopp,,SOFT TOUCH,Usado para laminação,4,True,a_vista,,FICHA TÉCNICA OFICIAL - BOPP SOFT TOUCH FRANTIN.pdf,6
+0a70fc6f-5bf4-5bdd-90f7-43e68b3e49ee,84be0f8d-a19b-55ce-8d3e-8726da7e8306,Bopp,,BOPP OURO,Usado para laminação,4,True,a_vista,,FICHA TÉCNICA OFICIAL - PET TERMO LAMINADO OURO.pdf,6
+85060885-f95d-514e-9e17-987730c57ed7,84be0f8d-a19b-55ce-8d3e-8726da7e8306,Bopp,,BOPP PRATA,Usado para laminação,4,True,a_vista,,FICHA TÉCNICA OFICIAL - PET TERMO LAMINADO PRATA.pdf,6
+60e8fa3e-d2c5-5396-8a56-92fb9a218c83,db04c7b6-3ba0-5e9c-82ae-f6a33ebebf78,BOPP e PE,,Bopp fosco/ brilho,Usado para laminação,3,True,a_vista,,Ficha_Tecnica_BOPP Temo B_F Celimar.pdf,6
+d194feb2-ae07-55e3-ac2c-2074b9d00c21,db04c7b6-3ba0-5e9c-82ae-f6a33ebebf78,BOPP e PE,,PEBD TRANSPARENTE,Máquina de plastificação,3,True,a_vista,,Ficha_Tecnica_PEBD 14_16_18_20 micra Celimar.pdf,6
+c5120e39-a0ec-5ea1-ad2b-efa4cff580a5,db04c7b6-3ba0-5e9c-82ae-f6a33ebebf78,BOPP e PE,,FILME DE POLIÉSTER,Máquina de plastificação,3,True,a_vista,,Ficha_Tecnica_PET_Plastificacao Celimar.pdf,6
+5503fece-7d57-5369-a032-b1372c8e17d7,2f323ebe-9358-598d-b41a-4a6d9073d515,Cola Animal e Fita para Caixa Rígida,,019754 FITA DE PAPEL BRANCA 19MMX250MT CX24UND,Máquinas de selar as laterais das Caixas Rigidas,2,True,a_vista,,Fita de papel furnax.pdf,
+53a66aa4-42c4-5dc1-8fc8-b71490695556,5fe710b4-a78a-549b-a2a9-e5ebe29a1035,Caixas de Embarque,,CX EMBARQUE NATAL OFNER PANETONE GENOVES,(475 C x 325 L x 470 H),15,True,a_vista,,Genoves.pdf,12
+ed11a2db-379f-520b-b690-fe9d41e9c2be,5fe710b4-a78a-549b-a2a9-e5ebe29a1035,Caixas de Embarque,,CX EMBARQUE NATAL OFFNER HEXAGONAL BASE,(610 C X 335 L X 230 H),15,True,a_vista,,Hexagonal base.pdf,12
+926ca547-006b-5b60-816a-a29c521ec9a0,5fe710b4-a78a-549b-a2a9-e5ebe29a1035,Caixas de Embarque,,CAIXA EMBARQUE PÁSCOA ONDA C - (370 x 257 x 186),(370 C x 257 L x 186 H),15,True,a_vista,,Páscoa Ofner.pdf,12
+63f06755-024c-57f4-9a75-c4c128027374,5fe710b4-a78a-549b-a2a9-e5ebe29a1035,Caixas de Embarque,,CAIXA EMBARQUE NATAL OFFNER HEXAGONAL TAMPA,(525 C x 455 L x 395 H),15,True,a_vista,,Tampa Hexagonal.pdf,12
+823ff755-8102-5f1d-8608-9dd9d6f5084d,788cd29f-6314-558d-a21a-e337c478e10f,Colas,4233,"COLA TECHNOMELT PS 4233 UV CX C/ 14,2KG",Usado na coladeira,4,True,a_vista,,TECHNOMELT PS 4233_PT.pdf,24
+3cfca5b4-9f01-5f63-8900-f7628d851607,db8b534c-b1ad-5b87-a329-7819532ea1c1,Verniz Silk,,UV-7017/31 VERNIZ SERIGRAFICO BRILHO,Utilizado nas máquina de Silk,5,True,a_vista,,UV-7017-31V4 (1).pdf,6
+72ea842f-367d-524f-986c-51c28500cc03,edf288d9-a510-5259-a867-7290d990d29e,Produtos Químicos Silk,004731,REMOVEDOR VARIOSTRIP 9241 C/ 1LT,Utilizado nas máquinas de Silk,4,True,faturado,,Variostrip 9241 (BR).pdf,36
+f4dbee33-f3c1-5844-b65d-31cd2023003f,6c2ff587-4685-58c8-a1e7-fb7f8332f5a6,Colas,,,,,False,,,,
+3fb305eb-209b-544f-9582-9e31b3dee086,b08f39d2-e678-5175-b425-f6badae54a5e,Cartão paraná,,CARTÃO PARANA,,,False,a_vista,,,
+c9acd1f3-ae90-500f-8366-248f9a9f004b,a259d5a4-fd81-574c-a46a-5474cd900f6e,Eva,,"EVA CINZA 2,10 X 1,10 - 10 MM",Insumo para doterra,,False,a_vista,Retirada,laudo tecnico 9010 cinza.docx,
+82dcb445-9a51-5ce6-a75b-14da9a080e2a,98b3ff16-cd00-597d-af6f-837066c1f84e,Poliéster Cristal e Blanquetas Offset,,"POLIESTER CRISTAL 100MIC - 1,30 M (ASTRALON)",Utilizado na produção evl,20,True,,,,
+1ec5e724-ab3d-5203-95ea-a4720c8d2ba4,41ca5522-c562-58d6-ac20-5ffa2ef7e576,Carvão,,PEÇA DE CARVÃO 53x12x12,Para máquina de corte e vinco,10,True,a_vista,,,
+606077b8-6794-5166-a7ad-2e0ba15dec5b,fc7cd8e4-12ae-5dd5-a92e-102678a6ef36,Fitas para Alças (Gorgurão e Cetim),,Fitas de gorgurão / Cetim,Para alças de sacolas / caixas,30,True,a_vista,,FICHA TECNICA GORGURÃO.pdf,60
+b5b2533b-32af-53a1-a21f-fe087b546c1c,fc7cd8e4-12ae-5dd5-a92e-102678a6ef36,Fitas para Alças (Gorgurão e Cetim),,Fitas de gorgurão / Cetim,Para alças de sacolas / caixas,30,True,a_vista,,FICHA TECNICA CETIM .pdf,60
+071be69f-729e-5955-a0b6-b47c32f943c6,24b751ab-c074-53be-9eef-7c063de99f14,Insumos Gráficos e Coleta de Resíduos,04010,FARBLOSER III C / 20 L (RESTAURADOR BLANQ),,,False,,,,
+ffb88baf-4936-5008-9a65-d447f790cbd6,24b751ab-c074-53be-9eef-7c063de99f14,Insumos Gráficos e Coleta de Resíduos,,ALCOOL ISOPROPILICO GALAO C/ 20 LITROS,,,False,,,,
+773e0021-a112-54e5-b430-6e1100913ffe,6cce4f02-aac6-5d1b-b540-e8cd932a637d,Saco Plástico e Filme Stretch,,"FILME STRETCH 500X0,25 (KG)",,,False,,,,
+06a68e80-ae48-52fd-83ff-30f981f7bdf1,6cce4f02-aac6-5d1b-b540-e8cd932a637d,Saco Plástico e Filme Stretch,,"SACO PEBD 80X106X0,10",,,False,,,,
+1b85bbae-2d05-5d29-8507-a9880f74ba4a,cc717895-73de-5704-98ce-5950cbe7bf36,Papéis,,PAPIRUS - VITABIANCO,,,False,,,,
+4b9d2b1d-cb00-5523-8e7b-ae16c82cf234,cc717895-73de-5704-98ce-5950cbe7bf36,Papéis,,SUZANO - COUCHE,,,False,,,,
+5bb436e6-b28f-58b0-9239-00f44c926796,6b574b03-4aa6-5e7c-a064-b91635f08416,Produtos silk,,,,7,True,a_vista,Retirada,BOLETIM TÉCNICO - UV100.6117.pdf,12
+e719d04f-b697-5e1a-86a4-9e6516fa5582,2a503418-bf5c-54f5-a1f3-9f07f2751eab,,,ETIQUETA EXPEDIÇÃO 100X80 MM COM SERRINHA - COUCHE BORRACHA,"Utilizado na impressora do financeiro (Quando os itens são faturados, para identificação das caixas)",20,True,a_vista,,,
+1ed33340-049e-5597-82e3-7233406e0d6a,296f577c-71aa-5b12-96c8-8e9ab7f4d8a0,,,IMÃ NEODIMIO 10x2 N-35 - PASTILHA,,,False,,,,
+1d313519-cab9-5802-a062-866fc19fe805,296f577c-71aa-5b12-96c8-8e9ab7f4d8a0,,,"IMÃ NEODIMIO 8x1,5 N-35 - PASTILHA",,,False,,,,
+2cf13fc3-e19f-50d1-a296-3ac5fb2a83d8,160658dd-e704-56dd-afdf-0aa606f44ec9,Papéis,,NEVIA - COUCHE,,,False,,,,
+80a83085-3e32-5c27-a0d1-fe1b465757b0,160658dd-e704-56dd-afdf-0aa606f44ec9,Papéis,,NINGBO - TRIPLEX C1S,,,False,,,,
+7bca17fb-c04b-58e6-b08b-7a1d734bbaf3,160658dd-e704-56dd-afdf-0aa606f44ec9,Papéis,,SUZANO - COUCHE DESIGN,,,False,,,,
+9b1a4634-16e5-5dc3-b0d2-67193efba86c,0530a496-ba8c-5124-944b-d21713d31574,Serviço,,,,,False,,,,
+913d0d82-a664-5a34-b984-8b0c6571acdc,72176cef-fe8d-5b8b-8a47-2e0312d70e2e,Papéis,,IBEMA - TRIPLEX SUPERA WHITE 260G 54 x 68,,,False,,,,
+8b7eef18-2cf6-5cf6-a1e2-ff631192b374,72176cef-fe8d-5b8b-8a47-2e0312d70e2e,Papéis,,IBEMA - TRIPLEX SUPERA WHITE 260G 70 X 94 - FSC,,,False,,,,
+adcc2efd-9bcb-599a-920e-2d93833c52a3,73ba8660-0b0e-5603-bc4c-705170939258,Papel camurça,,PAPEL CAMURCA 60 X 61 PRETO,,,False,,,,
+844ad476-250a-5747-92ee-e78e269ecfd3,a936b6f6-a0b8-5c2c-848d-63adb2686168,Produtos e peças kba,,IPA FREE FOUNTAIN SOLUTION 1.0 - SOLUÇAO FONTE KBA,Utilizado na kba,4,True,faturado,,FICHA L0866510 FE - IPA FREE FOUNTAIN SOLUTION 1.0.pdf,
+9167e27a-c7d0-571d-92a1-c72d7e2c4174,ec3695e4-b109-5e32-8982-14935f497ed6,Hot Stamping,,,,,False,,,,
+89bf323b-06dd-59e6-891d-49b1698e42d7,7602f5f5-b250-57e0-a5fc-0ce606a3960c,Facas de corte e vinco,,,,,False,,,,
+b8a58c8d-543e-5587-bc66-a34b208d0e2c,46b34076-6e67-5822-987f-4148fa68987f,Papéis,,Triplex e Offset,,,False,,,,
+5409fbb8-bfb1-5320-b075-a829c4457a39,1784432e-210e-5656-a040-12b74ac68d9d,"Álcool Isopropílico, Antura e Papel Calibrado",,ALCOOL ISOPROPILICO GALAO C/ 20 LITROS,,,False,,,,
+ef3c98de-c5ed-5a22-b7cd-37b2d8afe3df,1784432e-210e-5656-a040-12b74ac68d9d,"Álcool Isopropílico, Antura e Papel Calibrado",,"PAPEL CALIBRADO 0,15 760 X 1045",,,False,,,,
+1fc69ae1-23fa-53b6-b30d-fa4cb40d940d,1784432e-210e-5656-a040-12b74ac68d9d,"Álcool Isopropílico, Antura e Papel Calibrado",,"PAPEL CALIBRADO 0,20 760 X 1045",,,False,,,,
+793402a7-b38c-5663-a9f8-d389848290e9,adf0453f-523d-5dd3-99ed-af05e504eb0f,Pebd e poliester,,PEBD PELICULA 14 INTERNO,,,False,,,,
+842676cd-0b5c-508e-8df5-5e45d6671f20,5fab009d-9c69-55b7-bbed-7381568115df,Microondulado,,,,,False,,,,
+dec17811-9894-5bd4-8fcc-f0d46a239db4,e269a328-0648-5416-9c71-1b7bac8fc34c,Papéis,,SUZANO - SUPREMO ALTO ALVURA 250G 66x96 - FSC,,,False,,,,
+f5c1cf0b-cbec-523d-88b1-59549111ce08,e269a328-0648-5416-9c71-1b7bac8fc34c,Papéis,,TRIPLEX ALLYKING IDEAL GC1 HI BULK 255G 66 X 96,,,False,,,,
+fbece016-11b9-5758-955c-e87bf5b8264f,34e8bc40-11f5-5c82-8964-6229e6a8b689,,,Fitas de gorgurão / Cetim,Para alças de sacolas / caixas,30,True,a_vista,,,
+927bc3c5-e384-5b21-968a-96399843aed0,ab371c15-3da2-5373-8b03-4271ad45ff83,Verniz,,,,,False,,,,
+465cb499-27ac-5acf-9264-510cf06f8faf,475f8bf9-659f-55e3-8f25-aaaa2c55a2ee,Cola Animal,,COLA GEL PR 32 SL - COLA ANIMAL,,,False,,,,
+02fd88d3-f879-5eea-ad12-4a8438f3f17b,5d5e3b7d-9173-5df6-9696-4bf15d1be26b,Serviço,,,,,False,,,,
+dd69ccc0-3fca-51be-aaba-2a77996098ca,4b41c18c-a5b7-5145-9d66-7a3ce5b0fc59,Papéis,,IBEMA - TRIPLEX SUPERA WHITE 240G 77 X 113,,,False,,,,
+5440dc66-035f-535b-bc8a-886e86ac5373,4b41c18c-a5b7-5145-9d66-7a3ce5b0fc59,Papéis,,IBEMA - TRIPLEX SUPERA WHITE 240G 77 X 113 - FSC,,,False,,,,
+33a8a764-808f-5f89-8310-6fb19e92fae7,fdaf2b50-98d2-5ce7-8977-a18c106b4c46,Blanqueta offset,,BLANQUETA 1060X860 ESP. 1.96MM OF7 -0 VULCAN,,,False,,,,
+3b11b99e-7938-52c1-a34c-bdc4e6f6f432,5fad2087-75b8-521a-94d7-aebf4d190dbe,Papéis,,CBR KLAFOLD 276G 66 X 96,,,False,,,,
+08aa54fe-5c80-5fe3-93d9-cc020db740b8,5fad2087-75b8-521a-94d7-aebf4d190dbe,Papéis,,CBR KLAFOLD 276G 77 X 113,,,False,,,,
+d750e674-f347-5179-870c-f112dbe92b17,2060c436-dd2f-5423-ab2e-7effe225a28f,Chapinhas,,"CHAPINHA PLACA ACO SAE 14X0,65 ZINCADA P/ IMÃ",,,False,,,,
+b90c75ec-cf9a-50c3-a9e3-e1355160cb1b,2e0699f1-c7c9-534c-9eef-7ad8ad0d6ff2,Cartão paraná,,,,,False,,,,
+f0bff18f-69de-57df-a6cf-51fe3a053ef0,dd58dfb0-3767-5acb-8b9a-9233d4248ddf,Papéis,,TRIPLEX - VITABIANCO,Triplex Vitabianco,15,True,faturado,,,
+a7c9187b-73fa-56c7-8c4b-47c39fb4909e,9543db58-cde1-5041-a28d-958b72370a4c,Pp,,,,,False,,,,
+e0af00d0-29ee-5116-a4c9-996cd1611f84,6cdbc26d-81ab-5160-9e2f-7c41528fc188,,,Fitas de gorgurão / Cetim,Para alças de sacolas / caixas,30,True,a_vista,,,
+76e413c0-2eae-5810-a8d0-228de465c79d,4183e25d-f33d-507e-a2f5-0c9286dde5c6,Canaletas para corte e vinco,,"CANALETA 0,40 mm X 1,40 mm CC 25,2M",Para máquina de corte e vinco,4,True,a_vista,,Ficha tecnica - Canaleta Nacional.pdf,90
+e007dcc1-3a99-50bc-8c09-251a3f4659d7,4183e25d-f33d-507e-a2f5-0c9286dde5c6,Canaletas para corte e vinco,,"CANALETA 0,40 mm X 1,00 mm - CC 25,2M",Para máquina de corte e vinco,4,True,a_vista,,Ficha tecnica - Canaleta Nacional.pdf,90
+833c4b94-c359-573a-a973-a9be2d166d18,ff40fede-dfa9-59cf-8454-7c46f12d21df,,,BOPP FOSCO - 800 MM,Usado para laminação,4,True,,,,
+eff07479-3d28-5d0f-8dda-eaf4b600f855,fd1fcfee-7410-5b43-83c7-b0cec29c6fd6,BOPP e Álcool Isopropílico,,ALCOOL ISOPROPILICO GALAO C/ 20 LITROS Brilho,Usado na kba,3,True,faturado,,FDS-11 ALCOOL ISOPROPILICO.pdf,1
+d9ecb2bc-7553-5761-8669-e6d22a1291ac,fd1fcfee-7410-5b43-83c7-b0cec29c6fd6,BOPP e Álcool Isopropílico,,Bopp Fosco,Usado para laminação,4,True,a_vista,,Ficha Tecnica Bopp Fosco 20m com EVA.pdf,
+4a19bf4b-c411-587b-b0d9-1fe896e71bea,fd1fcfee-7410-5b43-83c7-b0cec29c6fd6,BOPP e Álcool Isopropílico,,Bopp Anti risco,Usado para laminação,4,True,a_vista,,Ficha Tecnica Bopp Fosco 20m com EVA.pdf,
+470b506e-ca0f-5dba-987f-f3b86c91cc44,fd1fcfee-7410-5b43-83c7-b0cec29c6fd6,BOPP e Álcool Isopropílico,,Bopp Hi tac,Usado para laminação,4,True,a_vista,,Ficha Tecnica Bopp Fosco 20m com EVA.pdf,
+b7665f06-de94-5cb8-b97a-495b744aaa42,fd1fcfee-7410-5b43-83c7-b0cec29c6fd6,BOPP e Álcool Isopropílico,,Bopp Soft touch,Usado para laminação,4,True,a_vista,,Ficha Tecnica Bopp Fosco 20m com EVA.pdf,
+4e821b7f-73cc-5a65-8477-fe8cb340c6b7,fd1fcfee-7410-5b43-83c7-b0cec29c6fd6,BOPP e Álcool Isopropílico,,Bopp Pet prata,Usado para laminação,4,True,a_vista,,Ficha Tecnica Bopp Fosco 20m com EVA.pdf,
+fe2959a9-9d0c-52d3-94d5-924c62868ac5,a3f5b92e-a96e-5f83-93f6-357b90cdbcb8,Facas de corte e vinco,,,,,False,,,,
+65bc1239-08f4-5ac1-a4fe-41ff68d6b00f,8ecea47b-71d4-591b-9753-34093f184a8d,Pet,,"PET REC CRISTAL/ABA ANTIBLOK 760X0,25 MM",,30,True,a_vista,,FICHA TÉCNICA PCR - 80 20_261216_092539.pdf,
+1dcbe80f-e307-548c-9ee8-c9f2cacef69a,b3da8bb9-8f8d-51f4-917a-427723d65dc8,,,NEVIA - COUCHE BRILHO 150G 66X96,,,False,,,,
+bad9982e-d5c1-5bda-93a8-dff85f807a63,b3da8bb9-8f8d-51f4-917a-427723d65dc8,,,OFFSET 90G 66X96,,,False,,,,
+b6832324-4e90-5d8d-a1e6-4b1127d2ece4,f848676f-bb52-5e94-b6bb-758097a250e5,Colas,853004,MENIGLUE W750S,,,False,,,,
+2444e9bf-ee93-5e8a-b6a1-fb5447d1ff22,630c6cec-a022-5e26-a86f-f2f274cc6156,,,PANO DE LIMPEZA (RETALHO BRANCO) C/ 25KG SACO,,,False,,,,
+13503fd1-ecd5-5fce-9c7c-843751e722d1,c244a68c-b468-597e-8591-cb1c798b4280,Cartão paraná,,"SULAMERICANA - CARTAO PARANÁ 1,6MM - 80X100",,,False,,,TAB-PRS-0005 - ESPECIFICAÇÃO SILCARTON (CARTÃO LAMINADO).pdf,
+c04c6f23-b3df-515c-9768-43a0d85edf39,033b2332-761d-5911-9c78-a9f55980667f,Tinta Offset,90349596,AMARELO PANTONE 011,Tinta para kba,10,True,,,SunLit Metallics (1).pdf,
+e94420d5-bd72-5237-a8d4-c93d74015e7a,033b2332-761d-5911-9c78-a9f55980667f,Tinta Offset,90349600,LARANJA PANTONE 021,Tinta para kba,10,True,,,SunLit Metallics (1).pdf,
+40b1bc8f-d2dc-53d3-b0c2-3e5c616f2144,033b2332-761d-5911-9c78-a9f55980667f,Tinta Offset,90349603,"RED WARM PANTONE 031 2,5KG 560031A",Tinta para kba,10,True,,,SunLit Metallics (1).pdf,
+511c82ba-8266-53d9-a700-e3655d5e45a0,033b2332-761d-5911-9c78-a9f55980667f,Tinta Offset,90349608,VERMELHO RUBINE 041,Tinta para kba,10,True,,,SunLit Metallics (1).pdf,
+71b978dd-2ccd-507e-b469-27df7798cc7c,033b2332-761d-5911-9c78-a9f55980667f,Tinta Offset,90349614,VERMELHO RHODAMINE P 051,Tinta para kba,10,True,,,SunLit Metallics (1).pdf,
+6365efaa-e735-52ec-bd6a-71643e86b501,033b2332-761d-5911-9c78-a9f55980667f,Tinta Offset,90352447,OURO METALSTAR 070001,Tinta para kba,10,True,,,SunLit Metallics (1).pdf,
+0000c413-ac73-5fe9-a00a-2ea76227c916,033b2332-761d-5911-9c78-a9f55980667f,Tinta Offset,,"METALSTAR ECO 10 0001 ORO RICO 91327128 1,5KG",Tinta para kba,10,True,,,SunLit Metallics (1).pdf,
+4e132598-631a-5ca5-900c-a88166123b42,033b2332-761d-5911-9c78-a9f55980667f,Tinta Offset,,PO NIKKA ( ANTI-DECALQUE),Impede que as folhas grudem umas nas outras,10,True,,,Boletim NikkaPowder (1).pdf,
+c8158ff2-e27a-5a88-9a53-8e69e01cbae5,a0b0b085-6ebe-540d-879b-8d65af3cf587,Químicos KBA,,,,,False,,,,
+f3965b2c-907e-5492-8dae-9c1bec71d082,b2e41b81-0f11-50f0-ac82-75b5541aa727,Clichês,,,,,False,,,,
+ac006347-d871-5378-a3c8-478e2f643251,d2a4913f-51da-5b2e-828f-747211d23809,Tintas e Químicos Silk,,SSXR-2090-L RETARDADOR ÚNICO (SILK),Para máquina do silk,5,True,a_vista,,,
+4c3f8d17-5abe-55fb-9f5d-9652b964db20,d2a4913f-51da-5b2e-828f-747211d23809,Tintas e Químicos Silk,,SUMUC-1315 - BRANCO DINA (SILK),Para máquina do silk,5,True,a_vista,,,
+d68852a5-8c12-526e-9a5c-6f21ceb41158,ea636ab2-639b-5358-9fde-82ab14549631,Filme Stretch e Fita Gomada,,100.024 FITA GOMADA CRSI (61) PARDA 80x160M C/ 12,Para fechamento das caixas,3,True,a_vista,,FICHA TÉCNICA FITA GOMADA PARDA COM REFORÇO SEM IMPRESSÃO.pdf,
+7c31f59f-089c-5c1a-a909-254d4efd35e8,ea636ab2-639b-5358-9fde-82ab14549631,Filme Stretch e Fita Gomada,,"FILME STRETCH 500X0,25 (KG)",Uso na produção,3,True,a_vista,,laudo44665.pdf,24
+1dcf3045-d88c-53ed-85fa-388d0e8d0ee5,c3781c2b-5e77-5097-aefb-97ad82a3dbfe,Verniz kba,,TOP100BA - VERNIZ BRILHO,Para máquina kba,2,True,faturado,,,
+2e651ccf-f856-580b-8c08-6cf51b7de2d2,c3781c2b-5e77-5097-aefb-97ad82a3dbfe,Verniz kba,,TOP440BA - VERNIZ FOSCO,Para máquina kba,2,True,faturado,,,
+6774d32f-b8cc-57a5-bce4-e7ca4265e802,c22a0b2d-28e8-5996-887b-4c553e2313d2,Tinta Offset,,TKGOLD 0415 - TINTA IMPRESSAO TK OURO 876,,,False,,,,
+5f942c77-0436-5369-a182-67290ef2b011,9d656d42-1224-5bb9-998a-921ffcb87fdd,Serviço,,,,,False,,,,
+659815a1-afbb-5f49-8908-ef0fb3dd53fd,394f479b-862c-52da-9d0c-97af40bbb04b,BOPP e Serviço,,BOPP BRILHO,Usado para laminação,4,True,a_vista,,,
+82265c09-8a61-5b24-a74d-03ea384873d8,394f479b-862c-52da-9d0c-97af40bbb04b,BOPP e Serviço,,BOPP FOSCO,Usado para laminação,4,True,a_vista,,,
+b3eafc02-0a76-5d9f-b792-b4704d05aa1d,394f479b-862c-52da-9d0c-97af40bbb04b,BOPP e Serviço,,BOPP OURO,Usado para laminação,4,True,a_vista,,,
+d5a16c9c-5cd8-5be4-899a-5f34a0c11472,394f479b-862c-52da-9d0c-97af40bbb04b,BOPP e Serviço,,BOPP PRATA,Usado para laminação,4,True,a_vista,,,
+e721b16e-192c-5b6c-841b-01bbdb1036bc,394f479b-862c-52da-9d0c-97af40bbb04b,BOPP e Serviço,,BOPP PRETO BRILHO,Usado para laminação,4,True,a_vista,,,
+c63a8c82-78aa-5df4-8b8b-ed9df24f7a4b,394f479b-862c-52da-9d0c-97af40bbb04b,BOPP e Serviço,,BOPP PRETO FOSCO,Usado para laminação,4,True,a_vista,,,
+9064d685-c3fa-53c9-ac7d-e8a3496407b7,394f479b-862c-52da-9d0c-97af40bbb04b,BOPP e Serviço,,SOFT TOUCH,,,False,,,,
+3e16ed8f-8f38-5047-b6cc-b0a757d45953,394f479b-862c-52da-9d0c-97af40bbb04b,BOPP e Serviço,,ANTI-RISCO,,,False,,,,
+5b1e83cb-f808-5514-8e94-479cf6d856d2,394f479b-862c-52da-9d0c-97af40bbb04b,BOPP e Serviço,,"Serviço de Laminação, Verniz Localizado, Hot Stamping, Revestimento por Extrusão, Corte de Papel e Rebobinamento",,,False,,,,
+4cab66de-0cf9-5a62-a54a-22f12d751976,33cd5a62-ef0e-52ee-9341-a08b18457469,Papéis,,,,,False,,,,
+9c4c2233-cd25-5991-b2d7-0b327b553a1b,65786d48-be75-5301-af71-f27006e8e2cc,,,POPLAR TRIPLEX GC1 255G - 66x96,,,False,,,,
+92f0b02f-483c-5df0-8208-944fdb072edf,065de719-b8f8-5702-8cc5-7f1522ecdf49,Papéis Especiais,,,,,False,,,,
+f98cbdda-3705-5521-a754-e664ad70990a,42f8efe3-6c10-5428-b2ac-4fdea700faa1,,,BOPP FOSCO - 650 MM,Usado para laminação,4,True,,,,
+9d3c0e29-b0fc-551a-af41-5b6fd897610e,edf288d9-a510-5259-a867-7290d990d29e,Tensionamento/Troca de tela Silk,,,,,False,,,,
+67ed76b5-119c-507b-8156-80f67897367a,0a5f99be-09e8-59c2-bf3f-f44972bad962,Serviço,,,,,False,,,,
+ee0bed73-d4ec-5e2f-9e29-7c746e85df19,c5a993f7-ad56-5f7f-b4c1-0155033dd24b,Verniz Offset e Tintas,,,,,False,,,,
+b053d7a7-ecb4-5f81-b041-a252071b7a8b,cce87c5b-0d25-5f77-b33c-094a33f134e3,Serviço,,,,,False,,,,
+ca547aeb-d7e9-53ea-b5a0-ec2b36e9a22e,324bcb33-e087-5d52-8066-5ac1f4e7033e,Serviço,,,,,False,,,,
+579b2e14-52d2-5704-961b-e7184018e2dd,e253a415-9774-55b5-8e27-3beafbb88b9b,Alças,,,,,False,,,,
+35c2de06-c93d-5d1e-8fcd-3caf5aeb4eeb,fc7cd8e4-12ae-5dd5-a92e-102678a6ef36,Fitas para Alças (Gorgurão e Cetim),,,,,False,,,,
+e67a63b6-cc10-5f17-86a5-7b0ee999b16b,1266b658-7b9a-5c36-ab2d-4086cd59227d,Serviço,,,,,False,,,,
+6d653f82-8474-5dab-bfd8-9aab5fd2b94f,5dd60ea1-2d5c-58b4-8a69-68e9dd296d23,Serviço,,,,,False,,,,
+e9f73e9b-3d6f-50b0-a5a5-db0ff51d4a73,b715af3e-e811-5447-846d-deaafc7d63d5,Serviço,,,,,False,,,,
+a61ad02a-d0ca-5f55-8710-8c43ee88785e,8ba23e6e-40b8-5730-ab5f-82db942ac7d3,Produtos de limpeza,,,,,False,,,,
+fc5ed342-b483-5e83-b0d2-ddf782f49b83,43369785-4759-549b-b808-f259e173d0ac,Facas de Corte e Vinco e Clichês,,,,,False,,,,
+2eb4af3b-483e-5da0-893d-ee3639bb8ddb,a176ca53-951d-5d8d-855c-c034df6467d7,Teflon/manta térmica,,,,,False,,,,
+cfbe05a8-e0b8-5b0e-93bb-8779c84da5f5,3dd0a666-830e-55b0-bdaa-d0caf3af5e57,Clichês,,,,,False,,,,
+52e25580-547b-5f05-be04-10ca5b1f24f1,4699d1e2-b2d3-5476-8a4d-01700f6949d0,Pano,,,,,False,,,,

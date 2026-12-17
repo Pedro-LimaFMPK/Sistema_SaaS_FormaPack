@@ -1,0 +1,55 @@
+# Pendências para regularizar
+
+> Lista única de tudo que depende da equipe. Responsáveis sugeridos: confirmar e ajustar. Ao resolver um item, marcar [x] e registrar a data.
+> Última atualização: 17/12/2026 — por Júlio César; seção "Design system" incluída em 17/12/2026 por Daniela Novais
+> Detalhes de cada registro: planilha `Revisao_cadastros_Formapack.xlsx` (pacote de cadastros v2).
+
+## Segurança — urgente (sistemas em produção)
+- [ ] **S1: arquivos públicos.** O armazenamento `request-files` foi criado público: quem tiver o link de uma arte ou anexo baixa sem login. Conferir no painel do Supabase e tornar privado. — Pedro
+- [ ] **S2: chave padrão na API de notas fiscais.** O endpoint `receber-nota-fiscal` aceita uma chave escrita no código se a variável `FATURAMENTO_API_KEY` não estiver configurada. Conferir, trocar a chave e remover o valor padrão. — Pedro
+- [ ] Confirmar dono (Formapack ou Lovable Cloud) e região dos dois projetos Supabase. — Pedro
+
+## Clientes — Comercial
+- [ ] Decidir quais dos **83 prováveis cadastros de teste** (lote de 02/10/2026 com CNPJs inválidos) excluir e quais corrigir. — Jackeline
+- [ ] Completar CNPJ/CPF dos demais clientes sem documento válido (107). — Jackeline
+- [ ] Buscar de novo as **13 inscrições estaduais** perdidas pelo Excel. — Jackeline
+- [ ] Resolver os **10 possíveis duplicados** (ex.: Aline Cafeteria CLI-0002 × CLI-0006; Di Cunto CLI-0189 × CLI-0251). — Jackeline
+- [ ] Revisar os 19 valores do campo "faturamento" que não são nota de venda nem romaneio. — Jackeline
+- [ ] Exportar clientes do S2 (`clients`) para a mescla. — Júlio
+
+## Fornecedores e insumos — Compras
+- [ ] Completar CNPJ de 26 fornecedores e documentação cadastral de 21. — a definir
+- [ ] Completar o cadastro dos 5 fornecedores que só aparecem na aba de insumos. — a definir
+- [ ] Confirmar duplicados: "Agabê" × "Agabê/ screen"; "Progresso Fitas" × "COMPLEMENTUM / Progresso". — a definir
+- [ ] Nomear os 32 insumos sem nome e classificar os 13 do grupo "Não encontrado". — a definir
+- [ ] Explicar a coluna "FRETE" da planilha (0, 100, Retirada). — a definir
+
+## Custos e prazos — Orçamento e PCP
+- [ ] Informar **custo/hora e tempo de acerto dos 29 equipamentos** (sem isso o orçamento não calcula custo de máquina) e a produtividade das 3 guilhotinas. — Pedro
+- [ ] Preço de 31 acabamentos. — Jackeline
+- [ ] Prazo de entrega de 48 substratos. — a definir
+- [ ] Padronizar a grafia "Couchê" × "Couché" (exige migrar pedidos antigos que guardam o nome). — Júlio
+
+## Ferramentais (facas, clichês)
+- [ ] Filtrar os dados de facas antes de entrarem no sistema novo: números repetidos com medidas diferentes (161), clientes sem vínculo (212 nomes), registros sem medidas ou número. — Júlio
+- [ ] Copiar os arquivos das facas de `app.formapack.ind.br` (sistema antigo) antes que esse servidor saia do ar. — Pedro
+
+## Design system
+- [ ] **Licença web da Helvetica** (D-014): sem ela, Windows, Android e os terminais mostram a Arimo no lugar. Decidir se compra ou se aceita a Arimo. — Giorgio, Daniela
+- [ ] **Status "Pausada"**: o botão Pausar leva a O.S. a um estado que ainda não está entre os cinco status (hoje aparece com a cor de "Aguardando"). Decidir se vira status próprio, separado de "Parada". — Daniela, Pedro
+- [ ] Validar com o Pedro o uso do fundo branco fixo nos terminais de chão de fábrica (D-018). — Daniela, Pedro
+- [ ] Comparar com o `.lovable/design-system.json` do S1 e listar o que muda na migração das telas. — Daniela, Júlio
+- [ ] Apresentar o design system à diretoria e validar. — Daniela, Giorgio
+
+## Decisões em aberto
+- [ ] Permissões por perfil (D-009). — Júlio, Giorgio
+- [ ] Romaneios e etiquetas: Expedição ou Financeiro? — Júlio
+- [ ] Almoxarifado × Estoque: onde fica cada material? — Júlio, Pedro
+- [ ] Revisar a D-005 (funções de servidor no Vercel). — Pedro
+- [ ] Aprovação dos custos de infraestrutura (~US$ 55/mês). — Giorgio
+- [ ] Exportar usuários, papéis e setores do S2. — Júlio
+
+## Infraestrutura física
+- [ ] Ativar o segundo HD do servidor e espelhar. — Pedro
+- [ ] Configurar o desligamento automático pelo alerta do nobreak. — Pedro
+- [ ] Confirmar o plano Google e o espaço para o backup externo. — Júlio

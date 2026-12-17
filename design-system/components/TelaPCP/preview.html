@@ -1,0 +1,127 @@
+<!-- @dsCard group="Telas" height=1350 width=1440 subtitle="Programação da produção em fundo branco e fundo preto" -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Tela de exemplo — Programação da produção</title>
+<style>
+.tela main a{color:var(--primary)}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:15px;background:var(--card);color:var(--card-foreground)}
+.t th{text-align:left;font-weight:400;font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-foreground);background:var(--muted);padding:10px 12px;border-bottom:1px solid var(--border)}
+.t td{padding:10px 12px;height:44px;border-bottom:1px solid var(--border);vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+</style></head>
+<body>
+<div class="fp-row" role="group" aria-label="Tema da tela" style="padding:16px 24px;background:#f2f1f1;border-bottom:1px solid #d6d4d4;font-family:var(--font-sans)">
+<span class="fp-rotulo" style="color:#4f4c4c">Demonstrar em</span>
+<button id="b-claro" class="fp-btn fp-btn-sm fp-btn-primary" aria-pressed="true" style="border-radius:9999px">Fundo branco</button>
+<button id="b-escuro" class="fp-btn fp-btn-sm fp-btn-outline" aria-pressed="false" style="border-radius:9999px;background:#fff;color:#031027;border-color:#888585">Fundo preto</button>
+</div>
+<div id="tela" class="tela" data-theme="light" style="display:flex;flex-wrap:wrap;background:var(--background);color:var(--foreground);font-family:var(--font-sans)">
+<nav class="fp-sidebar" aria-label="Menu principal" style="flex:1 1 248px;max-width:248px;min-height:100%">
+<img src="/_blob/91f5564f7f5c56f4c4cbbc63cadca63d" alt="Formapack" style="height:28px;width:auto">
+<div class="fp-nav"><span class="fp-nav-grupo">Produção</span><a href="#" aria-current="page">Programação (Gantt)</a><a href="#">Ordens de serviço</a><a href="#">Apontamentos</a><a href="#">Métricas</a><span class="fp-nav-grupo">Orçamento</span><a href="#">Solicitações (S.O.D.)</a><a href="#">Orçamentos</a><span class="fp-nav-grupo">Pedidos</span><a href="#">Pedidos</a><a href="#">Compras</a><span class="fp-nav-grupo">Expedição</span><a href="#">Paletização</a><a href="#">Entregas</a></div>
+</nav>
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column">
+<header style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 32px;border-bottom:1px solid var(--border)">
+<span class="small" style="color:var(--muted-foreground)">Produção / <span style="color:var(--foreground)">Programação</span></span>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<label style="display:flex"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar O.S.</span><input class="fp-input" placeholder="Buscar O.S., cliente ou produto" style="width:280px"></label>
+<button class="fp-btn fp-btn-destaque"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"></path></svg>Ler QR Code</button>
+<span aria-label="Pedro Lima" style="width:40px;height:40px;border-radius:9999px;background:#f36218;color:#031027;display:grid;place-items:center;font-weight:700;font-size:14px">PL</span>
+</div>
+</header>
+<div style="padding:32px;display:flex;flex-direction:column;gap:24px;max-width:1200px;box-sizing:border-box;width:100%">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div><h1 class="h1" style="margin:0">Programação da produção</h1><p class="small" style="margin:4px 0 0;color:var(--muted-foreground)">Segunda-feira, 15/12/2026 · 1º turno · atualizado há 2 min</p></div>
+<div style="display:flex;gap:12px"><button class="fp-btn fp-btn-outline">Exportar</button><button class="fp-btn fp-btn-primary">Nova O.S.</button></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px" role="group" aria-label="Filtrar por setor"><button class="fp-btn fp-btn-sm fp-btn-primary" style="border-radius:var(--radius-full)">Todos</button><button class="fp-btn fp-btn-sm fp-btn-outline" style="border-radius:var(--radius-full)">Pré-Impressão</button><button class="fp-btn fp-btn-sm fp-btn-outline" style="border-radius:var(--radius-full)">Impressão</button><button class="fp-btn fp-btn-sm fp-btn-outline" style="border-radius:var(--radius-full)">Corte e vinco</button><button class="fp-btn fp-btn-sm fp-btn-outline" style="border-radius:var(--radius-full)">Laminação</button><button class="fp-btn fp-btn-sm fp-btn-outline" style="border-radius:var(--radius-full)">Silk</button><button class="fp-btn fp-btn-sm fp-btn-outline" style="border-radius:var(--radius-full)">Hotstamping</button><button class="fp-btn fp-btn-sm fp-btn-outline" style="border-radius:var(--radius-full)">Acabamento</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px"><div class="fp-card" style="flex:1 1 200px"><span class="fp-rotulo">O.S. em produção</span><span class="fp-kpi">12</span><span class="fp-kpi-delta">em 7 setores</span></div><div class="fp-card" style="flex:1 1 200px"><span class="fp-rotulo">Paradas agora</span><span class="fp-kpi">2</span><span><span class="fp-status fp-status-parada">Corte e vinco · Silk</span></span></div><div class="fp-card" style="flex:1 1 200px"><span class="fp-rotulo">Concluídas hoje</span><span class="fp-kpi">9</span><span class="fp-kpi-delta">meta do turno: 14</span></div><div class="fp-card" style="flex:1 1 200px"><span class="fp-rotulo">Atrasadas</span><span class="fp-kpi">3</span><span class="fp-atraso">prazo vencido ou hoje</span></div></div>
+<section class="fp-card" style="gap:16px;padding:20px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px"><h2 class="h3" style="margin:0">Gantt de hoje</h2><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="fp-status fp-status-aguardando">Aguardando</span><span class="fp-status fp-status-setup">Em setup</span><span class="fp-status fp-status-producao">Em produção</span><span class="fp-status fp-status-parada">Parada</span><span class="fp-status fp-status-concluida">Concluída</span></div></div>
+<div style="overflow-x:auto"><div class="fp-gantt" style="min-width:760px">
+<div class="fp-gantt-head"><div></div><div class="fp-gantt-horas"><span>07h</span><span>08h</span><span>09h</span><span>10h</span><span>11h</span><span>12h</span><span>13h</span><span>14h</span></div></div>
+<div class="fp-gantt-maquina">OFF-SET KBA Rapida 105<small>Impressão</small></div><div class="fp-gantt-trilho"><div class="fp-bar fp-bar-concluida" style="left:0%;width:24%">OS-01829</div><div class="fp-bar fp-bar-setup" style="left:25%;width:8%">Setup</div><div class="fp-bar fp-bar-producao" style="left:33.5%;width:40%">OS-01839 · Cartucho 250 g</div><div class="fp-agora" style="left:58%"></div></div><div class="fp-gantt-maquina">Laminadora<small>Laminação</small></div><div class="fp-gantt-trilho"><div class="fp-bar fp-bar-setup" style="left:50%;width:10%">Setup</div><div class="fp-bar fp-bar-aguardando" style="left:61%;width:30%">OS-01847 · Luva</div><div class="fp-agora" style="left:58%"></div></div><div class="fp-gantt-maquina">Hot-Stamping Automático<small>Hotstamping</small></div><div class="fp-gantt-trilho"><div class="fp-bar fp-bar-producao is-atrasada" style="left:5%;width:45%">OS-01842 · Caixa rígida</div><div class="fp-bar fp-bar-aguardando" style="left:62%;width:30%">OS-01850 · Estojo</div><div class="fp-agora" style="left:58%"></div></div><div class="fp-gantt-maquina">Corte e Vinco Auto Metalix - 1<small>Corte e vinco</small></div><div class="fp-gantt-trilho"><div class="fp-bar fp-bar-parada" style="left:12%;width:30%">OS-01835 · Parada</div><div class="fp-bar fp-bar-aguardando" style="left:62%;width:28%">OS-01853</div><div class="fp-agora" style="left:58%"></div></div>
+</div></div>
+</section>
+<section class="fp-card" style="gap:16px;padding:20px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 class="h3" style="margin:0">Ordens de serviço do dia</h2><a href="#" class="small">Ver todas</a></div>
+<div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-md)">
+<table class="t" style="min-width:860px">
+<thead><tr><th scope="col" style="width:15%">O.S.</th><th scope="col" style="width:14%">Cliente</th><th scope="col" style="width:20%">Produto</th><th scope="col" style="width:12%">Setor atual</th><th scope="col" style="width:12%">Prazo</th><th scope="col" style="width:14%">Progresso</th><th scope="col" style="width:13%">Status</th></tr></thead>
+<tbody>
+<tr>
+<td><span class="fp-codigo">OS-2026-01842</span></td>
+<td>Doceria Aurora</td>
+<td>Caixa rígida tampa e fundo</td>
+<td>Hotstamping</td>
+<td style="font-variant-numeric:tabular-nums">15/12/2026<div class="fp-atraso" style="margin-top:2px">Atrasada 1 dia</div></td>
+<td><div style="display:flex;align-items:center;gap:8px"><div class="fp-progresso" style="flex:1;min-width:60px"><span style="width:75%"></span></div><span class="small" style="font-variant-numeric:tabular-nums;width:36px;text-align:right">75%</span></div></td>
+<td><span class="fp-status fp-status-producao">Em produção</span></td>
+</tr>
+<tr>
+<td><span class="fp-codigo">OS-2026-01839</span></td>
+<td>Café Serra Alta</td>
+<td>Cartucho 250 g</td>
+<td>Impressão</td>
+<td style="font-variant-numeric:tabular-nums">16/12/2026</td>
+<td><div style="display:flex;align-items:center;gap:8px"><div class="fp-progresso" style="flex:1;min-width:60px"><span style="width:40%"></span></div><span class="small" style="font-variant-numeric:tabular-nums;width:36px;text-align:right">40%</span></div></td>
+<td><span class="fp-status fp-status-producao">Em produção</span></td>
+</tr>
+<tr>
+<td><span class="fp-codigo">OS-2026-01835</span></td>
+<td>Bistrô Lume</td>
+<td>Food box kraft</td>
+<td>Corte e vinco</td>
+<td style="font-variant-numeric:tabular-nums">15/12/2026<div class="fp-atraso" style="margin-top:2px">Atrasada 1 dia</div></td>
+<td><div style="display:flex;align-items:center;gap:8px"><div class="fp-progresso" style="flex:1;min-width:60px"><span style="width:30%"></span></div><span class="small" style="font-variant-numeric:tabular-nums;width:36px;text-align:right">30%</span></div></td>
+<td><span class="fp-status fp-status-parada">Parada</span></td>
+</tr>
+<tr>
+<td><span class="fp-codigo">OS-2026-01847</span></td>
+<td>Café Serra Alta</td>
+<td>Luva cartonada</td>
+<td>Laminação</td>
+<td style="font-variant-numeric:tabular-nums">17/12/2026</td>
+<td><div style="display:flex;align-items:center;gap:8px"><div class="fp-progresso" style="flex:1;min-width:60px"><span style="width:10%"></span></div><span class="small" style="font-variant-numeric:tabular-nums;width:36px;text-align:right">10%</span></div></td>
+<td><span class="fp-status fp-status-setup">Em setup</span></td>
+</tr>
+<tr>
+<td><span class="fp-codigo">OS-2026-01850</span></td>
+<td>Doceria Aurora</td>
+<td>Estojo rígido</td>
+<td>Hotstamping</td>
+<td style="font-variant-numeric:tabular-nums">18/12/2026</td>
+<td><div style="display:flex;align-items:center;gap:8px"><div class="fp-progresso" style="flex:1;min-width:60px"><span style="width:0%"></span></div><span class="small" style="font-variant-numeric:tabular-nums;width:36px;text-align:right">0%</span></div></td>
+<td><span class="fp-status fp-status-aguardando">Aguardando</span></td>
+</tr>
+<tr>
+<td><span class="fp-codigo">OS-2026-01829</span></td>
+<td>Bistrô Lume</td>
+<td>Food box janela</td>
+<td>Expedição</td>
+<td style="font-variant-numeric:tabular-nums">15/12/2026</td>
+<td><div style="display:flex;align-items:center;gap:8px"><div class="fp-progresso" style="flex:1;min-width:60px"><span style="width:100%"></span></div><span class="small" style="font-variant-numeric:tabular-nums;width:36px;text-align:right">100%</span></div></td>
+<td><span class="fp-status fp-status-concluida">Concluída</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+  var tela = document.getElementById('tela'), bc = document.getElementById('b-claro'), be = document.getElementById('b-escuro');
+  function tema(t) {
+    tela.setAttribute('data-theme', t);
+    bc.setAttribute('aria-pressed', t === 'light'); be.setAttribute('aria-pressed', t === 'dark');
+    bc.className = 'fp-btn fp-btn-sm ' + (t === 'light' ? 'fp-btn-primary' : 'fp-btn-outline');
+    be.className = 'fp-btn fp-btn-sm ' + (t === 'dark' ? 'fp-btn-primary' : 'fp-btn-outline');
+    bc.style.cssText = be.style.cssText = 'border-radius:9999px';
+    (t === 'light' ? be : bc).style.cssText = 'border-radius:9999px;background:#fff;color:#031027;border-color:#888585';
+  }
+  bc.addEventListener('click', function () { tema('light'); });
+  be.addEventListener('click', function () { tema('dark'); });
+</script>
+</body>
+</html>

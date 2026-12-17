@@ -1,0 +1,36 @@
+id,codigo,nome,grupo,aplicacoes,valor_unitario,unidade_cobranca,prazo_entrega_dias,ativo,created_at
+db688d47-ca27-4e92-a3b2-35363eefbe17,verniz-offset-brilho,Verniz Offset Brilho,Vernizes,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+c7df7ed5-95eb-4fe1-a469-c4321676d41e,verniz-offset-fosco,Verniz Offset Fosco,Vernizes,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+8e8c4977-6d6a-49ec-8b4d-0400918c5926,verniz-uv,Verniz U.V (Localizado),Vernizes,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+2cbb6189-9d4c-4c20-89aa-29d5e5de987f,verniz-soft-touch,Verniz Soft Touch,Vernizes,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+1161095e-3803-4861-913f-8e419fb043fe,verniz-uv-total,Verniz UV Total,Vernizes,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+2686df14-314f-46de-b089-e858d0482065,verniz-blister,Verniz Blister,Vernizes,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+2368298b-f7df-4f72-ba7f-70ebb4e23364,lam-soft-touch,Laminação Soft Touch,Laminação,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+17d69ba1-395b-467d-b2bb-b75ff6d6e814,lam-pe-interna,Laminação P.E. Interna (Barreira),Laminação,"{""food-box""}",,,,True,2026-11-11 18:20:16.241218+00
+33446d3d-a261-450c-9451-0f7544950734,lam-holografica,Laminação Holográfica,Laminação,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+f7b07218-265e-4c2f-860e-cf28c84a75be,hot-dourado,Hotstamping Dourado,Estampagem / Hotstamping,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+27939c1a-399c-4e58-9b68-af85067f775e,hot-prata,Hotstamping Prata,Estampagem / Hotstamping,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+74682155-5538-453d-b575-174dc53928a4,hot-outros,Hotstamping Outras Cores,Estampagem / Hotstamping,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+a957bd1a-8f8e-4fa7-b53f-3b6947cd3570,alto-relevo,Alto Relevo,Relevos,"{""caixa-rigida"",""cartucho"",""sacola"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+15b9a12e-3ed2-4dc3-847d-2c3a235211c5,baixo-relevo,Baixo Relevo,Relevos,"{""caixa-rigida"",""cartucho"",""sacola"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+10107296-49c0-4398-855e-e91a424c5277,gofragem,Gofragem,Relevos,"{""caixa-rigida"",""cartucho"",""sacola"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+06cd77a8-f241-4443-9a3c-51a09b62b98c,ilhos,Ilhós,Estruturais & Acessórios,"{""caixa-rigida"",""cartucho"",""sacola""}",,,,True,2026-11-11 18:20:16.241218+00
+d7bb5820-0232-41ab-afdd-911263dec4fe,alca,Alça,Estruturais & Acessórios,"{""caixa-rigida"",""cartucho"",""sacola""}",,,,True,2026-11-11 18:20:16.241218+00
+10f2d64b-84e3-4c7e-af57-39bd6ddd4e7a,gorgurao,Cordão Gorgurão,Estruturais & Acessórios,"{""caixa-rigida"",""cartucho"",""sacola""}",,,,True,2026-11-11 18:20:16.241218+00
+86033676-9106-46e6-af6c-a5503ac19027,cetim,Cordão Cetim,Estruturais & Acessórios,"{""caixa-rigida"",""cartucho"",""sacola""}",,,,True,2026-11-11 18:20:16.241218+00
+162a91f8-b420-49c5-aaab-d9581c50d374,forro-interno-impresso,Forro Interno Impresso,Estruturais & Acessórios,"{""caixa-rigida""}",,,,True,2026-11-11 18:20:16.241218+00
+285bab78-fbba-4e74-8e36-bd092d606769,reforco-fundo,Reforço de Fundo,Estruturais & Acessórios,"{""sacola""}",,,,True,2026-11-11 18:20:16.241218+00
+03cef8ba-d4f1-44f6-b395-12be89b56fc8,reforco-boca,Reforço de Boca,Estruturais & Acessórios,"{""sacola""}",,,,True,2026-11-11 18:20:16.241218+00
+bb726897-4655-433c-a7cc-f33367765b1d,cordao-outros,Cordão (outros),Estruturais & Acessórios,"{""caixa-rigida"",""cartucho"",""sacola""}",,,,True,2026-11-11 18:20:16.241218+00
+f3005a88-f24e-4fd2-ac6a-8d0c3a38253a,janela-pet-018,"Janela PET 0,18 mm",Estruturais & Acessórios,"{""caixa-rigida"",""cartucho"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+8c9842f0-c5c0-408e-beb5-f3c83c2f7e7c,janela-pet-025,"Janela PET 0,25 mm",Estruturais & Acessórios,"{""caixa-rigida"",""cartucho"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+52007aa1-9dc4-45af-bcd1-5e7ab409a36a,janela-pet-030,"Janela PET 0,30 mm",Estruturais & Acessórios,"{""caixa-rigida"",""cartucho"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+54036699-d42d-4918-979a-c80b6e19b3b9,berco-cartao,Berço em Cartão,Estruturais & Acessórios,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+8a8e2773-19f4-4ba5-836a-32f67e18330f,berco-parana,Berço em Paraná,Estruturais & Acessórios,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+9a5046ed-0800-4930-81c6-9e9fa0aeb40d,berco-eva,Berço em EVA,Estruturais & Acessórios,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",,,,True,2026-11-11 18:20:16.241218+00
+7e0ce416-d19a-40a6-a5cb-4f8b918550ca,lam-pe-brilho,Laminação P.E. Brilho,Laminação,"{""cartucho"",""sacola"",""food-box""}",,,,True,2026-11-11 18:20:16.241218+00
+0842b21b-2fde-4d66-be4b-5a377c820fd5,lam-p-e-fosco,Laminação P.E. Fosco,Laminação,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box""}",,,,True,2026-11-27 12:42:09.143664+00
+3e7740e9-2ef2-4d2b-a9ae-88b43bb08a9d,lam-bopp-fosco,Laminação BOPP Fosco,Laminação,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",0.59,m2,3,True,2026-11-11 18:20:16.241218+00
+68d0f6a2-512c-411c-8cfb-715acd87f238,lam-bopp-prata,Laminação BOPP Prata,Laminação,"{""caixa-rigida"",""cartucho"",""sacola"",""outros""}",1.32,m2,3,True,2026-11-11 18:46:22.404514+00
+66c2c0e9-2ec1-4dda-910c-1097535e77c8,lam-bopp-brilho,Laminação BOPP Brilho,Laminação,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""outros""}",0.9,m2,3,True,2026-11-11 18:20:16.241218+00
+1d741e3d-a8bb-4491-8c4f-75a0df8f9d79,lam-bopp-preto-brilho,Laminação BOPP Preto Brilho,Laminação,"{""caixa-rigida"",""cartucho"",""sacola"",""outros""}",2.09,m2,3,True,2026-12-08 14:13:07.883004+00

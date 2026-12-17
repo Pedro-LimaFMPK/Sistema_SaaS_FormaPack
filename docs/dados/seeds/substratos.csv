@@ -1,0 +1,56 @@
+id,nome,categoria,gramatura_g,espessura_mm,valor_unitario,unidade_cobranca,prazo_entrega_dias,aplicacoes,ativo,created_at,updated_at
+3bf4cc50-29a9-40cf-9780-948ac243860e,Triplex 250g,Papel,250,,9.8,kg,,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:46:20.317617+00
+3c11c90a-08eb-4ad3-b50f-9178acb58e8c,Triplex 275g,Papel,275,,9.8,kg,,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:46:29.80766+00
+1b8028b7-1892-45ab-afe7-f7e95c61537e,Triplex 300g,Papel,300,,9.8,kg,,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:46:36.046739+00
+4458d219-4756-48ea-b6b8-01b69ef939fa,Couchê 225g,Papel,225,,11.0,kg,,"{""sacola"",""bercos-acessorios""}",True,2026-10-20 12:30:24.897561+00,2026-10-20 12:41:08.615564+00
+8c5f704a-bec8-431f-93ff-f06f949d43f2,EVA 10mm,EVA,,10.0,30.0,kg,,"{""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:41:27.711756+00
+0153e87c-e105-45d7-bdef-30a658c524c9,EVA 15mm,EVA,,15.0,30.0,kg,,"{""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:41:30.776887+00
+36c3dff9-cea3-40f5-a11c-2f878857fc1f,Microondulado,Papelão,,,6.4,kg,,"{""cartucho"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:47:56.03995+00
+e160aa79-52c9-4f06-81de-be644e38d6a1,Triplex 300g Laminado Ouro,Papel,300,,18.5,kg,,"{""cartucho"",""sacola"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:46:52.408866+00
+e03de4db-5f2f-4870-8d3d-e3d2760c1d64,Triplex 280G - Ibema,Papel,280,,8.5,kg,,"{""caixa-rigida"",""cartucho"",""sacola"",""food-box"",""bercos-acessorios"",""outros""}",True,2026-11-04 13:04:23.415024+00,2026-11-04 13:04:23.415024+00
+91366036-8e88-405a-b664-d94decac244c,Triplex 300g Laminado Prata,Papel,300,,18.5,kg,,"{""cartucho"",""sacola"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:46:56.292315+00
+32c93523-f5a3-4046-a48e-fdfd7cd1baac,Couché 210g,Papel,210,,11.0,kg,,"{""sacola"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:42:14.056696+00
+79355f4e-72ba-42d9-bf6c-b4fb0f232df6,Papel Especial,Papel,,,18.0,kg,,"{""caixa-rigida"",""cartucho"",""sacola"",""bercos-acessorios"",""outros""}",True,2026-10-09 17:50:37.783476+00,2026-11-10 10:42:22.013734+00
+c0bd46a8-1d26-41e9-9f03-d07e920d6412,Couché 120g,Papel,120,,11.0,kg,,"{""sacola"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:42:29.291456+00
+051ee03d-03ed-482d-adc3-5739fd6e957f,Couché 150g,Papel,150,,11.0,kg,,"{""caixa-rigida"",""sacola"",""bercos-acessorios"",""outros""}",True,2026-10-09 17:50:37.783476+00,2026-11-03 16:56:47.658671+00
+eeed90bf-3e4c-4c17-83e2-120b00f773dc,Duplex 205g,Papel,205,,8.5,kg,,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:42:57.008297+00
+76659df7-e88b-4c78-80cb-48230eca7e3a,Duplex 250g,Papel,250,,8.5,kg,,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:43:02.703188+00
+c6d5e8ad-63ef-4863-9cc3-39f0fe6eabf4,Duplex 276g,Papel,276,,8.5,kg,,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:43:07.978386+00
+9b617754-2164-4089-ae20-7bbe42a41af1,Kraft 276g,Papel,276,,7.5,kg,,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:43:25.699846+00
+daaeff2d-1870-4567-babb-6b54e4d8ddbf,Offset 240g,Papel,240,,7.5,kg,,"{""sacola"",""bercos-acessorios"",""outros""}",True,2026-10-09 17:50:37.783476+00,2026-11-13 17:58:17.604206+00
+14f67caf-b9e3-40b9-92d9-b78fe13e8c5c,Offset 150g + Papel Filtro,Papel,150,,14.0,kg,,"{""bercos-acessorios"",""outros""}",True,2026-10-09 17:50:37.783476+00,2026-11-13 17:57:22.980902+00
+5372af13-6335-434f-afa4-c14990b9f85e,Triplex 220g,Papel,220,,9.8,kg,,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:46:10.100579+00
+4f374020-ccab-443a-98de-91b45a17b779,Triplex 225g,Papel,225,,9.8,kg,,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:46:15.309263+00
+4a0472c2-43c1-44b0-91e0-0e09a8baddc8,Paraná 0.8mm,Papelão,,0.8,5.2,kg,,"{""caixa-rigida"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:48:00.918679+00
+416b363a-2751-451a-b120-6277f0b0b381,Paraná 1.9mm,Papelão,,1.9,5.2,kg,,"{""caixa-rigida"",""bercos-acessorios"",""outros""}",True,2026-10-09 17:50:37.783476+00,2026-11-03 16:56:19.347162+00
+f0f046a5-2bed-4454-89c9-042e7e498464,Triplex 310g,Papel,310,,9.8,kg,,"{""cartucho"",""food-box"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:47:32.902918+00
+f93a5711-c412-4786-805e-f4f81cc2ff1b,Paraná 2.0mm,Papelão,,2.0,5.2,kg,,"{""caixa-rigida"",""bercos-acessorios"",""outros""}",True,2026-10-09 17:50:37.783476+00,2026-11-03 16:56:24.750826+00
+332920e3-8903-4423-af88-e4b8ea2e392f,Triplex 325g,Papel,325,,9.8,kg,,"{""cartucho"",""food-box"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:47:41.269128+00
+715a717d-06fa-4972-8ac4-51f89a216b6b,Triplex 350g,Papel,350,,9.8,kg,,"{""cartucho"",""food-box"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:47:48.274824+00
+7c0cd9bb-594e-4d2d-ac59-27173382c2d1,Paraná 3.0mm,Papelão,,3.0,5.2,kg,,"{""caixa-rigida"",""bercos-acessorios"",""outros""}",True,2026-10-09 17:50:37.783476+00,2026-11-03 16:56:30.08372+00
+0aaf5185-b660-4295-af86-7cbb84b6cede,Couché 250g,Papel,250,,8.2,kg,,"{""sacola"",""bercos-acessorios"",""outros""}",True,2026-10-09 17:50:37.783476+00,2026-11-03 16:56:42.735297+00
+6c29d90d-2270-462a-b61d-303dca354fc1,"PET 0,18",Plástico,,0.18,24.0,kg,,"{""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:48:43.211068+00
+823c3533-e31b-4dca-8cf0-9b4ca834a514,"PET 0,25",Plástico,,0.25,24.0,kg,,"{""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:48:46.446014+00
+fa464160-e85f-4226-9407-39efb81f07a0,"PET 0,30",Plástico,,0.3,24.0,kg,,"{""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:48:50.046203+00
+c0f3b5a1-5909-4afe-ac8e-bf96b83bf206,PP (Polipropileno),Plástico,,,22.0,kg,,"{""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-10-20 12:48:53.225705+00
+9c8a8219-99e9-4128-afa0-73d816e496ba,Triplex 375g,Papel,375,,8.5,kg,,"{""cartucho"",""food-box"",""bercos-acessorios"",""outros""}",True,2026-10-23 13:44:06.357403+00,2026-10-23 13:44:06.357403+00
+f890eaa1-9d1c-4d04-a5a7-b47b44f62a6a,Paraná 1.2mm,Papelão,,1.2,5.2,kg,,"{""caixa-rigida"",""bercos-acessorios"",""outros""}",True,2026-10-09 17:50:37.783476+00,2026-11-03 16:56:05.190173+00
+c4bdd455-9cb4-45d7-81e5-27d43bd77890,Couché 170g,Papel,170,,11.0,kg,,"{""sacola"",""bercos-acessorios"",""outros""}",True,2026-10-09 17:50:37.783476+00,2026-11-03 16:56:52.802547+00
+c4fb896b-6761-4089-a02a-7dc6eb3c40fa,Offset 150g,Papel,150,,7.0,kg,,"{""caixa-rigida"",""sacola"",""bercos-acessorios"",""outros""}",True,2026-10-09 17:50:37.783476+00,2026-11-13 17:58:06.935166+00
+2e25b522-cfe9-4746-ad67-1c19aa54932b,Offset 180g,Papel,180,,7.2,kg,,"{""caixa-rigida"",""sacola"",""bercos-acessorios"",""outros""}",True,2026-10-09 17:50:37.783476+00,2026-11-13 17:57:38.696439+00
+5ca9bcd2-9732-4c6c-95a2-375f17824457,Offset 120g,Papel,120,,6.8,kg,,"{""caixa-rigida"",""sacola"",""bercos-acessorios"",""outros""}",True,2026-10-09 17:50:37.783476+00,2026-11-13 17:58:01.226877+00
+3a570758-2ddf-4321-a5e8-307b03e9ea4b,Duplex 300g,Papel,300,,8.5,kg,,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios"",""outros""}",True,2026-11-17 12:57:46.815223+00,2026-11-17 12:57:46.815223+00
+4965d3e4-4178-4a59-880a-668c12f6e45b,Duplex 325g,Papel,325,,9.0,kg,,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios"",""outros""}",True,2026-11-19 19:59:44.127975+00,2026-11-19 19:59:44.127975+00
+a7cb8140-fd9b-4d09-a7c4-294c039d4004,Couchê 240g,Papel,240,,8.3,kg,,"{""sacola"",""food-box"",""bercos-acessorios"",""outros""}",True,2026-11-30 11:41:22.431086+00,2026-11-30 11:41:22.431086+00
+238756d4-f711-4e1c-9878-f3dac3f1066a,Camurça,Papel,,,12.0,kg,,"{""caixa-rigida"",""bercos-acessorios""}",True,2026-12-07 16:56:17.366011+00,2026-12-07 16:56:17.366011+00
+1a8f4f2c-2509-4be2-9b4c-e1ef10e32e2a,Duplex 350g,Papel,350,,9.0,kg,,"{""cartucho"",""food-box"",""bercos-acessorios"",""outros""}",True,2026-12-07 16:56:45.584575+00,2026-12-07 16:56:45.584575+00
+6ae1a20e-9d03-4a80-9ab2-c03775ab17b3,Paraná 1.6mm,Papelão,,1.6,4.74,folha,15,"{""caixa-rigida"",""bercos-acessorios"",""outros""}",True,2026-10-09 17:50:37.783476+00,2026-12-08 14:13:07.883004+00
+12f7a68e-8676-4a7e-a49a-6eecd8ffae27,Triplex Ningbo,Papel,,,8.78,kg,3,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios""}",True,2026-12-08 14:13:07.883004+00,2026-12-08 14:13:07.883004+00
+6461af94-0054-4ea4-927e-a50adad40084,Triplex Vitabianco,Papel,,,11.0,kg,3,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios""}",True,2026-12-08 14:13:07.883004+00,2026-12-08 14:13:07.883004+00
+51d97b83-136d-42a0-9237-7fc4274e5d00,Triplex Supera White,Papel,,,11.14,kg,3,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios""}",True,2026-12-08 14:13:07.883004+00,2026-12-08 14:13:07.883004+00
+7d50d32e-5042-4a13-9a89-c7021c39391e,Couchê Nevia / Suzano Fosco,Papel,,,9.2,kg,4,"{""cartucho"",""sacola"",""food-box"",""outros""}",True,2026-12-08 14:13:07.883004+00,2026-12-08 14:13:07.883004+00
+21d13dc4-ad49-44db-b302-f33bde15c73b,Offset Chambril,Papel,,,10.14,kg,4,"{""caixa-rigida"",""sacola"",""bercos-acessorios"",""outros""}",True,2026-12-08 14:13:07.883004+00,2026-12-08 14:13:07.883004+00
+b92af82f-299b-4e78-bbf1-93ba98523d22,Kraft Klaliner,Papel,,,8.5,kg,,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios""}",True,2026-12-08 14:13:07.883004+00,2026-12-08 14:13:07.883004+00
+c7ec3478-964f-433a-81e8-96dd40b31a32,Kraft Eukaliner,Papel,,,8.15,kg,,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios""}",True,2026-12-08 14:13:07.883004+00,2026-12-08 14:13:07.883004+00
+6e30ea5e-28b3-4bc3-a297-b468475a2069,Paraná 1.6mm Face Branca,Papelão,,1.6,5.23,folha,15,"{""caixa-rigida"",""bercos-acessorios"",""outros""}",True,2026-12-08 14:13:07.883004+00,2026-12-08 14:13:07.883004+00
+86456c32-66a7-4997-ba00-5ea470f908a9,Klafold,Papel,,,8.65,kg,,"{""cartucho"",""sacola"",""food-box"",""bercos-acessorios""}",True,2026-10-09 17:50:37.783476+00,2026-12-08 14:22:59.914329+00

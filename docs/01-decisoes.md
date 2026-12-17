@@ -1,0 +1,96 @@
+# Registro de Decisões
+
+> Uma entrada por decisão. Não apagar decisões antigas: se mudar, criar nova entrada que substitui a anterior.
+> Formato: ID · data · quem decidiu · decisão · motivo
+
+## D-001 · 10/12/2026 · Júlio
+**Decisão:** o contexto compartilhado da equipe fica nos documentos do Projeto (pasta `contexto/`), não nos chats.
+**Motivo:** cada conversa com o Claude é individual; chats compartilhados são somente leitura. Os documentos do Projeto são visíveis a todos os membros e a toda nova conversa.
+
+## D-002 · 11/12/2026 · Júlio
+**Decisão:** ao final de cada conversa relevante, quem conversou pede ao Claude para registrar as atualizações nos documentos do Projeto (ver prompt padrão abaixo).
+**Motivo:** manter todos com o mesmo contexto. Registrar logo ao terminar reduz o risco de duas pessoas sobrescreverem o mesmo documento.
+
+## D-003 · 11/12/2026 · Júlio
+**Decisão:** quando o repositório de código for criado, a documentação oficial migra para o repo (`docs/` + `CLAUDE.md` na raiz), mantendo o Projeto sincronizado.
+**Motivo:** o Claude Code lê o repositório automaticamente, e o git dá versionamento e histórico.
+
+## D-004 · 11/12/2026 · Pedro (registrado por Júlio)
+**Decisão:** infraestrutura do sistema:
+- **Banco de dados e backend:** Supabase (Postgres, Auth, Storage, Realtime)
+- **Hospedagem da aplicação:** Vercel
+- **Backup:** servidor físico na própria Formapack, com sincronização periódica, como camada extra de proteção
+
+**Motivo:** dados críticos exigem banco gerenciado com recuperação por minuto (PITR); Supabase e Vercel têm região em São Paulo (baixa latência no apontamento por QR Code); Realtime atende ao Gantt e aos painéis do PCP; RLS separa o acesso por setor no próprio banco; dados no Brasil simplificam a LGPD. O Railway foi descartado para o banco por não ter região na América do Sul e deixar operação e recuperação por nossa conta.
+
+**Detalhamento:** `contexto/04-infraestrutura.md`.
+**Conversa de origem:** https://claude.ai/share/e3b30812-ad63-4b40-820a-d299153dfe77
+
+## D-005 · 11/12/2026 · Júlio — ⚠️ em revisão
+**Decisão:** as tarefas em segundo plano (PDFs, e-mails, rotinas agendadas) rodam nas Edge Functions do Supabase, sem serviço separado.
+**Motivo:** a base de código já usa React, dados vindos do Lovable e funções no Supabase; evita um terceiro fornecedor.
+**Revisão (11/12/2026):** a análise do código do Lovable (`05-analise-sistema-lovable.md`) mostrou que o sistema atual não usa Edge Functions: usa funções de servidor do TanStack Start, e os PDFs são gerados no navegador. Proposta: manter as funções de servidor rodando no Vercel e usar Edge Functions só para rotinas agendadas e webhooks. Aguardando confirmação da equipe.
+
+## D-006 · 11/12/2026 · Júlio
+**Decisão:** por ora, sem cópia em nuvem externa (S3/R2). O backup fica no Supabase e no servidor físico local.
+**Motivo:** ainda em definição; começar simples.
+**Risco aceito:** se o servidor local for destruído, restam só os 7 dias de backup do Supabase. Reavaliar até a entrada em produção. Opção em avaliação: Google Drive do plano Google da empresa.
+
+## D-007 · 17/12/2026 · Júlio
+**Decisão:** o sistema se organiza a partir do HUB Formapack com 6 módulos (Comercial, Compras, Produção, Estoque, Expedição, Financeiro/Administrativo) e um conjunto de cadastros mestres compartilhados. O acesso a cada módulo depende do privilégio do usuário. O que já existe nos dois sistemas Lovable (formapackorc e controledevigencias) é aproveitado e otimizado.
+**Motivo:** mapa de sessões desenhado pelo Júlio; detalhes em `contexto/06-mapa-modulos.md` e no whiteboard https://claude.ai/artifact/9eQqxheNUBJdzc7SSDpS42.
+
+## D-008 · 17/12/2026 · Júlio
+**Decisão:** Pré-Impressão e Desenvolvimento ficam juntos, como uma seção do módulo Produção (prototipagem, ficha F8, catálogo de facas, aprovação de arte). O Comercial abre a S.O.D., e a solicitação chega nessa seção.
+**Motivo:** a Formapack não tem divisão separada entre Pré-Impressão e Desenvolvimento; manter o desenvolvimento fora do módulo comercial.
+
+## D-009 · 17/12/2026 · Júlio — ⏳ pendente
+**Decisão:** as regras de permissão por perfil (quem vê e faz o quê em cada módulo) serão definidas depois. Até lá, o HUB é construído com o filtro por perfil preparado e o administrador vendo tudo.
+**Base técnica:** modelo de acesso do sistema controledevigencias (papéis, setores, módulos por usuário), ver `07-analise-sistema-vigencias.md`.
+
+## D-010 · 17/12/2026 · Júlio
+**Decisão:** setores produtivos: o Verniz faz parte de Impressão Silk; Fresa e Montagem de Caixa Rígida ganham seções próprias de apontamento em Produção.
+**Motivo:** os equipamentos de verniz são operados pelo setor de Silk; fresa e montagem de caixa rígida têm máquinas e apontamentos próprios.
+
+## D-011 · 17/12/2026 · Júlio
+**Decisão:** cadastros mestres:
+- Fornecedores vêm só da planilha CADASTRO_FORNECEDORES (os sistemas Lovable não tinham esse cadastro em uso).
+- Facas e demais ferramentais ficam fora da primeira carga: os dados têm muitos conflitos e serão filtrados antes.
+- Clientes: "Cubo In Box" é outro CNPJ da Formapack (campo `empresa`); Embalaê é um parceiro de produtos alimentícios, tratado como representante (campo `representante`).
+
+**Detalhamento:** `contexto/08-cadastros-mestres.md`; pendências em `contexto/09-pendencias.md`.
+
+## D-012 · 17/12/2026 · Daniela
+**Decisão:** o padrão visual do sistema é o design system Formapack (https://claude.ai/artifact/Q6oBWJ2CsF7qhurbsj518E), detalhado em `contexto/10-design-system.md`. Ele é a fonte oficial de cores, tipografia, espaçamentos, raios e componentes: no código, tudo entra pelos tokens (`tokens.css`), sem valores fixos. As cores partem da logo (laranja #F36218, verde #176042, cinza #656262): verde para a ação principal, laranja para marca, foco e chamadas de criação/QR Code.
+**Motivo:** um só padrão para os seis módulos e para o chão de fábrica; os nomes dos tokens seguem o shadcn, já usado nos legados (Tailwind 4 + shadcn/Radix).
+
+## D-013 · 17/12/2026 · Daniela
+**Decisão:** o texto principal no tema claro é azul-marinho #031027 (`foreground`, `card-foreground`, `popover-foreground`).
+**Motivo:** escolha da direção visual; contraste de 19:1 com o branco.
+
+## D-014 · 17/12/2026 · Daniela
+**Decisão:** tipografia em Helvetica: Bold (700) em títulos, números de destaque e botões que precisam se destacar; Regular (400) em todo o texto base. Sem outros pesos nem itálico. Substitui a Futura Md BT, base inicial.
+**Motivo:** comparação com Futura e Gotham: a Helvetica é a mais legível em números e tabelas (algarismos de largura igual). A Gotham foi descartada também porque o arquivo recebido não tinha licença.
+**Atenção:** onde a Helvetica não vem instalada (Windows, Android, terminais) aparece a Arimo, com as mesmas medidas. A licença web da Helvetica está em `09-pendencias.md`.
+
+## D-015 · 17/12/2026 · Daniela
+**Decisão:** raio único de 15px nos cantos de botões, campos, cartões, selos, diálogos e terminal; círculos e pílulas continuam redondos.
+**Motivo:** escolha da direção visual, testada no simulador de raios do design system.
+
+## D-016 · 17/12/2026 · Daniela
+**Decisão:** no terminal de apontamento, as ações do operador são botões redondos com símbolo e rótulo: Iniciar ▶ (azul), Pausar ❚❚ (âmbar), Próxima etapa ▶❚ (contorno), Finalizar ✓ (verde), Ocorrência ! (vermelho). A cor do botão é a cor do status que a ação gera. Só aparecem as ações válidas para o status, sempre na mesma ordem.
+**Motivo:** o operador age pelo símbolo, sem precisar ler; o rótulo tira a dúvida entre ações parecidas (parar a máquina é sempre Ocorrência, o ✓ é só Finalizar).
+
+## D-017 · 17/12/2026 · Daniela
+**Decisão:** barra de rolagem fina (8px), com alça em pílula e sem setas, inspirada no Atlas Service Desk.
+**Motivo:** referência escolhida pela direção visual; menos peso visual nas listas, tabelas e no menu.
+
+## D-018 · 17/12/2026 · Daniela
+**Decisão:** o sistema tem dois temas, fundo branco e fundo preto, com os mesmos tokens. O terminal de chão de fábrica usa sempre o fundo branco (proposta do design system, a validar com o Pedro na operação).
+**Motivo:** os dois temas foram apresentados lado a lado (canvas "Formapack — Programação da produção" e componente TelaPCP do design system); o fundo branco lê melhor no ambiente iluminado da fábrica.
+
+---
+
+## Prompt padrão de fim de conversa
+
+> Registre as atualizações desta conversa nos documentos da pasta `contexto/` do Projeto: novas decisões em 01-decisoes.md, avanços em 02-roadmap-e-status.md, novos termos em 03-glossario.md, mudanças de equipe em 00-equipe-e-personas.md, infraestrutura em 04-infraestrutura.md, módulos em 06-mapa-modulos.md e pendências em 09-pendencias.md. Leia cada documento antes de alterar e indique meu nome como autor.

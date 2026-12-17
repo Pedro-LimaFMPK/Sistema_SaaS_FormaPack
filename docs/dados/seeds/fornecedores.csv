@@ -1,0 +1,187 @@
+id,nome,tipo,regime_tributario,tipo_documento,documento,telefone_comercial,telefone_financeiro,emails_comercial,emails_financeiro,documento_cadastral_arquivo,grupo,insumos_descricao,ativo
+f7dc9ea4-c362-52f8-bd19-6bcc60887fcb,Digiwest,venda_e_servico,lucro_presumido,cnpj,21190136000181,5611-5566,3203-1065,"{""mara@skokie.com.br""}","{""cobranca@kcrbureau.com.br""}",Comprovante de Inscrição e Situação Cadastral.pdf,Serviço,"CHAPAS 615x724 (030) 
+ 795x1050 (030) E GRAVAÇÃO DE CHAPAS E FOTÓLITOS",True
+2e0699f1-c7c9-534c-9eef-7ad8ad0d6ff2,Papelão União,venda,lucro_real,cnpj,80995228000106,(49) 9946-1358,(49) 3336-3331,"{""rogerio@papelaouniao.com.br""}","{""ctf@papelaouniao.com.br""}",FICHA CADASTRAL PAPELAO UNIAO ATUALIZADA EM 02072025 (6).pdf,Cartão paraná,"PAPELÃO UNIÃO - CARTÃO PARANA 1,6MM PARDO
+PAPELÃO UNIÃO - CARTÃO PARANÁ 1,9MM PARDO
+PAPELAO UNIAO - CARTÃO PARANA PARDO 2.2MM 
+PAPELÃO UNIÃO -CARTÃO PARANA 1,9MM PARDO
+PAPELÃO UNIÃO -CARTÃO PARANA 1,9MM PARDO
+PAPELÃO UNIÃO-CARTÃO PARANA 1,6MM PARDO 1FACE BRAN",True
+bb593dba-5ea3-57a5-b4e2-6fbdd1353fec,JM ILHÓS,sem_nota,,,,(11) 94470-1115,(11) 94470-1115,"{""g.katiana.marangoni@outlook.com""}","{""g.katiana.marangoni@outlook.com""}",,Ilhoses,ILHOS N 51 DOURADO,True
+2f323ebe-9358-598d-b41a-4a6d9073d515,Furnax,venda,lucro_real,cnpj,00144257000117,(11) 99928-8891,(11) 99193-2077,"{""solucaolog1@furnax.com.br""}","{""lais@furnax.com.br""}",furnax.pdf,Cola Animal e Fita para Caixa Rígida,"011750 - ADESIVO COLA ZK32Q - CAPA DURA
+ 011751 - ADESIVO COLA ZK20M - CAPA DURA
+ 019754 FITA DE PAPEL BRANCA 19MMX250MT CX24UND",True
+033b2332-761d-5911-9c78-a9f55980667f,Sunchemical,venda,lucro_real,cnpj,01631626000169,(11) 99293-0660,(11) 2462-2500,"{""grasielle.sampaio@sunchemical.com""}","{""rinaldo.silva@sunchemical.com""}",Sunchemical.pdf,Tinta Offset,"90349596 - AMARELO PANTONE 011
+ 90349600 - LARANJA PANTONE 021
+90349603 - RED WARM PANTONE 031 2,5KG 560031A
+90349608 - VERMELHO RUBINE 041
+90349614 - VERMELHO RHODAMINE P 051
+90352447 - OURO METALSTAR 070001
+ METALSTAR ECO 10 0001 ORO RICO 91327128 1,5KG
+PO NIKKA ( ANTI-DECALQUE)",True
+885f771d-acf2-5be2-a098-f36f2492c38b,Rhamos e Brito,venda,lucro_real,cnpj,01746185000140,(11) 2421-0638,(11) 2425-5661,"{""andre@rhamosebrito.com.br""}","{""neia@rhamosebrito.com.br""}",Rhamos e Brito .pdf,Cola Bastão e Technomelt,COLA BASTÃO QUENTE BRANCA COD 101 - 11MM GROSSO CQ-4143 - COLA CONTRATIPO TECHMELT (8127) 138,True
+24b751ab-c074-53be-9eef-7c063de99f14,Druck Chemie,venda_e_servico,lucro_real,cnpj,02310481000167,(11) 97522-8660,(11) 3869-2943,"{""debora.dantas@druckchemie.com.br""}","{""michele.minhoto@druckchemie.com.br""}",FICHA CADASTRAL DRUCK CHEMIE (1).pdf,Insumos Gráficos e Coleta de Resíduos,04010 - FARBLOSER III C / 20 L (RESTAURADOR BLANQ) ALCOOL ISOPROPILICO GALAO C/ 20 LITROS,True
+8d3d8b5c-c330-5e52-8e86-3034fecac52f,Bottcher,venda,lucro_real,cnpj,02740399000172,(11) 98667-6075,(11) 2923-1919,"{""jair.augusto@boettcher-systems.com""}","{""financeiro@boettcher-systems.com""}",Cadastro Bottcher 2025_depto_comercial (1).pdf,Produtos Químicos e Materiais de Limpeza Industrial KBA,"00801812 - FR1000 SOLVENTE LIMPEZA
+ BOTTCHER - TEX ULTIMA 1070MMx500M - PANO KBA
+BOTTCHERIN TWISTER (LAVAGEM DE ROLARIA KBA )-20L",True
+66b4808e-782b-53a8-bc11-02093b5e0c39,Mp do Brasil,venda,lucro_real,cnpj,03289201000149,(11) 95214-6983,(11) 2088-7510,"{""contato2@mpdobrasil.com.br""}","{""financeiro@mpdobrasil.com.br""}",Ficha Cadastral MP.pdf,Hot Stamping,"WAP 
+M816 
+MKC-01",True
+4b41c18c-a5b7-5145-9d66-7a3ce5b0fc59,Nsp/Wg papéis,venda,lucro_real,cnpj,03426687000110,(11) 2217-7539,(11) 2217-7533,"{""vendas08@wgpapeis.com.br""}","{""cobranca@wgpapeis.com.br""}",Cadastro NSP Matriz.pdf,Papéis,"IBEMA - TRIPLEX SUPERA WHITE 
+KLABIN KRAFT KLALINER",True
+c5a993f7-ad56-5f7f-b4c1-0155033dd24b,Actega,venda,lucro_real,cnpj,03687143001000,(11) 2078-1230,(11) 2078-1230,"{""atendimento.actega.brasil@altana.com""}","{""financeiro.actega.brasil@altana.com""}",Actega.pdf,Verniz Offset e Tintas,UV-7017/31 VERNIZ SERIGRAFICO BRILHO,True
+edf288d9-a510-5259-a867-7290d990d29e,Agabê,venda,lucro_presumido,cnpj,03932641000253,(11) 2813-2301,(11) 95064-0191,"{""sheilla@agabe.com""}","{""contasareceber@agabe.com""}",Agabê.pdf,Produtos Químicos Silk,"004566 - DIZANO F4 4GRS FEAT VEDANTE
+004731 - REMOVEDOR VARIOSTRIP 9241 C/ 1LT
+004907 -EMULSAO VEDANTE DUALFILM AZ7 900ML
+59032628 - TIRA BUFFALO DUR 80 SHOR 3X50X9,5 - AM
+REMOVEDOR MONO DECACLEAN HR GEL C/ 3.600 ML",True
+0ad76aed-7cb4-5ea7-86ea-b33377618b0f,Crown,venda,lucro_presumido,cnpj,04207230000187,(11) 2409-2173,(11) 2409-2173,"{""thay@crowndobrasil.com.br""}","{""gustavo@crowndobrasil.com.br""}",Crown.pdf,Hot Stamping,"HOT XP77 
+HOT SP",True
+a936b6f6-a0b8-5c2c-848d-63adb2686168,KOENIG & BAUER ( BR,venda_e_servico,lucro_real,cnpj,04224227000171,(11) 97528-9331,(11) 93772-7231,"{""angelica.tomoyose@koenig-bauer.com""}","{""financeiro.brasil@koenig-bauer.com""}",Comprovante de Inscrição e Situação Cadastral koenig bauer.pdf,Produtos e peças kba,"CKBASHE00123 - SOLUCAO DE FONTE KBA GL C / 20 LTS
+IPA FREE FOUNTAIN SOLUTION 1.0 - SOLUÇAO FONTE KBA",True
+4183e25d-f33d-507e-a2f5-0c9286dde5c6,Promaster Insumos gráficos,venda,lucro_presumido,cnpj,06167062000250,(11) 2914-4411,(11) 99403-9264,"{""vendas@promastercanaletas.com.br""}","{""rosangela@promastercanaletas.com.br""}",Cadastro_Promaster Insumos Graficos_Filial.pdf,Canaletas para corte e vinco,"CANALETA 0,40 mm X 1,40 mm CC 25,2M CANALETA 0,40 mm X 1,00 mm - CC 25,2M",True
+cce87c5b-0d25-5f77-b33c-094a33f134e3,Packgraf,servico,lucro_presumido,cnpj,06914350000140,(11) 98603-8380,(11) 4634-1717,"{""orcamento@packgraf.com.br""}","{""financeiro@packgraf.com.br""}",FICHA CADASTRAL PACKGRAF.pdf,Serviço,"Impressão, laminação, verniz blister, verniz skin, acoplamento, corte e vinco e colagem",True
+f9dcbdb7-2b65-581d-baeb-0d76c1f6c6a1,Huber,venda,lucro_real,cnpj,07672995000186,(11) 4176-5500,(11) 94266-6198,"{""manuela.fidelis@hubergroup.com""}","{""financeiro@hubergroup.com""}",Huber.pdf,Tinta Offset,"41BR1495-0101 - LARANJA PANTONE 1495
+41RPE250/2 - RAPIDA ECO YELLOW ( K )
+ 41RPE250/NI - RAPIDA AMARELO ( Y )
+ 42BR036932 - ROSA PAYOT FP SOLIDEZ - CLARO
+ 42BR036934 ROSA INTENDO PAYOT FP SOLIDEZ 7 - ESCUR
+42RPE250/N2 - RAPIDA ECO MAGENTA ( M )
+43RPE250 - RAPIDA ECO CYAN ( C )
+ 47BR0000-0101 - BRANCO TRANSPARENTE PANTONE
+49RPE250 - RAPIDA ECO BLACK ( K )",True
+6cce4f02-aac6-5d1b-b540-e8cd932a637d,Duofilme,venda,lucro_real,cnpj,07788109000184,(19) 3229-0690 / (15) 99786-3070,(19) 3229-0690,"{""vendas3@duofilme.com.br""}","{""adm@duofilme.com.br""}",FICHA CADASTRAL - DUOFILME EMBALAGENS.pdf,Saco Plástico e Filme Stretch,"FILME STRETCH 500X0,25 (KG)
+ SACO PEBD 80X106X0,10",True
+9d656d42-1224-5bb9-998a-921ffcb87fdd,Transmogi,servico,lucro_presumido,cnpj,08143416000170,(19) 99292-1344,(19) 98932-9347,"{""logistica@transmogi.com.br""}","{""financeiro@transmogi.com.br""}",cartão cnpj.pdf,Serviço,Fretes no Geral,True
+324bcb33-e087-5d52-8066-5ac1f4e7033e,Advance Art,servico,simples_nacional,cnpj,09480979000117,(11) 98904-6063,(11) 3991-7582,"{""advanceart@advanceart.com.br""}","{""advanceart@advanceart.com.br""}",Advance Art.pdf,Serviço,Venda e gravação do fotolito,True
+73ba8660-0b0e-5603-bc4c-705170939258,INGEFLOC INDUSTRIA GERAL DE FLOCOS,venda,lucro_presumido,cnpj,10213355000112,(11) 94322-7976,,"{""contato@ingefloc.com.br""}","{""contato@ingefloc.com.br""}",Cadastro Ingefloc (1).pdf,Papel camurça,PAPEL CAMURCA,True
+c22a0b2d-28e8-5996-887b-4c553e2313d2,Toyo,venda,lucro_real,cnpj,11592963000148,(11) 2923-5124,(11) 2923-5116,"{""andre.machado@artience-toyoinkbrasil.com.br""}","{""financeiro@artience-toyoinkbrasil.com.br""}",Toyo.pdf,Tinta Offset,TKGOLD 0415 - TINTA IMPRESSAO TK OURO 876,True
+98b3ff16-cd00-597d-af6f-837066c1f84e,Blanqueta Virtual,venda,simples_nacional,cnpj,12256316000128,(11) 4021-0307,(11) 97987-2206,"{""vendas@blanquetavirtual.com.br""}","{""vendas2@blanquetavirtual.com.br""}",Blanqueta Virtual.pdf,Poliéster Cristal e Blanquetas Offset,"POLIESTER CRISTAL 100MIC - 1,30 M (ASTRALON)",True
+5fad2087-75b8-521a-94d7-aebf4d190dbe,Onpaper,venda,lucro_real,cnpj,14240001000118,(11) 2421-9404,(11) 2600-2316,"{""vendas8@onpaper.com.br""}","{""financeiro@onpaper.com.br""}",Ficha cadastral Onpaper Nov23.pdf,Papéis,CBR KLAFOLD,True
+b2e41b81-0f11-50f0-ac82-75b5541aa727,Suplema,venda,simples_nacional,cnpj,17871461000132,(11) 91085-1039,(11) 4051-2579,"{""vendas@suplema.com.br""}","{""financeiro@suplema.com.br""}",SUPLEMA-FICHA SUPLEMA CLICHES.pdf,Clichês,"LATÃO ,MAGNESIO,ZINCO E ALUMÍNIO",True
+e253a415-9774-55b5-8e27-3beafbb88b9b,COMPLEMENTUM SOLUÇÕES TÊXTEIS LTDA/ Progresso,venda,lucro_presumido,cnpj,18920557000106,(19) 99822-8715,(19) 3476-8005,"{""fabiana.costa@fitasprogresso.com.br""}","{""ctreceber@fitasprogresso.com.br""}",Progresso.pdf,Alças,"Fita cetim 278 sacola Ricardo almeida 2,2 x 60 cm",True
+e269a328-0648-5416-9c71-1b7bac8fc34c,MPP PAPEIS,venda,lucro_real,cnpj,20885135000199,(11) 96172-9520,(11) 96172-9520,"{""simone@mppdistribuidora.com.br""}","{""financeiro@mppdistribuidora.com.br""}",Comprovante de Inscrição e Situação Cadastral mpp papeis.pdf,Papéis,"SUZANO - SUPREMO ALTO ALVURA 
+TRIPLEX ALLYKING IDEAL GC1 HI BULK",True
+a69cb12e-6dc8-5b6c-8e7f-6580a825d085,ISAAC DE OLIVEIRA/MC MALHAS,venda,,cnpj,21935263000162,(11) 91004-5781,,"{""comercial@mcmalhas.com.br""}","{""comercial@mcmalhas.com.br""}",Dados cadastrais Mc malhas.pdf,Pano,PANO DE LIMPEZA (RETALHO BRANCO) C/ 25KG SACO,True
+ea636ab2-639b-5358-9fde-82ab14549631,Top Film,venda,lucro_real,cnpj,22183334000180,(19) 99274-6126,(19) 3804-1575,"{""kely@topfilmembalagens.com.br""}","{""kely@topfilmembalagens.com.br""}",TOP FILM EMBALAGENS.docx Atualizado 1.docx - Google Docs.pdf,Filme Stretch e Fita Gomada,"100.024 FITA GOMADA CRSI (61) PARDA 80x160M C/ 12 FILME STRETCH 500X0,25 (KG)",True
+f848676f-bb52-5e94-b6bb-758097a250e5,Senefelder,venda,lucro_real,cnpj,23615318000182,(11) 97548-7230,(11) 96907-6363,"{""pestanof@hotmail.com""}","{""joice@senefelderepresentacoes.com""}",SENEFELDER.pdf,Colas,853004 - MENIGLUE W750S,True
+6c2ff587-4685-58c8-a1e7-fb7f8332f5a6,Alphadruck,venda,lucro_real,cnpj,25037487000108,(11) 99952-7978,(11) 4449-4609,"{""vendas1@alphadruck.com""}","{""contasareceber@alphadruck.com""}",ALPHADRUCK - FICHA CADASTRAL (1).pdf,Colas,2862 - ALPHA COLA 380 - 5KG BA,True
+b08f39d2-e678-5175-b425-f6badae54a5e,Alto Vale,venda,lucro_real,cnpj,27118434000147,(11) 97070-3028,(47) 9169-2820,"{""vendas@brappel.com.br"",""rafael@brappel.com.br""}","{""comercial02@avc.ind.br""}",CADASTRO ALTO VALE.pdf,Cartão paraná,CARTÃO PARANA,True
+0530a496-ba8c-5124-944b-d21713d31574,Hl,venda_e_servico,lucro_real,cnpj,30108967000152,(11) 94377-7583,(11) 96587-7087,"{""comercial@hracabamentos.com.br""}","{""financeiro@hracabamentos.com.br""}",Ficha Cadastral -HL.pdf,Serviço,"LAMINAÇÃO FOSCA/ BRILHO /ADESIVADA / METALIZADA / SOFT TOUCH / ANTI RISCO 
+VERNIZ LOCALIZADO 
+VERNIZ TOTAL 
+VERNIZ TOTAL COM RESERVA DE BORRACHA 
+GOFRAGEM 
+ACOPLAMENTO CARTAO /CARTAO",True
+fdaf2b50-98d2-5ce7-8977-a18c106b4c46,OFSETE COMERCIO DE MATERIAIS,venda,lucro_presumido,cnpj,35425250000158,(11) 96183-5836,,"{""rafael@ofsete.com""}","{""financeiro@ofsete.com""}",Dados Cadastrais Ofsete com referencia.pdf,Blanqueta offset,BLANQUETA 1060X860 ESP. 1.96MM OF7 -0 VULCAN,True
+394f479b-862c-52da-9d0c-97af40bbb04b,Uvpack,venda,lucro_real,cnpj,35854264000197,(11) 99936-7437,(11) 3838-1832,"{""igor.carvalho@unipackprodutos.com.br""}","{""financeiro@uvpack.com.br""}",FICHA CADASTRAL - UNIPACK...pdf,BOPP e Serviço,"BOPP BRILHO
+BOPP FOSCO
+BOPP OURO
+BOPP PRATA
+BOPP PRETO BRILHO
+BOPP PRETO FOSCO
+SOFT TOUCH
+ANTI-RISCOServiço de Laminação, Verniz Localizado, Hot Stamping, Revestimento por Extrusão, Corte de Papel e Rebobinamento",True
+33cd5a62-ef0e-52ee-9341-a08b18457469,Vh Paper,venda,lucro_real,cnpj,38613828000198,(19) 99910-2641,(19) 99910-2641,"{""everton.rocha@vhpaper.com.br""}","{""iasmim.ferreira@vhpaper.com.br""}",CARTAO CNPJ SP.PDF,Papéis,CBR KLAFOLD KRAFT KLALINER,True
+5798ffcb-abf9-5dbb-b4d5-d07a4436b7eb,Forte Relevo,venda,simples_nacional,cnpj,39238534000196,(11) 94000-9258,(11) 94000-9258,"{""clicheriaforterelevo@gmail.com""}","{""clicheriaforterelevo@gmail.com""}",Forte relevo.pdf,Clichês,Alumínio e Latão,True
+1784432e-210e-5656-a040-12b74ac68d9d,Metalgamica,venda,lucro_real,cnpj,43623727000138,(11) 2782-7002,(11) 2782-6785,"{""vendas.angela@metalgamica.com.br""}","{""ctr.katia@metalgamica.com.br""}",Metalgamica.pdf,"Álcool Isopropílico, Antura e Papel Calibrado","ALCOOL ISOPROPILICO GALAO C/ 20 LITROS
+PAPEL CALIBRADO 0,15 760 X 1045
+PAPEL CALIBRADO 0,20 760 X 1045",True
+cc717895-73de-5704-98ce-5950cbe7bf36,Fabripel,venda,lucro_real,cnpj,43844646000168,(11) 95239-8820,(11) 3857-4222,"{""andreiza@fabripel.com.br""}","{""graciane@fabripel.com.br""}",Fabripel.jpeg,Papéis,"PAPIRUS - VITABIANCO 
+SUZANO - COUCHE",True
+a259d5a4-fd81-574c-a46a-5474cd900f6e,Ams,venda,simples_nacional,cnpj,45643009000159,(11) 96604-1202,(11) 4380-7063,"{""contato@amseva.com.br""}","{""contato@amseva.com.br""}",ficha cadastral ams tecnica.pdf,Eva,"EVA CINZA 2,10 X 1,10 - 10 MM",True
+9543db58-cde1-5041-a28d-958b72370a4c,Plascony,venda,lucro_real,cnpj,47882618000196,(11) 99165-2485,,"{""elisandra@plascony.com.br""}","{""financeiro@plascony.com.br""}",FICHA CADASTRAL PLASCONY.pdf,Pp,"PP FOSCO LISO 0,60 MM TRANSP. TRANSLÚCIDO",True
+fc7cd8e4-12ae-5dd5-a92e-102678a6ef36,Cinderela Fitas,venda,lucro_presumido,cnpj,49639800000146,(19) 99606-5760,(19) 99601-3470,"{""projetos.especiais@cinderelafitas.com.br""}","{""financeiro@cinderelafitas.com.br""}",Cinderela.pdf,Fitas para Alças (Gorgurão e Cetim),"FITA DE CETIM
+FITA GORGURAO",True
+db04c7b6-3ba0-5e9c-82ae-f6a33ebebf78,Celimar,venda,lucro_real,cnpj,50200401000163,(11) 4040-5544,(11) 2690-5095,"{""priscila@celiplast.com.br""}","{""sandra@celimarfilmes.com.br""}",CADASTRO CELIMAR.pdf,BOPP e PE,"BOPP BRILHO
+BOPP FOSCO
+SOFT TOUCH
+PEBD PELICULA 14 INTERNO FILME DE POLIÉSTER",True
+c244a68c-b468-597e-8591-cb1c798b4280,Sulamericana,venda,lucro_real,cnpj,52769684000194,(19) 99613-7520,(19) 99676-1124,"{""mirelle@sulamericanapapel.com.br""}","{""financeiro1@sulamericanapapel.com.br""}",Comprovante de Inscrição e Situação Cadastral Sulamericana.pdf,Cartão paraná,"SULAMERICANA - CARTAO PARANÁ 1,6 PARDO
+SULAMERICANA-PARANÁ C1 FACE BRANC 1,6",True
+160658dd-e704-56dd-afdf-0aa606f44ec9,Gru Trading / Ppl,venda,lucro_presumido,cnpj,52959215000138,(11) 2636-1181,(11) 2636-1181,"{""vendas@grupor2paper.com.br""}","{""patricia@grupor2paper.com.br""}",cartao CNPJ R2 paper.pdf,Papéis,"NEVIA - COUCHE
+ NINGBO - TRIPLEX C1S
+ SUZANO - COUCHE DESIGN",True
+5d5e3b7d-9173-5df6-9696-4bf15d1be26b,Nova Suporte,servico,simples_nacional,cnpj,53540099000180,(11) 96957-1008,(11) 94797-1197,"{""orcamento@novosuporte.com""}","{""financeiro@novosuporte.com""}",Dados Cadastrais ( Novo Suporte 2 )_100437.pdf,Serviço,,True
+71009b5f-a67b-5840-be33-82903dab7cc6,NICEFIX/MARCELO BANNWART,venda,simples_nacional,cnpj,55766664000158,98262-8027,98262-8027,"{""marcellobannwart5@gmail.com""}","{""marcellobannwart5@gmail.com""}",NICEFIX COMERCIO DE PRODUTOS ADESIVOS LTDA..pdf,Imãs e fita dupla face,"IMÃ NEODIMIO 10x2 N-35 - PASTILHA IMÃ NEODIMIO 8x1,5 N-35 - PASTILHA",True
+1266b658-7b9a-5c36-ab2d-4086cd59227d,Artte Legal,servico,lucro_real,cnpj,56908467000199,(11) 98641-8843,(11) 98593-5141,"{""fabiana.chagas@artteservicos.srv.br""}","{""pedro.bitelli@artteservicos.srv.br""}",Ficha Cadastral - Artte Serviços (2).pdf,Serviço,Colagem e colocação de fita dupla face e alças,True
+7ac563f0-edab-5246-aff6-fa82090cd8d2,Agabê/ screen,venda,simples_nacional,cnpj,60692944000107,(11) 2813-2301,(11) 95064-0191,"{""sheilla@agabe.com""}","{""contasareceber@agabe.com""}",Agabê/ screen.pdf,Silk,Tensionamento/Troca de tela Silk,True
+dd58dfb0-3767-5acb-8b9a-9233d4248ddf,Papirus,venda,lucro_real,cnpj,60856077000947,(11) 97327-2231,(11) 2125-3941,"{""cpereira@papirus.com""}","{""mcesare@papirus.com""}",Ficha_Cadastral_Papirus_2025.pdf,Papéis,TRIPLEX - VITABIANCO,True
+cdd8d8b0-1526-52d9-9680-85f0781ee343,STRATI,venda,lucro_real,cnpj,61136980000149,(13) 99649-4236,,{},{},DADOS CADASTRAIS - STRATI.pdf,Blanqueta offset,344 – BLANQUETA 1060X860 ESP. 1.96MM OF7-0 VULCAN,True
+46b34076-6e67-5822-987f-4148fa68987f,Maglioca,venda,lucro_presumido,cnpj,61259784000161,(11) 97705-1005,3611-2111,"{""sandra@maglioca.com.br""}","{""luzia@maglioca.com.br""}",Maglioca.pdf,Papéis,Triplex e Offset,True
+d2a4913f-51da-5b2e-828f-747211d23809,Tecnopaint,venda,lucro_real,cnpj,61520045000181,(12) 99727-7386,(12) 99668-4476,"{""vendas01.pinda@tecnopaint.com.br""}","{""financeiro01@tecnopaint.com.br""}",Ficha Cadastral HB Tintas e Vernizes Ltda .pdf,Tintas e Químicos Silk,"SSXR-2090-L RETARDADOR ÚNICO (SILK)
+ SUMUC-1315 - BRANCO DINA (SILK)",True
+065de719-b8f8-5702-8cc5-7f1522ecdf49,Vsp Papeis,venda,lucro_presumido,cnpj,61608295000178,(11) 93008-3126,(11) 99973-1534,"{""iara@vsppapeis.com.br""}","{""cobranca2@vsppapeis.com.br""}",Cadastro VSP.pdf,Papéis Especiais,"PAP CLEAR PLUS 
+VERGE DIAMANTE 
+MARKATTO SUTILLE ALASKA 
+COLOR PLUS LOS ANGELES",True
+475f8bf9-659f-55e3-8f25-aaaa2c55a2ee,Nika Distribuidora,venda,simples_nacional,cnpj,63563893000101,(11) 99176-7723,(11) 99176-9884,"{""rafael@brappel.com.br"",""vendas@brappel.com.br""}","{""nikadistribuidora@gmail.com""}",NIKA_.pdf,Cola Animal,COLA GEL PR 32 SL - COLA ANIMAL,True
+5dd60ea1-2d5c-58b4-8a69-68e9dd296d23,Csa ( Afigraf),servico,simples_nacional,cnpj,64530122000172,(11) 94000-9258,(11) 96249-9088,"{""gilberto@afigraf.com.br""}","{""gilberto@afigraf.com.br""}",CADASTRO CSA-14-08-2026.pdf,Serviço,Serviço de Afiação das facas da Guilhotina,True
+5fe710b4-a78a-549b-a2a9-e5ebe29a1035,CALDENSE EMBALAGENS,venda,lucro_real,cnpj,65380321000104,(35) 9100-3434,(35) 99986-5927,"{""andre@caldenseembalagens.com.br""}","{""anakarina@caldenseembalagens.com.br""}",Cadastro Caldense 2025.pdf,Caixas de Embarque,"CAIXA EMBARQUE PÁSCOA ONDA C (370 x 257 x 186)
+CX Nº 03
+CX Nº 07
+CX EMBARQUE NATAL OFNER PANETONE GENOVES
+CX EMBARQUE NATAL OFFNER HEXAGONAL TAMPA
+CX EMBARQUE NATAL OFFNER HEXAGONAL BASE
+CX Nº 06",True
+b715af3e-e811-5447-846d-deaafc7d63d5,Aquários,servico,simples_nacional,cnpj,65464273000132,(11) 97266-4623,(11) 4198-6188,"{""aquariossp@aquariossp.com.br""}","{""aquariossp@aquariossp.com.br""}",Aquarios.pdf,Serviço,Dobra de Bulas,True
+8ba23e6e-40b8-5730-ab5f-82db942ac7d3,Braslimpo,venda,lucro_real,cnpj,65833410000169,(11) 2081-8032,(11) 2081-8300,"{""charlene.matias@braslimpo.com.br""}","{""maisa.cruz@braslimpo.com.br""}",Ficha Cadastral Braslimpo.pdf,Produtos de limpeza,Diversos,True
+43369785-4759-549b-b808-f259e173d0ac,Brazillaser,venda,lucro_presumido,cnpj,66630765000113,(11) 4197-5048,(11) 99651-6259,"{""brazillaser@uol.com.br""}","{""contab.mario@terra.com.br""}",Brazillaser.doc - Google Docs.pdf,Facas de Corte e Vinco e Clichês,Facas e Clichês de Latão,True
+96e9a8ae-232a-5666-8b9d-8f7d2cd723bf,Big American,venda,lucro_presumido,cnpj,68866227000310,(11) 97685-0845,(11) 99398-8328,"{""joao@bigamerican.com.br""}","{""financeiro@grupobigamerican.com.br""}",FICHA CADASTRAL - BIG AMERICAN.pdf,Bopp,"BOPP BRILHO
+BOPP FOSCO
+BOPP OURO
+BOPP PRATA
+ BOPP PRETO BRILHO
+ BOPP PRETO FOSCO
+SOFT TOUCH
+ANTI-RISCO",True
+db8b534c-b1ad-5b87-a329-7819532ea1c1,Canopus,venda,lucro_real,cnpj,68958487000153,(11) 4093-8900,(11) 4093-8900,"{""daniela@canopusquimica.com.br""}","{""william@canopusquimica.com.br""}",Canopus.pdf,Verniz Silk,UV-7017/31 VERNIZ SERIGRAFICO BRILHO,True
+a176ca53-951d-5d8d-855c-c034df6467d7,DERFLON COMERCIAL,venda,lucro_presumido,cnpj,68998798000146,(11) 92055-4241,(11) 3931-0627,"{""derflon@derflon.com.br""}","{""derflon@derflon.com.br""}",FICHA CADASTRAL (4)derflon.pdf,Teflon/manta térmica,"TEFLON 0,13 TEFLON 0,08",True
+0a5f99be-09e8-59c2-bf3f-f44972bad962,PlastSet,servico,,cnpj,72026982000100,(11) 99973-0612,(11) 99973-0612,"{""plastset@terra.com.br""}","{""plastset@terra.com.br""}",Comprovante de Inscrição e Situação Cadastral Plastset.pdf,Serviço,"Corte e Vinco, Laminação, PEBD, Hot Stamping, Colagem, Empastamento e Gofragem (2 Modelos)",True
+c40c5271-ff85-5990-9f9c-6a669fd35d23,KOIMAS,venda,lucro_presumido,cnpj,74690439000120,(11) 99705-7480,,"{""vendas5@koimas.com.br""}","{""financeiro@koimas.com.br""}",Ficha_Cadastral_-_Koimas_LTDA_16122026101552375.pdf,Imãs,"IMÃ NEODIMIO 8x1,5 N-35 - PASTILHA IMÃ NEODIMIO 10x2 N-35 - PASTILHA",True
+fd1fcfee-7410-5b43-83c7-b0cec29c6fd6,Quimagraf,venda,lucro_real,cnpj,77764736000241,(11) 94733-2908,(41) 99719-4416,"{""simone@quimagraf.com.br""}","{""financeiro@quimagraf.com.br""}",Dados cadastrais Quimagraf São Paulo - PDF.pdf,BOPP e Álcool Isopropílico,"ALCOOL ISOPROPILICO GALAO C/ 20 LITROS Brilho
+Bopp Fosco
+Bopp Anti risco
+Bopp Hi tac
+Bopp Soft touch 
+ Bopp Pet prata",True
+84be0f8d-a19b-55ce-8d3e-8726da7e8306,Frantin,venda,lucro_real,cnpj,94613072000310,(11) 2506-6291,(11) 2506-6105,"{""vendassp@frantin.com.br""}","{""financeirosp@frantin.com.br""}",Frantin.pdf,Bopp,"BOPP BRILHO
+BOPP FOSCO
+BOPP OURO
+BOPP PRATA
+ SOFT TOUCH
+ANTI-RISCO",True
+3dd0a666-830e-55b0-bdaa-d0caf3af5e57,Bronzart,venda,,,,,,{},{},,Clichês,"Zinco, magnésio, alumínio e latão",True
+41ca5522-c562-58d6-ac20-5ffa2ef7e576,CARBON COMPONENTES IMPORTACAO E EXPORTACAO LTDA,venda,,,,,,{},{},,Carvão,PEÇA DE CARVÃO 53x12x12,True
+34e8bc40-11f5-5c82-8964-6229e6a8b689,Cordon Textil/Najar,venda,,,,,,{},{},,Alças/Fitas,"CORDÃO P.P 4/2 
+ CORDÃO TR ALGODÃO ENCH 5/1 X 45CM CORTE ALVEJADO
+FITA CETIM 
+FITA GORGURAO",True
+4699d1e2-b2d3-5476-8a4d-01700f6949d0,Fenix Toalheiro,venda,,,,,,"{""vendas@fenixtoalheiro.com.br""}","{""financeiro@fenixtoalheiro.com.br""}",,Pano,PANO DE LIMPEZA (RETALHO BRANCO),True
+788cd29f-6314-558d-a21a-e337c478e10f,Garciquimica,venda,,,,,,{},{},,Colas,"138 - 8127 COLA (TECHNOMELT) HENKEL C/ 25KG
+322 - AQUENCE LA 9187
+ 4233 - COLA TECHNOMELT PS 4233 UV CX C/ 14,2KG",True
+6b574b03-4aa6-5e7c-a064-b91635f08416,Genesis,venda,,,,,,{},{},,Produtos silk,TINTA UV INISILK BRANCO,True
+72176cef-fe8d-5b8b-8a47-2e0312d70e2e,Ibema,venda,,,,,,{},{},,Papéis,IBEMA - TRIPLEX SUPERA WHITE,True
+ec3695e4-b109-5e32-8982-14935f497ed6,Kurz,venda,,,,,,{},{},,Hot Stamping,,True
+7602f5f5-b250-57e0-a5fc-0ce606a3960c,Laser Facas,venda_e_servico,,,,,,{},{},,Facas de corte e vinco,FACAS DE CORTE E VINCO,True
+adf0453f-523d-5dd3-99ed-af05e504eb0f,Meteora,venda,,,,,,{},{},,Pebd e poliester,PEBD PELICULA 14 INTERNO,True
+5fab009d-9c69-55b7-bbed-7381568115df,Microondulado,venda,,,,,,{},{},,Microondulado,MICRO ONDULADO -OFFSET ONDA E CMC BRANCO,True
+b3da8bb9-8f8d-51f4-917a-427723d65dc8,Mônaco/Carlos Scigliano,venda,,,,,,{},{},,Papéis,"NEVIA - COUCHE 
+ OFFSET",True
+ab371c15-3da2-5373-8b03-4271ad45ff83,Nathuralgroup,venda,,,,,,{},{},,Verniz,"900810 - ECOP SEAL 90-0810
+900810 - ECOP SEAL 90-0810
+1010 ECOP TP BU 1010-50 - PRIMER",True
+2060c436-dd2f-5423-ab2e-7effe225a28f,PAIME SERVIÇOS,venda,,,,,,{},{},,Chapinhas,"CHAPINHA PLACA ACO SAE 14X0,65 ZINCADA P/ IMÃ",True
+a3f5b92e-a96e-5f83-93f6-357b90cdbcb8,Real laser,venda_e_servico,simples_nacional,,,(11) 97538-5155,(11) 2533-5618,{},{},,Facas de corte e vinco,FACAS DE CORTE E VINCO,True
+8ecea47b-71d4-591b-9753-34093f184a8d,Sanplast,venda,lucro_real,,,(48) 9629-7511,,"{""vendas1@sanplast.ind.br""}",{},,Pet,PET REC CRISTAL/ABA ANTIBLOK,True
+a0b0b085-6ebe-540d-879b-8d65af3cf587,Superset,venda,,,,,,{},{},,Químicos KBA,ALCOOL ISOPROPILICO GALAO C/ 20 LITROS QUEROSENE GL C/ 18LTS,True
+c3781c2b-5e77-5097-aefb-97ad82a3dbfe,TOPCOAT,venda,,,,,,{},{},,Verniz kba,"TOP100BA - VERNIZ BRILHO
+TOP440BA - VERNIZ FOSCO",True
+65786d48-be75-5301-af71-f27006e8e2cc,VITALIA,venda,,,,,,{},{},,Papéis,POPLAR TRIPLEX GC1,True
+42f8efe3-6c10-5428-b2ac-4fdea700faa1,W DO BRASIL,venda,,,,,,{},{},,Bopp,BOPP FOSCO,True
+2a503418-bf5c-54f5-a1f3-9f07f2751eab,GoldLabel,,,,,,,{},{},,,,True
+296f577c-71aa-5b12-96c8-8e9ab7f4d8a0,GREGORY BANNWART,,,,,,,{},{},,,,True
+6cdbc26d-81ab-5160-9e2f-7c41528fc188,Progresso Fitas,,,,,,,{},{},,,,True
+ff40fede-dfa9-59cf-8454-7c46f12d21df,PSG - PEÇAS E SUPRIMENTOS GRÁFICOS,,,,,,,{},{},,,,True
+630c6cec-a022-5e26-a86f-f2f274cc6156,SÓ J TRANSP & ESTOPAS LTDA,,,,,,,{},{},,,,True

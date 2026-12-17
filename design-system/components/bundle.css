@@ -1,0 +1,160 @@
+/* Formapack — estilos dos componentes. Carregado depois de tokens.css. Prefixo de classe: fp- */
+/* Arimo: substituta web com as mesmas medidas da Helvetica, para Windows e Android, onde a Helvetica não vem instalada. */
+@import url('https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap');
+
+body { margin: 0; font-family: var(--font-sans); font-weight: 400; background: var(--background); color: var(--foreground); -webkit-font-smoothing: antialiased; }
+.fp-stage { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
+.fp-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.fp-rotulo { font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); }
+.fp-num { font-variant-numeric: tabular-nums; }
+.fp-codigo { font-family: var(--font-mono); font-size: 14px; }
+
+/* Foco: 2px de folga na cor do fundo + 2px sólidos em --ring */
+.fp-focus:focus-visible, .fp-btn:focus-visible, .fp-input:focus-visible, .fp-select:focus-visible, .fp-nav a:focus-visible {
+  outline: none; box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--ring);
+}
+
+/* ---------- Button ---------- */
+.fp-btn { font: inherit; font-weight: 400; font-size: 15px; line-height: 20px; min-height: var(--alvo-toque); padding: 0 var(--space-4);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  border-radius: var(--radius-md); border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+.fp-btn-primary, .fp-btn-destaque, .fp-btn-destructive, .fp-btn-chao { font-weight: 700; }
+.fp-btn-primary { background: var(--primary); color: var(--primary-foreground); }
+.fp-btn-primary:hover { background: var(--primary-hover); }
+.fp-btn-destaque { background: var(--destaque); color: var(--destaque-foreground); }
+.fp-btn-secondary { background: var(--secondary); color: var(--secondary-foreground); }
+.fp-btn-outline { background: var(--background); color: var(--foreground); border-color: var(--input); }
+.fp-btn-outline:hover { background: var(--muted); }
+.fp-btn-ghost { background: transparent; color: var(--foreground); }
+.fp-btn-ghost:hover { background: var(--muted); }
+.fp-btn-destructive { background: var(--destructive); color: var(--destructive-foreground); }
+.fp-btn-sm { min-height: 32px; font-size: 13px; padding: 0 var(--space-3); }
+.fp-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.fp-btn-chao { min-height: var(--alvo-toque-chao); font-size: 24px; line-height: 28px; letter-spacing: .02em; text-transform: uppercase; padding: 0 var(--space-8); border-radius: var(--radius-lg); }
+
+/* ---------- Field ---------- */
+.fp-field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 220px; }
+.fp-label { font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--foreground); }
+.fp-input, .fp-select { font: inherit; font-size: 15px; height: var(--alvo-toque); padding: 0 var(--space-3); border: 1px solid var(--input);
+  border-radius: var(--radius-md); background: var(--background); color: var(--foreground); box-sizing: border-box; }
+.fp-input::placeholder { color: var(--muted-foreground); }
+.fp-help { font-size: 13px; line-height: 18px; color: var(--muted-foreground); }
+.fp-field.is-erro .fp-input { border-color: var(--destructive); }
+.fp-field.is-erro .fp-help { color: var(--destructive); }
+
+/* ---------- StatusBadge ---------- */
+.fp-status { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 var(--space-2); border-radius: var(--radius-sm);
+  font-size: 12px; line-height: 16px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.fp-status::before { content: ""; width: 8px; height: 8px; border-radius: var(--radius-full); background: currentColor; flex: none; }
+.fp-status-aguardando { background: var(--status-aguardando-bg); color: var(--status-aguardando-fg); }
+.fp-status-setup { background: var(--status-setup-bg); color: var(--status-setup-fg); }
+.fp-status-producao { background: var(--status-producao-bg); color: var(--status-producao-fg); }
+.fp-status-parada { background: var(--status-parada-bg); color: var(--status-parada-fg); }
+.fp-status-concluida { background: var(--status-concluida-bg); color: var(--status-concluida-fg); }
+.fp-status-parada::before { border-radius: 0; transform: rotate(45deg); width: 7px; height: 7px; }
+.fp-status-aguardando::before { background: transparent; box-shadow: inset 0 0 0 2px currentColor; }
+.fp-atraso { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--destructive); }
+.fp-atraso::before { content: "!"; display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: var(--radius-full); background: var(--destructive); color: var(--destructive-foreground); font-size: 11px; }
+
+/* ---------- Card ---------- */
+.fp-card { background: var(--card); color: var(--card-foreground); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
+.fp-kpi { font-weight: 700; font-size: 40px; line-height: 44px; font-variant-numeric: tabular-nums; }
+.fp-kpi-delta { font-size: 13px; color: var(--muted-foreground); }
+.fp-card-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+
+/* ---------- DataTable ---------- */
+.fp-table { width: 100%; border-collapse: collapse; background: var(--card); color: var(--card-foreground); font-size: 15px; border: 1px solid var(--border); }
+.fp-table th { text-align: left; font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); background: var(--muted); padding: 0 var(--space-3); height: 36px; border-bottom: 1px solid var(--border); font-weight: 400; }
+.fp-table td { padding: 0 var(--space-3); height: var(--linha-tabela); border-bottom: 1px solid var(--border); }
+.fp-table tr:last-child td { border-bottom: 0; }
+.fp-table tbody tr:hover { background: var(--muted); }
+.fp-table tr.is-selecionada { background: var(--accent); }
+.fp-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Sidebar ---------- */
+.fp-sidebar { width: var(--sidebar-largura); background: var(--sidebar); color: var(--sidebar-foreground); padding: var(--space-4) var(--space-3); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-4); }
+.fp-sidebar img { height: 28px; align-self: flex-start; margin: 0 var(--space-2); }
+.fp-nav { display: flex; flex-direction: column; gap: 2px; }
+.fp-nav .fp-nav-grupo { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; padding: var(--space-3) var(--space-3) var(--space-1); }
+.fp-nav a { color: inherit; text-decoration: none; font-size: 15px; height: 40px; display: flex; align-items: center; padding: 0 var(--space-3); border-radius: var(--radius-md); }
+.fp-nav a:hover { background: var(--sidebar-accent); }
+.fp-nav a[aria-current="page"] { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); }
+.fp-nav a[aria-current="page"]::after { content: ""; width: 6px; height: 6px; background: var(--marca-laranja); margin-left: auto; }
+
+/* ---------- GanttBar ---------- */
+.fp-gantt { display: grid; grid-template-columns: 220px 1fr; border: 1px solid var(--border); background: var(--card); font-size: 13px; }
+.fp-gantt-head { display: contents; }
+.fp-gantt-head > div { height: 32px; border-bottom: 1px solid var(--border); background: var(--muted); }
+.fp-gantt-horas { display: grid; grid-template-columns: repeat(8, 1fr); }
+.fp-gantt-horas span { font-size: 12px; color: var(--muted-foreground); padding: 8px 6px; border-left: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.fp-gantt-maquina { padding: 0 var(--space-3); height: 48px; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+.fp-gantt-maquina small { color: var(--muted-foreground); font-size: 12px; }
+.fp-gantt-trilho { position: relative; height: 48px; border-bottom: 1px solid var(--border);
+  background-image: linear-gradient(to right, var(--border) 1px, transparent 1px); background-size: calc(100% / 8) 100%; }
+.fp-bar { position: absolute; top: 8px; height: 32px; border-radius: var(--radius-sm); padding: 0 var(--space-2); box-sizing: border-box;
+  display: flex; align-items: center; gap: 6px; font-size: 12px; overflow: hidden; white-space: nowrap; color: var(--status-on); }
+.fp-bar-aguardando { background: var(--status-aguardando); }
+.fp-bar-setup { background: var(--status-setup); color: var(--status-setup-on); }
+.fp-bar-producao { background: var(--status-producao); }
+.fp-bar-parada { background: var(--status-parada); }
+.fp-bar-concluida { background: var(--status-concluida); }
+.fp-bar.is-atrasada { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--destructive); }
+.fp-agora { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--marca-laranja); }
+
+/* ---------- ApontamentoTerminal ---------- */
+.fp-terminal { background: var(--background); color: var(--foreground); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-5); max-width: 760px; }
+.fp-terminal-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); }
+.fp-terminal-setor { font-weight: 700; font-size: 32px; line-height: 38px; }
+.fp-terminal-os { font-weight: 700; font-size: 64px; line-height: 68px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.fp-terminal-info { font-size: 22px; line-height: 30px; color: var(--muted-foreground); }
+.fp-terminal-info b { color: var(--foreground); font-weight: 700; }
+.fp-terminal-acoes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-3); }
+.fp-terminal .fp-status { height: 36px; font-size: 16px; padding: 0 var(--space-3); }
+.fp-progresso { height: 12px; background: var(--muted); border-radius: var(--radius-sm); overflow: hidden; }
+.fp-progresso > span { display: block; height: 100%; background: var(--primary); }
+
+/* ---------- BotaoSimbolo (chão de fábrica) ---------- */
+/* Círculo com símbolo universal (play, pausa, próximo, parar, ocorrência) e rótulo curto embaixo. */
+.fp-simbolos { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: flex-start; }
+.fp-simbolo { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: var(--foreground);
+  display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-2); -webkit-tap-highlight-color: transparent; }
+.fp-simbolo-circulo { width: calc(var(--alvo-toque-chao) + var(--space-6)); height: calc(var(--alvo-toque-chao) + var(--space-6));
+  border-radius: var(--radius-full); display: grid; place-items: center; box-sizing: border-box; transition: transform .08s ease-out, filter .08s; }
+.fp-simbolo-circulo svg { width: 44px; height: 44px; fill: currentColor; }
+.fp-simbolo-finalizar .fp-simbolo-circulo svg { width: 52px; height: 52px; }
+.fp-simbolo-rotulo { font-weight: 700; font-size: 18px; line-height: 22px; letter-spacing: .04em; text-transform: uppercase; }
+.fp-simbolo:active .fp-simbolo-circulo { transform: scale(.94); filter: brightness(.9); }
+.fp-simbolo:focus-visible { outline: none; }
+.fp-simbolo:focus-visible .fp-simbolo-circulo { box-shadow: 0 0 0 3px var(--background), 0 0 0 6px var(--ring); }
+.fp-simbolo-iniciar .fp-simbolo-circulo { background: var(--status-producao); color: var(--status-on); }
+.fp-simbolo-pausar .fp-simbolo-circulo { background: var(--status-setup); color: var(--status-setup-on); }
+.fp-simbolo-proxima .fp-simbolo-circulo { background: var(--card); color: var(--foreground); border: 3px solid var(--foreground); }
+.fp-simbolo-finalizar .fp-simbolo-circulo { background: var(--status-concluida); color: var(--status-on); }
+.fp-simbolo-ocorrencia .fp-simbolo-circulo { background: var(--destructive); color: var(--destructive-foreground); }
+.fp-simbolo-sm .fp-simbolo-circulo { width: var(--alvo-toque); height: var(--alvo-toque); }
+.fp-simbolo-sm .fp-simbolo-circulo svg { width: 18px; height: 18px; }
+.fp-simbolo-sm .fp-simbolo-rotulo { font-size: 12px; line-height: 16px; }
+.fp-terminal-simbolos { display: flex; justify-content: space-around; gap: var(--space-4); padding-top: var(--space-2); }
+
+/* ---------- BarraRolagem ---------- */
+/* Fina, alça em pílula com folga de 2px, trilho discreto. Chrome, Edge e Safari: ::-webkit-scrollbar. Firefox: scrollbar-color. */
+::-webkit-scrollbar { width: var(--barra-rolagem); height: var(--barra-rolagem); }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: var(--radius-full); border: 2px solid var(--scrollbar-track); }
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: var(--scrollbar-thumb-hover); }
+::-webkit-scrollbar-corner { background: var(--scrollbar-track); }
+::-webkit-scrollbar-button { display: none; }
+.fp-sidebar ::-webkit-scrollbar-track, .fp-sidebar::-webkit-scrollbar-track, .fp-sidebar ::-webkit-scrollbar-corner { background: var(--sidebar); }
+.fp-sidebar ::-webkit-scrollbar-thumb, .fp-sidebar::-webkit-scrollbar-thumb { background: var(--scrollbar-sidebar-thumb); border-color: var(--sidebar); }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); }
+  .fp-sidebar, .fp-sidebar * { scrollbar-color: var(--scrollbar-sidebar-thumb) var(--sidebar); }
+}
+.fp-rolagem { overflow: auto; overscroll-behavior: contain; }
+
+/* ---------- AjusteRaios (simulador) ---------- */
+.fp-ajuste { display: grid; grid-template-columns: 260px 1fr; gap: var(--space-6); align-items: start; }
+.fp-ajuste-controle { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); background: var(--muted); border-radius: var(--radius-md); }
+.fp-ajuste-valor { font-weight: 700; font-size: 40px; line-height: 44px; font-variant-numeric: tabular-nums; }
+.fp-ajuste input[type=range] { width: 100%; accent-color: var(--primary); height: var(--alvo-toque); }
+.fp-ajuste-amostras { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
