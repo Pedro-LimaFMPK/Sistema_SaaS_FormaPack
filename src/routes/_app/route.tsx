@@ -1,0 +1,65 @@
+import { useEffect, useState } from "react";
+import { Outlet, createFileRoute, redirect, useRouterState } from "@tanstack/react-router";
+import { Sidebar } from "@/components/layout/Sidebar";
+import { TelaCarregando } from "@/components/layout/TelaCarregando";
+import { Topo } from "@/components/layout/Topo";
+import { temSessao, useAcesso } from "@/lib/acesso";
+import { aplicarTema, temaSalvo } from "@/lib/tema";
+import { cn } from "@/lib/utils";
+
+/** Área logada do escritório: exige sessão, desenha barra lateral e topo. */
+export const Route = createFileRoute("/_app")({
+  ssr: false,
+  beforeLoad: async () => {
+    if (!(await temSessao())) throw redirect({ to: "/login" });
+  },
+  pendingComponent: TelaCarregando,
+  pendingMs: 0,
+  component: AreaLogada,
+});
+
+function AreaLogada() {
+  const { carregando, erro, acesso } = useAcesso();
+  const caminho = useRouterState({ select: (s) => s.location.pathname });
+  const [menuAberto, setMenuAberto] = useState(false);
+
+  // Volta ao tema escolhido ao sair do terminal (que força o claro).
+  useEffect(() => aplicarTema(temaSalvo(), false), []);
+  useEffect(() => setMenuAberto(false), [caminho]);
+
+  if (carregando) return <TelaCarregando />;
+  if (erro || (acesso && !acesso.ativo)) {
+    return (
+      <div className="flex min-h-screen items-center justify-center p-6 text-center">
+        <p className="max-w-md">
+          {erro
+            ? "Não foi possível carregar seu acesso. Recarregue a página; se continuar, avise o administrador."
+            : "Seu usuário está inativo. Fale com o administrador do sistema."}
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-screen overflow-hidden bg-background">
+      <Sidebar className="hidden md:flex" />
+      {menuAberto ? (
+        <div className="fixed inset-0 z-40 flex md:hidden">
+          <Sidebar className="shadow-lg" />
+          <button
+            type="button"
+            aria-label="Fechar menu"
+            className="flex-1 bg-sidebar opacity-60"
+            onClick={() => setMenuAberto(false)}
+          />
+        </div>
+      ) : null}
+      <div className={cn("flex min-w-0 flex-1 flex-col")}>
+        <Topo onAbrirMenu={() => setMenuAberto(true)} />
+        <main className="flex-1 overflow-y-auto">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
