@@ -1,0 +1,11 @@
+legado
+node_modules
+.output
+.vercel
+design-system
+docs
+supabase
+public
+src/routeTree.gen.ts
+package-lock.json
+*.md
