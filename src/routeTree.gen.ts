@@ -9,50 +9,256 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteRouteImport } from './routes/_app/route'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as TerminalRouteRouteImport } from './routes/terminal/route'
+import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppHubRouteImport } from './routes/_app/hub'
+import { Route as TerminalIndexRouteImport } from './routes/terminal/index'
+import { Route as TerminalSetorRouteImport } from './routes/terminal/$setor'
+import { Route as AppModuloIndexRouteImport } from './routes/_app/$modulo/index'
+import { Route as AppModuloSecaoRouteImport } from './routes/_app/$modulo/$secao'
+import { Route as AppCadastrosSecaoRouteImport } from './routes/_app/cadastros/$secao'
 
-const IndexRoute = IndexRouteImport.update({
+const AppRouteRoute = AppRouteRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerminalRouteRoute = TerminalRouteRouteImport.update({
+  id: '/terminal',
+  path: '/terminal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppHubRoute = AppHubRouteImport.update({
+  id: '/hub',
+  path: '/hub',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const TerminalIndexRoute = TerminalIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TerminalRouteRoute,
+} as any)
+const TerminalSetorRoute = TerminalSetorRouteImport.update({
+  id: '/$setor',
+  path: '/$setor',
+  getParentRoute: () => TerminalRouteRoute,
+} as any)
+const AppModuloIndexRoute = AppModuloIndexRouteImport.update({
+  id: '/$modulo/',
+  path: '/$modulo/',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppModuloSecaoRoute = AppModuloSecaoRouteImport.update({
+  id: '/$modulo/$secao',
+  path: '/$modulo/$secao',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppCadastrosSecaoRoute = AppCadastrosSecaoRouteImport.update({
+  id: '/cadastros/$secao',
+  path: '/cadastros/$secao',
+  getParentRoute: () => AppRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof AppIndexRoute
+  '/terminal': typeof TerminalRouteRouteWithChildren
+  '/login': typeof LoginRoute
+  '/hub': typeof AppHubRoute
+  '/terminal/$setor': typeof TerminalSetorRoute
+  '/terminal/': typeof TerminalIndexRoute
+  '/$modulo/$secao': typeof AppModuloSecaoRoute
+  '/cadastros/$secao': typeof AppCadastrosSecaoRoute
+  '/$modulo/': typeof AppModuloIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/hub': typeof AppHubRoute
+  '/terminal/$setor': typeof TerminalSetorRoute
+  '/': typeof AppIndexRoute
+  '/terminal': typeof TerminalIndexRoute
+  '/$modulo/$secao': typeof AppModuloSecaoRoute
+  '/cadastros/$secao': typeof AppCadastrosSecaoRoute
+  '/$modulo': typeof AppModuloIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_app': typeof AppRouteRouteWithChildren
+  '/terminal': typeof TerminalRouteRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_app/hub': typeof AppHubRoute
+  '/terminal/$setor': typeof TerminalSetorRoute
+  '/_app/': typeof AppIndexRoute
+  '/terminal/': typeof TerminalIndexRoute
+  '/_app/$modulo/$secao': typeof AppModuloSecaoRoute
+  '/_app/cadastros/$secao': typeof AppCadastrosSecaoRoute
+  '/_app/$modulo/': typeof AppModuloIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/terminal'
+    | '/login'
+    | '/hub'
+    | '/terminal/$setor'
+    | '/terminal/'
+    | '/$modulo/$secao'
+    | '/cadastros/$secao'
+    | '/$modulo/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/login'
+    | '/hub'
+    | '/terminal/$setor'
+    | '/'
+    | '/terminal'
+    | '/$modulo/$secao'
+    | '/cadastros/$secao'
+    | '/$modulo'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/terminal'
+    | '/login'
+    | '/_app/hub'
+    | '/terminal/$setor'
+    | '/_app/'
+    | '/terminal/'
+    | '/_app/$modulo/$secao'
+    | '/_app/cadastros/$secao'
+    | '/_app/$modulo/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  AppRouteRoute: typeof AppRouteRouteWithChildren
+  TerminalRouteRoute: typeof TerminalRouteRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terminal': {
+      id: '/terminal'
+      path: '/terminal'
+      fullPath: '/terminal'
+      preLoaderRoute: typeof TerminalRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/': {
+      id: '/_app/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/hub': {
+      id: '/_app/hub'
+      path: '/hub'
+      fullPath: '/hub'
+      preLoaderRoute: typeof AppHubRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/terminal/': {
+      id: '/terminal/'
+      path: '/'
+      fullPath: '/terminal/'
+      preLoaderRoute: typeof TerminalIndexRouteImport
+      parentRoute: typeof TerminalRouteRoute
+    }
+    '/terminal/$setor': {
+      id: '/terminal/$setor'
+      path: '/$setor'
+      fullPath: '/terminal/$setor'
+      preLoaderRoute: typeof TerminalSetorRouteImport
+      parentRoute: typeof TerminalRouteRoute
+    }
+    '/_app/$modulo/': {
+      id: '/_app/$modulo/'
+      path: '/$modulo'
+      fullPath: '/$modulo/'
+      preLoaderRoute: typeof AppModuloIndexRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/$modulo/$secao': {
+      id: '/_app/$modulo/$secao'
+      path: '/$modulo/$secao'
+      fullPath: '/$modulo/$secao'
+      preLoaderRoute: typeof AppModuloSecaoRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/cadastros/$secao': {
+      id: '/_app/cadastros/$secao'
+      path: '/cadastros/$secao'
+      fullPath: '/cadastros/$secao'
+      preLoaderRoute: typeof AppCadastrosSecaoRouteImport
+      parentRoute: typeof AppRouteRoute
     }
   }
 }
 
+interface AppRouteRouteChildren {
+  AppHubRoute: typeof AppHubRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppModuloSecaoRoute: typeof AppModuloSecaoRoute
+  AppCadastrosSecaoRoute: typeof AppCadastrosSecaoRoute
+  AppModuloIndexRoute: typeof AppModuloIndexRoute
+}
+
+const AppRouteRouteChildren: AppRouteRouteChildren = {
+  AppHubRoute: AppHubRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppModuloSecaoRoute: AppModuloSecaoRoute,
+  AppCadastrosSecaoRoute: AppCadastrosSecaoRoute,
+  AppModuloIndexRoute: AppModuloIndexRoute,
+}
+
+const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
+  AppRouteRouteChildren,
+)
+
+interface TerminalRouteRouteChildren {
+  TerminalSetorRoute: typeof TerminalSetorRoute
+  TerminalIndexRoute: typeof TerminalIndexRoute
+}
+
+const TerminalRouteRouteChildren: TerminalRouteRouteChildren = {
+  TerminalSetorRoute: TerminalSetorRoute,
+  TerminalIndexRoute: TerminalIndexRoute,
+}
+
+const TerminalRouteRouteWithChildren = TerminalRouteRoute._addFileChildren(
+  TerminalRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  AppRouteRoute: AppRouteRouteWithChildren,
+  TerminalRouteRoute: TerminalRouteRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
