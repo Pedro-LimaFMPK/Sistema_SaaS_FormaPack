@@ -19,14 +19,14 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-primary text-primary-foreground shadow-sm hover:-translate-y-px hover:bg-primary-hover hover:shadow-md",
+          "bg-primary peso-titulo text-primary-foreground shadow-sm hover:-translate-y-px hover:bg-primary-hover hover:shadow-md",
         destaque:
-          "bg-destaque text-destaque-foreground shadow-sm hover:-translate-y-px hover:brightness-95 hover:shadow-md",
+          "bg-destaque peso-titulo text-destaque-foreground shadow-sm hover:-translate-y-px hover:brightness-95 hover:shadow-md",
         secondary: "bg-secondary text-secondary-foreground hover:brightness-97",
         outline: "border-border bg-card text-foreground hover:border-input hover:bg-muted",
         ghost: "bg-transparent text-foreground hover:bg-muted",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-sm hover:-translate-y-px hover:brightness-95 hover:shadow-md",
+          "bg-destructive peso-titulo text-destructive-foreground shadow-sm hover:-translate-y-px hover:brightness-95 hover:shadow-md",
       },
       size: {
         default: "min-h-alvo-toque px-4",

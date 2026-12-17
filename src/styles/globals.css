@@ -6,7 +6,6 @@
  */
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource-variable/inter/opsz.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -203,31 +202,22 @@
   --text-chao-botao: 700 24px/28px var(--font-sans); /* Rótulo de botão grande no terminal, em Helvetica Bold. */
 }
 
-/* ---------- 2b) Ajustes sobre os tokens (D-022, provisório até a Daniela validar) ----------
- * Fonte Inter (variável, empacotada no app) no lugar de Helvetica/Arimo, com pesos
- * 400 (texto), 500 (botões e menus) e 600 (títulos). Títulos com espaçamento levemente
- * fechado, como recomendado para a Inter em tamanhos grandes.
+/* ---------- 2b) Ajustes sobre os tokens ----------
+ * Fonte: Helvetica Bold (700) e Regular (400), como na D-014, sem Arimo (decisão do
+ * Pedro, 17/12/2026). Onde a Helvetica não estiver instalada, o navegador usa a
+ * sans-serif do sistema até a licença web da Helvetica (pendência) ser resolvida.
  */
 :root {
-  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: Helvetica, "Helvetica Neue", sans-serif;
   --peso-texto: 400;
-  --peso-medio: 500;
-  --peso-titulo: 600;
-  --text-display: 600 40px/44px var(--font-sans);
-  --text-h1: 600 30px/38px var(--font-sans);
-  --text-h2: 600 22px/30px var(--font-sans);
-  --text-h3: 600 17px/24px var(--font-sans);
-  --text-body-lg: 400 16px/26px var(--font-sans);
-  --text-body: 400 14px/22px var(--font-sans);
-  --text-small: 400 13px/18px var(--font-sans);
-  --text-rotulo: 500 11px/16px var(--font-sans);
-  --text-chao-numero: 700 64px/68px var(--font-sans);
-  --text-chao-titulo: 600 32px/38px var(--font-sans);
-  --text-chao-corpo: 400 22px/30px var(--font-sans);
-  --text-chao-botao: 600 22px/28px var(--font-sans);
-  --tracking-titulo: -0.02em;
-  --duracao: 180ms;
+  --peso-medio: 400;
+  --peso-titulo: 700;
+  --tracking-titulo: 0;
+  /* Movimento: interface fluida (pedido do Pedro, 17/12/2026) */
+  --duracao: 200ms;
+  --duracao-tela: 650ms;
   --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --curva-tela: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 /* ---------- 3) Tokens expostos ao Tailwind ---------- */
@@ -329,7 +319,6 @@
   }
   body {
     margin: 0;
-    font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
     font: var(--text-body);
     background: var(--background);
@@ -409,12 +398,6 @@
   transition-duration: var(--duracao);
   transition-timing-function: var(--curva);
 }
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition-duration: 0s !important;
-    animation-duration: 0s !important;
-  }
-}
 @utility num {
   font-variant-numeric: tabular-nums;
 }
@@ -461,7 +444,7 @@
 /* Rótulo do BotaoSimbolo: valores de design-system/components/bundle.css (.fp-simbolo-rotulo). */
 @utility texto-simbolo-rotulo {
   font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 18px;
   line-height: 22px;
   letter-spacing: 0.04em;
@@ -474,5 +457,89 @@
     box-shadow:
       0 0 0 3px var(--background),
       0 0 0 6px var(--ring);
+  }
+}
+
+/* ---------- Transição entre telas: "varredura" ----------
+ * A cada navegação, uma faixa verde com borda laranja atravessa a área de conteúdo
+ * da esquerda para a direita, revelando a tela nova; a anterior recua e esmaece.
+ * Barra lateral e topo ficam parados. Usa a View Transitions API (Chrome, Edge,
+ * Safari); onde não houver, só a faixa passa.
+ * As animações ficam ligadas mesmo com "reduzir movimento" do sistema: a fluidez é
+ * requisito do Pedro (17/12/2026) e esta máquina tem a opção ligada no Windows.
+ */
+.tela-conteudo {
+  view-transition-name: conteudo;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(conteudo) {
+  animation-duration: var(--duracao-tela);
+}
+::view-transition-old(conteudo) {
+  animation: tela-sai var(--duracao-tela) var(--curva-tela) both;
+}
+::view-transition-new(conteudo) {
+  animation: tela-entra var(--duracao-tela) var(--curva-tela) both;
+}
+@keyframes tela-sai {
+  to {
+    opacity: 0;
+    transform: translateX(-3%) scale(0.985);
+    filter: blur(2px);
+  }
+}
+@keyframes tela-entra {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.varredura {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  height: 100%;
+  z-index: 30;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    color-mix(in srgb, var(--primary) 6%, transparent) 70%,
+    color-mix(in srgb, var(--primary) 16%, transparent) 97%,
+    var(--marca-laranja) 99.6%
+  );
+  box-shadow: 8px 0 24px -4px color-mix(in srgb, var(--marca-laranja) 45%, transparent);
+  animation:
+    varrer var(--duracao-tela) var(--curva-tela) both,
+    varrer-some 160ms linear calc(var(--duracao-tela) - 160ms) both;
+}
+@keyframes varrer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes varrer-some {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Conteúdo da tela sobe de leve ao entrar (também sem View Transitions). */
+.tela-conteudo > :not(.varredura) {
+  animation: conteudo-sobe var(--duracao-tela) var(--curva) both;
+}
+@keyframes conteudo-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }

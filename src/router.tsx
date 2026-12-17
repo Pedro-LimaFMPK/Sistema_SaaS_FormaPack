@@ -11,6 +11,10 @@ export function getRouter() {
     context: { queryClient },
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
+    // Troca de tela com a transição "varredura" (globals.css). Navegadores sem
+    // View Transitions trocam direto, sem erro.
+    defaultViewTransition: true,
+    defaultPreload: "intent",
   });
 }
 

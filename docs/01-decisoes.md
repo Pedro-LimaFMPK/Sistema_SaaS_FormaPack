@@ -104,10 +104,14 @@
 **Motivo:** base técnica preparada para a D-009, que continua pendente (admin vê tudo).
 **Detalhamento:** `docs/11-plano-etapa-3.md` §5 e `supabase/migrations/20261217010000_acesso.sql`.
 
-## D-022 · 17/12/2026 · Pedro — ⏳ validar com a Daniela
+## D-022 · 17/12/2026 · Pedro — ❌ revogada (ver D-023)
 **Decisão:** a interface usa a fonte **Inter** (variável, empacotada no app) no lugar de Helvetica/Arimo, com pesos 400 (texto), 500 (botões e menus) e 600 (títulos); títulos com espaçamento levemente fechado. Botões e itens de menu ganham transições suaves (180 ms) e leve elevação no hover. Logo da barra lateral centralizada, com 20px de margem das bordas.
 **Substitui:** a parte de tipografia da D-014 (família Helvetica/Arimo e pesos 400/700), até validação.
 **Motivo:** o Pedro achou a interface com aparência "iniciante"; no Windows a Helvetica não existe e a Arimo deixava o texto com cara de Arial. Os valores ficam em `src/styles/globals.css` (bloco "2b"), sobre os tokens do design system, sem editar a cópia de `design-system/`.
+
+## D-023 · 17/12/2026 · Pedro
+**Decisão:** revoga a D-022. A fonte é a da D-014: **Helvetica Bold (700) e Regular (400)**, sem Arimo como substituta e sem outra fonte. Onde a Helvetica não estiver instalada, aparece a sans-serif do sistema até a licença web da Helvetica ser resolvida (pendência). "Melhorar o layout" quer dizer fluidez: animações e transições, não troca de identidade visual. Mantidos da D-022: botões e menus com transições suaves e a logo da barra lateral centralizada com 20px de margem.
+**Motivo:** o padrão visual é o do design system (D-012, D-014); a fluidez é o que faltava.
 
 ---
 

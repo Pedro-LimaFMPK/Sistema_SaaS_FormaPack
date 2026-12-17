@@ -128,3 +128,9 @@ Regras de negócio, orçamento, pedidos, O.S., migração de dados dos legados a
 - **Banco:** as duas migrações e o seed foram validados num Postgres limpo (PGlite), com testes das regras de acesso (admin vê os 8 módulos; usuário vê os do setor ou a lista própria; usuário comum não consegue se dar o papel admin). Ainda **não** foram aplicados no projeto Supabase da nuvem (pendência).
 - **Verificação:** build, typecheck, lint e verificar-tokens sem erros; prévia conferida no navegador (login, HUB, módulo, cadastros, terminal; temas claro e escuro; celular).
 - **Diferença do plano:** cadastros e configurações usam a mesma rota de frame; só Cadastros tem rota própria com tabela.
+
+## 10. Fluidez (17/12/2026, pedido do Pedro)
+- **Fonte:** Helvetica Bold/Regular da D-014, sem Arimo (D-023; a D-022 foi revogada).
+- **Menu lateral:** ao deixar o mouse sobre um módulo (110 ms), a lista dele abre deslizando, com os itens em cascata; descer pela lista não a fecha; parar sobre outro módulo abre esse e fecha o anterior. Durante a animação (380 ms) nenhum outro módulo abre, para o item que passa sob o mouse não disparar sem querer. Ao sair do menu, volta ao módulo da tela atual.
+- **Troca de tela ("varredura"):** View Transitions do TanStack Router. A tela anterior recua e esmaece; uma faixa verde com borda laranja atravessa a área de conteúdo e revela a tela nova (650 ms, faixa e revelação sincronizadas). Barra lateral e topo ficam parados.
+- **Reduzir movimento:** as animações ficam ligadas mesmo com a opção do Windows ligada (esta máquina tem a opção ligada, por isso antes não se via animação nenhuma).

@@ -21,6 +21,11 @@ export const Route = createFileRoute("/_app")({
 function AreaLogada() {
   const { carregando, erro, acesso } = useAcesso();
   const caminho = useRouterState({ select: (s) => s.location.pathname });
+  // A faixa da transição parte quando a tela nova é desenhada (rota resolvida),
+  // no mesmo instante da View Transition.
+  const telaDesenhada = useRouterState({
+    select: (s) => s.resolvedLocation?.pathname ?? s.location.pathname,
+  });
   const [menuAberto, setMenuAberto] = useState(false);
 
   // Volta ao tema escolhido ao sair do terminal (que força o claro).
@@ -56,7 +61,9 @@ function AreaLogada() {
       ) : null}
       <div className={cn("flex min-w-0 flex-1 flex-col")}>
         <Topo onAbrirMenu={() => setMenuAberto(true)} />
-        <main className="flex-1 overflow-y-auto">
+        <main className="tela-conteudo relative flex-1 overflow-y-auto">
+          {/* Faixa que atravessa a área de conteúdo a cada troca de tela */}
+          <span key={telaDesenhada} aria-hidden className="varredura" />
           <Outlet />
         </main>
       </div>

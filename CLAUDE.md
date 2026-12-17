@@ -24,7 +24,7 @@ Idioma: interface, documentação e mensagens de commit em português do Brasil.
 - Seguir `docs/10-design-system.md`. Copiar `design-system/tokens.css` para o `globals.css` (trocar `[data-theme="dark"]` por `.dark`) e expor os tokens no `@theme inline` do Tailwind 4.
 - As classes `fp-*` de `design-system/components/bundle.css` e os `preview.html` são a referência visual; no app, aplicar os mesmos tokens nas variantes dos componentes shadcn (ex.: variante `destaque` no Button).
 - Nenhuma cor, fonte, raio ou espaçamento fixo no código: sempre pelos tokens (nomes no padrão shadcn: `background`, `foreground`, `primary`, `destaque`, `status-*`…).
-- Fonte Inter (D-022, provisório; antes Helvetica/Arimo da D-014), pesos 400/500/600; raio de 15px; temas fundo branco e fundo preto; terminal de chão de fábrica sempre no fundo branco, com os botões de símbolo (D-016).
+- Helvetica Bold em títulos e botões de destaque, Regular no texto base, sem Arimo e sem outra fonte (D-014, D-023); raio de 15px; temas fundo branco e fundo preto; terminal de chão de fábrica sempre no fundo branco, com os botões de símbolo (D-016).
 - Logos em `public/brand/`: colorida sobre fundo claro, branca sobre a barra lateral e o tema escuro; símbolo para favicon e cabeçalho do terminal. Não recolorir nem redesenhar.
 - Ícones Lucide; status sempre com a palavra, nunca só pela cor.
 - A fonte oficial é o design system no claude.ai (link em `docs/10-design-system.md`); se ele mudar, atualizar a cópia em `design-system/`.
