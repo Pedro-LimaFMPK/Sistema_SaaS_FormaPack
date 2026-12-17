@@ -54,15 +54,15 @@ export function ApontamentoTerminal({
       <dl className="grid grid-cols-1 gap-x-8 gap-y-1 texto-chao-corpo text-muted-foreground sm:grid-cols-2">
         <div>
           <dt className="inline">Cliente: </dt>
-          <dd className="inline font-bold text-foreground">{os.cliente}</dd>
+          <dd className="inline peso-titulo text-foreground">{os.cliente}</dd>
         </div>
         <div>
           <dt className="inline">Etapa: </dt>
-          <dd className="inline font-bold text-foreground">{os.etapa}</dd>
+          <dd className="inline peso-titulo text-foreground">{os.etapa}</dd>
         </div>
         <div className="sm:col-span-2">
           <dt className="inline">Produto: </dt>
-          <dd className="inline font-bold text-foreground">{os.produto}</dd>
+          <dd className="inline peso-titulo text-foreground">{os.produto}</dd>
         </div>
       </dl>
 

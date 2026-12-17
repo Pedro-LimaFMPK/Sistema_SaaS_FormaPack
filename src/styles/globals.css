@@ -6,8 +6,7 @@
  */
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource/arimo/400.css";
-@import "@fontsource/arimo/700.css";
+@import "@fontsource-variable/inter/opsz.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -204,6 +203,33 @@
   --text-chao-botao: 700 24px/28px var(--font-sans); /* Rótulo de botão grande no terminal, em Helvetica Bold. */
 }
 
+/* ---------- 2b) Ajustes sobre os tokens (D-022, provisório até a Daniela validar) ----------
+ * Fonte Inter (variável, empacotada no app) no lugar de Helvetica/Arimo, com pesos
+ * 400 (texto), 500 (botões e menus) e 600 (títulos). Títulos com espaçamento levemente
+ * fechado, como recomendado para a Inter em tamanhos grandes.
+ */
+:root {
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --peso-texto: 400;
+  --peso-medio: 500;
+  --peso-titulo: 600;
+  --text-display: 600 40px/44px var(--font-sans);
+  --text-h1: 600 30px/38px var(--font-sans);
+  --text-h2: 600 22px/30px var(--font-sans);
+  --text-h3: 600 17px/24px var(--font-sans);
+  --text-body-lg: 400 16px/26px var(--font-sans);
+  --text-body: 400 14px/22px var(--font-sans);
+  --text-small: 400 13px/18px var(--font-sans);
+  --text-rotulo: 500 11px/16px var(--font-sans);
+  --text-chao-numero: 700 64px/68px var(--font-sans);
+  --text-chao-titulo: 600 32px/38px var(--font-sans);
+  --text-chao-corpo: 400 22px/30px var(--font-sans);
+  --text-chao-botao: 600 22px/28px var(--font-sans);
+  --tracking-titulo: -0.02em;
+  --duracao: 180ms;
+  --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 /* ---------- 3) Tokens expostos ao Tailwind ---------- */
 /* Remove as escalas padrão do Tailwind: só os tokens do design system existem como classes. */
 @theme {
@@ -303,6 +329,8 @@
   }
   body {
     margin: 0;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
     font: var(--text-body);
     background: var(--background);
     color: var(--foreground);
@@ -319,16 +347,20 @@
 /* Tipografia: um utilitário por estilo do design system (seção 4 de docs/10-design-system.md). */
 @utility texto-display {
   font: var(--text-display);
+  letter-spacing: var(--tracking-titulo);
   font-variant-numeric: tabular-nums;
 }
 @utility texto-h1 {
   font: var(--text-h1);
+  letter-spacing: var(--tracking-titulo);
 }
 @utility texto-h2 {
   font: var(--text-h2);
+  letter-spacing: var(--tracking-titulo);
 }
 @utility texto-h3 {
   font: var(--text-h3);
+  letter-spacing: var(--tracking-titulo);
 }
 @utility texto-body-lg {
   font: var(--text-body-lg);
@@ -363,6 +395,25 @@
   font: var(--text-chao-botao);
   letter-spacing: 0.02em;
   text-transform: uppercase;
+}
+@utility peso-medio {
+  font-weight: var(--peso-medio);
+}
+@utility peso-titulo {
+  font-weight: var(--peso-titulo);
+}
+/* Movimento padrão: transições curtas e suaves em cor, sombra e posição. */
+@utility fluido {
+  transition-property:
+    color, background-color, border-color, box-shadow, transform, opacity, filter;
+  transition-duration: var(--duracao);
+  transition-timing-function: var(--curva);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
 }
 @utility num {
   font-variant-numeric: tabular-nums;
@@ -410,7 +461,7 @@
 /* Rótulo do BotaoSimbolo: valores de design-system/components/bundle.css (.fp-simbolo-rotulo). */
 @utility texto-simbolo-rotulo {
   font-family: var(--font-sans);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 18px;
   line-height: 22px;
   letter-spacing: 0.04em;

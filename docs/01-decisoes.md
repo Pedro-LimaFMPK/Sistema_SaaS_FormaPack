@@ -104,6 +104,11 @@
 **Motivo:** base técnica preparada para a D-009, que continua pendente (admin vê tudo).
 **Detalhamento:** `docs/11-plano-etapa-3.md` §5 e `supabase/migrations/20261217010000_acesso.sql`.
 
+## D-022 · 17/12/2026 · Pedro — ⏳ validar com a Daniela
+**Decisão:** a interface usa a fonte **Inter** (variável, empacotada no app) no lugar de Helvetica/Arimo, com pesos 400 (texto), 500 (botões e menus) e 600 (títulos); títulos com espaçamento levemente fechado. Botões e itens de menu ganham transições suaves (180 ms) e leve elevação no hover. Logo da barra lateral centralizada, com 20px de margem das bordas.
+**Substitui:** a parte de tipografia da D-014 (família Helvetica/Arimo e pesos 400/700), até validação.
+**Motivo:** o Pedro achou a interface com aparência "iniciante"; no Windows a Helvetica não existe e a Arimo deixava o texto com cara de Arial. Os valores ficam em `src/styles/globals.css` (bloco "2b"), sobre os tokens do design system, sem editar a cópia de `design-system/`.
+
 ---
 
 ## Prompt padrão de fim de conversa

@@ -62,8 +62,8 @@ function Login() {
 
   return (
     <div className="grid min-h-screen bg-background md:grid-cols-2">
-      <div className="hidden flex-col justify-between bg-marca-verde p-10 md:flex">
-        <Logo variante="branca" className="h-10" />
+      <div className="hidden flex-col justify-between bg-sidebar p-12 md:flex">
+        <Logo variante="branca" className="h-auto w-72" />
         <div className="flex flex-col gap-3 text-primary-foreground">
           <p className="texto-h1">Sistema Interno</p>
           <p className="max-w-md texto-body-lg opacity-90">
@@ -74,8 +74,8 @@ function Login() {
       </div>
 
       <div className="flex items-center justify-center p-6">
-        <form onSubmit={entrar} noValidate className="flex w-full max-w-sm flex-col gap-5">
-          <Logo variante="colorida" className="h-10 md:hidden" />
+        <form onSubmit={entrar} noValidate className="flex w-full max-w-sm flex-col gap-6">
+          <Logo variante="colorida" className="mx-auto h-auto w-56 md:hidden" />
           <div className="flex flex-col gap-1">
             <h1 className="texto-h2">Entrar</h1>
             <p className="text-muted-foreground">

@@ -36,6 +36,7 @@
 
 ## Design system
 - [ ] **Licença web da Helvetica** (D-014): sem ela, Windows, Android e os terminais mostram a Arimo no lugar. Decidir se compra ou se aceita a Arimo. — Giorgio, Daniela
+- [ ] **Fonte Inter e pesos 400/500/600** (D-022, provisório): validar e, se aprovado, levar ao design system no claude.ai (tokens.json). Pode tornar a licença da Helvetica desnecessária. — Daniela
 - [ ] **Status "Pausada"**: o botão Pausar leva a O.S. a um estado que ainda não está entre os cinco status (hoje aparece com a cor de "Aguardando"). Decidir se vira status próprio, separado de "Parada". — Daniela, Pedro
 - [ ] Validar com o Pedro o uso do fundo branco fixo nos terminais de chão de fábrica (D-018). — Daniela, Pedro
 - [ ] Comparar com o `.lovable/design-system.json` do S1 e listar o que muda na migração das telas. — Daniela, Júlio

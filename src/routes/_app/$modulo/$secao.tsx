@@ -33,34 +33,104 @@ function FrameSecao() {
   return (
     <ExigeModulo modulo={modulo.slug}>
       <Pagina sobretitulo={modulo.nome} titulo={secao.nome} descricao={secao.descricao}>
-        <div className="grid gap-4 lg:grid-cols-3">
-          <Card className="items-start gap-4 p-8 lg:col-span-2">
-            <span className={cn("grid size-12 place-items-center rounded-md", modulo.cor)}>
-              <Icone aria-hidden className="size-6" />
-            </span>
-            <div className="flex flex-col gap-1">
-              <CardTitulo className="flex items-center gap-2">
-                <Construction aria-hidden className="size-icone-md text-destaque" />
-                Em construção
-              </CardTitulo>
-              <CardDescricao>
-                Esta tela faz parte do wireframe da etapa 3. As funções entram nas próximas etapas.
-              </CardDescricao>
+        <div className="grid gap-6 lg:grid-cols-3">
+          <Card className="gap-0 overflow-hidden p-0 lg:col-span-2">
+            <div className="flex items-center gap-4 border-b border-border px-6 py-5">
+              <span
+                className={cn("grid size-11 shrink-0 place-items-center rounded-md", modulo.cor)}
+              >
+                <Icone aria-hidden className="size-5" />
+              </span>
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <CardTitulo className="flex items-center gap-2">
+                  Em construção
+                  <Construction aria-hidden className="size-icone-sm text-destaque" />
+                </CardTitulo>
+                <CardDescricao>
+                  Wireframe da etapa 3. As funções desta tela entram nas próximas etapas.
+                </CardDescricao>
+              </div>
+            </div>
+            {/* Esboço da área de trabalho: barra de ferramentas e lista */}
+            <div aria-hidden className="flex flex-col gap-4 bg-muted/40 p-6">
+              <div className="flex items-center gap-3">
+                <span className="h-9 w-64 rounded-md border border-border bg-card" />
+                <span className="h-9 w-24 rounded-md border border-border bg-card" />
+                <span className="ml-auto h-9 w-32 rounded-md bg-primary/15" />
+              </div>
+              <div className="overflow-hidden rounded-md border border-border bg-card">
+                <div className="flex h-9 items-center gap-6 border-b border-border bg-muted px-4">
+                  {[16, 28, 20, 12].map((w, i) => (
+                    <span
+                      key={i}
+                      className="h-2 rounded-full bg-border"
+                      style={{ width: `${w}%` }}
+                    />
+                  ))}
+                </div>
+                {[0, 1, 2, 3].map((r) => (
+                  <div
+                    key={r}
+                    className="flex h-11 items-center gap-6 border-b border-border px-4 last:border-b-0"
+                  >
+                    {[16, 28, 20, 12].map((w, i) => (
+                      <span
+                        key={i}
+                        className="h-2 rounded-full bg-muted"
+                        style={{ width: `${w}%` }}
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
             {cadastro ? (
-              <Button asChild variant="outline">
-                <Link to="/cadastros/$secao" params={{ secao: cadastro }}>
-                  <Database aria-hidden />
-                  Ver cadastro atual
-                </Link>
-              </Button>
+              <div className="border-t border-border px-6 py-4">
+                <Button asChild variant="outline" size="sm">
+                  <Link to="/cadastros/$secao" params={{ secao: cadastro }}>
+                    <Database aria-hidden />
+                    Ver cadastro atual
+                  </Link>
+                </Button>
+              </div>
             ) : null}
           </Card>
-          <Card>
-            <span className="texto-rotulo text-muted-foreground">Origem</span>
-            <p>{ROTULO_ORIGEM[secao.origem]}</p>
-            <span className="mt-2 texto-rotulo text-muted-foreground">Módulo</span>
-            <p>{modulo.nome}</p>
+          <Card className="h-fit gap-4 p-6">
+            <div className="flex flex-col gap-1">
+              <span className="texto-rotulo text-muted-foreground">Origem</span>
+              <p>{ROTULO_ORIGEM[secao.origem]}</p>
+            </div>
+            <div className="h-px bg-border" />
+            <div className="flex flex-col gap-1">
+              <span className="texto-rotulo text-muted-foreground">Módulo</span>
+              <Link
+                to="/$modulo"
+                params={{ modulo: modulo.slug }}
+                className="text-foreground no-underline fluido hover:text-primary"
+              >
+                {modulo.nome}
+              </Link>
+            </div>
+            <div className="h-px bg-border" />
+            <div className="flex flex-col gap-2">
+              <span className="texto-rotulo text-muted-foreground">Outras seções</span>
+              <ul className="flex flex-col gap-1">
+                {modulo.secoes
+                  .filter((s) => s.slug !== secao.slug)
+                  .slice(0, 5)
+                  .map((s) => (
+                    <li key={s.slug}>
+                      <Link
+                        to="/$modulo/$secao"
+                        params={{ modulo: modulo.slug, secao: s.slug }}
+                        className="texto-small text-muted-foreground no-underline fluido hover:text-foreground"
+                      >
+                        {s.nome}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </div>
           </Card>
         </div>
       </Pagina>
