@@ -1,0 +1,75 @@
+# Plano — porte das funcionalidades dos sistemas legados
+
+> Proposto pelo Claude em 17/12/2026, a pedido do Pedro. **Aguardando validação.**
+> Regra do Pedro: **as funcionalidades não mudam**; só o layout segue o design system novo.
+> Base: inventário completo dos dois legados (S1 formapackorc ≈ 29 mil linhas, 25 telas; S2 controledevigencias ≈ 27 mil linhas, 20 telas, 3 APIs).
+
+## 1. Como o porte vai ser feito
+1. **Lógica copiada, não reescrita.** As regras de negócio dos legados (`src/lib/*.ts` — motor de orçamento, markup divisor, alocação de máquinas, F8 conjugada, faturamento, romaneios, Nota Já XML, relatórios) entram praticamente iguais, com **os testes dos legados rodando no projeto novo** como prova de que o comportamento não mudou (S1: 14 arquivos de teste; S2: 11).
+2. **Telas refeitas** com os componentes do design system, mantendo cada campo, filtro, ação, validação, status e mensagem.
+3. **Estrutura dos dados operacionais mantida** (ex.: `requests` com JSONB do S1; `faturamento_notas`, `delivery_receipts`, `delivery_requests`, `documents` do S2), para o código e os testes funcionarem sem adaptação. Só os **cadastros mestres** (clientes, fornecedores, substratos, acabamentos, equipamentos) e o **acesso** (perfis, papéis, setores) são os do sistema novo — com uma camada de compatibilidade para o código antigo.
+4. **Um banco, um login** (Supabase na nuvem, D-019).
+5. **Cada fase termina com prévia local para o Pedro validar**, testes passando e commits.
+
+## 2. Onde cada tela antiga entra no sistema novo
+| Módulo novo → seção | Tela legada |
+|---|---|
+| Comercial → S.O.D. | S1 `/nova`, `/solicitacoes`, `/solicitacao/$id` (+ engenharia, Monday, PDF briefing, CSV ArtPro+, FormaFinder) |
+| Comercial → Orçamentos | S1 `/orcamento/$id` (motor, alocação de máquinas, 3 PDFs) |
+| Comercial → Pedidos | S1 `/pedidos`, `/pedido/$id` (Guia O.P., PDF, Monday) |
+| Comercial → Clientes | S1 cadastro de clientes + S2 clientes (unificados) |
+| Produção → Pré-Impressão/Desenvolvimento | S1 `/f8-dashboard`, `/ficha-f8/$id`, F8 conjugada, catálogo de facas, aprovação de arte |
+| Produção → PCP | S1 `/pcp` (ordens e subelementos), `/tv-dashboard` |
+| Expedição → Solicitações e entregas | S2 `/logistica`, `/logistica/nova-solicitacao`, `/comercial`, `/motorista`, `/assinados` |
+| Expedição → Rotas, motoristas e veículos | S2 `/logistica/nova-rota`, FleetManager, cadastro de motoristas/veículos |
+| Financeiro → Faturamento | S2 `/faturamento` (+ bancos, Nota Já, relatórios, manutenção) |
+| Financeiro → Etiquetas e romaneios | S2 `/romaneios`, `/etiquetas` |
+| Financeiro → Documentos e vencimentos | S2 `/documentos`, `/documentos/novo`, `/planner` |
+| Compras → Cotações e avaliação | S2 `/fornecedores` (cotações e avaliações) |
+| Estoque → Itens | S2 produtos + extrato Kardex |
+| Cadastros | S1 `/cadastros` (substratos, acabamentos, equipamentos, importador, manutenção de anexos) + S2 produtos, emissores |
+| Configurações | S2 `/configuracoes` (usuários, setores, auditoria) |
+| Rotas públicas | S1 `/aprovar-arte/$token`, `/f8-view/$id`; S2 APIs `receber-nota-fiscal`, `notas-fiscais`, `solicitacoes-entrega` |
+
+Sem nada a portar (eram só "em breve" nos legados): Estoque → Controle de estoque, PCP → Métricas, HUB O.S., F8 Produção.
+
+## 3. Fases
+| Fase | Conteúdo | Tamanho |
+|---|---|---|
+| **0. Fundação** | Supabase da nuvem ligado; migrações dos legados unificadas; buckets privados; funções de servidor com login obrigatório; Configurações (usuários, setores, módulos, auditoria) do S2; testes (vitest) | Médio |
+| **1. Cadastros** | Clientes (unificado S1+S2, importador XLSX), fornecedores, substratos, acabamentos, equipamentos, produtos + Kardex, motoristas, veículos, emissores, bancos | Médio |
+| **2. Comercial** | S.O.D. completa, orçamento (motor + PDFs), pedidos + Guia O.P., Monday | Grande |
+| **3. Produção** | Ficha F8 (a maior tela: 3,8 mil linhas), F8 conjugada, PDFs SRA3 e lote ZIP, QR, aprovação de arte (portal público + e-mail), PCP ordens e subelementos, catálogo de facas (vazio até a equipe liberar os dados, D-011), TV, FormaFinder | Muito grande |
+| **4. Financeiro e Expedição** | Faturamento + API de notas, romaneios, etiquetas, logística, motorista, assinados, APIs de entrega | Muito grande |
+| **5. Documentos e Compras** | Documentos e vencimentos, versões e laudos, planner, alertas, fornecedores, cotações, avaliações | Médio |
+
+Ordem sugerida: 0 → 1 → 2 → 3 → 4 → 5 (cada fase depende dos cadastros). As fases 4 e 5 não dependem da 2 e 3 e podem andar em paralelo, se você preferir.
+
+## 4. O que muda por obrigação (segurança, CLAUDE.md) — sem mudar a função
+Achados nos legados que **não** podem ser copiados:
+- S2: chave padrão escrita no código na API de notas (`receber-nota-fiscal`) → chave obrigatória por variável de ambiente.
+- S2: usuário podia alterar o próprio setor/módulos (`profiles_update_own`) → só admin.
+- S2: primeiro cadastro virava admin; cadastro aberto → sem cadastro público, admin por script.
+- S1: qualquer usuário logado lia e escrevia tudo (sem papéis) → acesso pelo modelo de módulos (admin vê tudo até a D-009).
+- S1: bucket `request-files` público e QR gerado por site de terceiro (`api.qrserver.com`) → buckets privados com links assinados; QR gerado no próprio sistema.
+- S1: TV do PCP e funções com chave de serviço acessíveis sem/qualquer login → exigem login e papel.
+- S1: IDs da F8 pública fáceis de adivinhar → link com token longo (o QR antigo continua funcionando).
+- S1: fontes do PDF e IA (FormaFinder) dependem do Lovable → fontes empacotadas; IA por outro provedor.
+
+## 5. Comportamentos estranhos encontrados — decidir antes (ver perguntas)
+1. S1 `/repeticao/nova`: a tela não salva (exige um número que está bloqueado) e nenhum link leva a ela.
+2. S1 ficha F8, visão do cliente: os botões Aprovar/Reprovar só mostram uma mensagem, não gravam.
+3. S1 dashboard F8: "Excluir" apaga a S.O.D. inteira, não só a F8.
+4. S1 orçamento: o cálculo não é salvo (só a alocação de máquinas).
+5. S2 logística: dois status diferentes para "saiu para entrega" ("Em Rota" pelo bipe de NF, "Em Trânsito" pela tela de nova rota).
+6. S2: solicitações de entrega só funcionavam para admin (Comercial, Logística e Motorista ficavam com telas vazias).
+
+## 6. O que preciso de vocês
+| Item | Para quê | Fase |
+|---|---|---|
+| Projeto Supabase na nuvem + autorizar o conector (`/mcp`) ou `.env.local` preenchido | Banco real (sem ele, só prévia sem dados) | 0 |
+| `MONDAY_API_TOKEN` | Envio de S.O.D./pedidos e TV | 2 |
+| `RESEND_API_KEY`, remetente e e-mails de aviso | Aviso de aprovação de arte | 3 |
+| Chave de IA para o FormaFinder (o gateway do Lovable não funciona fora dele) | Busca de facas por IA | 3 |
+| `FATURAMENTO_API_KEY` e `APPS_SCRIPT_API_TOKEN` novos (não reaproveitar os antigos) | Robôs de notas e entregas | 4 |
+| Licença/arquivos das fontes do PDF da S.O.D. (hoje vêm do Lovable) | PDFs idênticos | 2 |
