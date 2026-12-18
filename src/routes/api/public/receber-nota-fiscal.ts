@@ -224,7 +224,7 @@ export const Route = createFileRoute("/api/public/receber-nota-fiscal")({
           contentType: string,
           folderName: string,
         ): Promise<{ path: string; name: string; url: string; bytes: Uint8Array }> => {
-          const safeName = filename.replace(/[^\w.\-]/g, "_");
+          const safeName = filename.replace(/[^\w.-]/g, "_");
           const path = `${folderName}/${Date.now()}-${safeName}`;
           const { error } = await supabaseAdmin.storage
             .from("faturamento-documentos")
@@ -751,7 +751,11 @@ export const Route = createFileRoute("/api/public/receber-nota-fiscal")({
           const totalEnviado = d.valor_total_nf ?? d.valor_produtos_servicos;
           const impostosTotal =
             d.total_impostos ?? (impostosEnviados ? totalImpostos : undefined);
-          const { numero_nf: _numero, cnpj_emissor: _cnpj, tipo_nota: _tipo, ...dadosNota } = row;
+          // Identificação da nota não muda na atualização.
+          const dadosNota: Record<string, unknown> = { ...row };
+          delete dadosNota.numero_nf;
+          delete dadosNota.cnpj_emissor;
+          delete dadosNota.tipo_nota;
           const recebido: Record<string, unknown> = {
             ...dadosNota,
             valor_produtos_servicos: d.valor_produtos_servicos,

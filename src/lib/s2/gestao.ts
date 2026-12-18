@@ -214,7 +214,7 @@ export function useTodasVersoes() {
 
 /** Uploads a PDF to the private bucket and returns its storage path. */
 export async function uploadPdf(file: File, prefix: string) {
-  const path = `${prefix}/${Date.now()}-${file.name.replace(/[^\w.\-]/g, "_")}`;
+  const path = `${prefix}/${Date.now()}-${file.name.replace(/[^\w.-]/g, "_")}`;
   const { error } = await db().storage.from("documentos").upload(path, file);
   if (error) throw error;
   return path;

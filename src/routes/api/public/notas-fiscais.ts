@@ -110,7 +110,7 @@ export const Route = createFileRoute('/api/public/notas-fiscais')({
           file: { filename: string; content_base64: string },
           kind: 'pdf' | 'xml',
         ) => {
-          const safe = file.filename.replace(/[^\w.\-]/g, '_')
+          const safe = file.filename.replace(/[^\w.-]/g, '_')
           const path = `${nf.numero_nf}/${Date.now()}-${safe}`
           const { error } = await supabaseAdmin.storage
             .from('notas-fiscais')
