@@ -87,3 +87,10 @@ Diferenças, todas por causa do cadastro v2 já aprovado (D-010, D-011):
 - **Quem grava:** usuários com o módulo Cadastros (clientes também pelo Comercial). No S1 qualquer usuário logado gravava.
 - **Manutenção de anexos** (S1): entra junto com a S.O.D., porque verifica os anexos das S.O.D. e F8.
 - Testes portados: validação de equipamentos (S1). Novos: regras de clientes e importação.
+
+### Fase 2 — S.O.D., etapa 1: banco e regras (18/12/2026)
+- **Referência do S1 atualizada:** `legado/formapackorc-atual` = zip de 09/12 + 9 arquivos mais novos do Lovable (commit e0f09b4, 11/12): `pricing.ts` (permissão de acabamento só pelo cadastro), `budget-parameters.ts` (P.E. Brilho conta como laminação), `ItemForm.tsx` e testes. Ver `ORIGEM.md` na pasta.
+- **Banco (migração `20261218020000_solicitacoes.sql`, aplicada):** tabela `requests` com a mesma estrutura do S1, operações atômicas por embalagem, vínculo automático com o cadastro de clientes (por id, CNPJ/CPF ou nome; cria se não existir) já nas colunas do cadastro v2, tempo real e bucket `request-files` **privado**. Acesso: quem tem Comercial ou Produção (no S1, qualquer usuário logado).
+- **Regras portadas para `src/lib/s1/`:** bibliotecas puras do S1 copiadas sem mudança (motor de orçamento, markup divisor, alocação de máquinas, regras de acabamento, F8, CSV ArtPro+, PDFs) e as que acessam o banco adaptadas ao cadastro v2 (clientes, substratos, acabamentos, equipamentos, uploads com link assinado). **Os 16 arquivos de teste do S1 rodam no sistema novo: 121 testes passando** (inclui os do motor de orçamento). Únicas adaptações nos testes: aplicações como identificadores (substratos) — mesmo comportamento.
+- **Funções de servidor** de S.O.D. e clientes portadas, com login obrigatório e RLS do usuário.
+- **Pendências desta fase:** fontes Noto do PDF da S.O.D. (vinham do servidor do Lovable; vão para `public/fonts`); telas (histórico, nova S.O.D., edição/engenharia); Monday (`MONDAY_API_TOKEN`).

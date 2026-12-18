@@ -36,4 +36,15 @@ export default tseslint.config(
     languageOptions: { globals: globals.node },
   },
   eslintPluginPrettier,
+  {
+    // Código portado do S1 mantido igual ao original para comparação (docs/12).
+    files: ["src/lib/s1/**/*.ts"],
+    rules: {
+      "prettier/prettier": "off",
+      "@typescript-eslint/no-explicit-any": "off",
+      "@typescript-eslint/no-unused-vars": "off",
+      "no-useless-escape": "off",
+      "prefer-const": "off",
+    },
+  },
 );

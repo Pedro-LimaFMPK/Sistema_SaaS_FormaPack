@@ -9,3 +9,4 @@ public
 src/routeTree.gen.ts
 package-lock.json
 *.md
+src/lib/s1

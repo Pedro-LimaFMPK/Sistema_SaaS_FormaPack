@@ -22,7 +22,8 @@ function arquivos(dir) {
 let erros = 0;
 for (const arq of arquivos(RAIZ)) {
   const rel = relative(".", arq).replaceAll("\\", "/");
-  if (EXCECOES.has(rel) || !/\.(tsx?|css)$/.test(rel)) continue;
+  // src/lib/s1: código do S1 (PDFs e documentos impressos), não é interface.
+  if (EXCECOES.has(rel) || rel.startsWith("src/lib/s1/") || !/\.(tsx?|css)$/.test(rel)) continue;
   readFileSync(arq, "utf8")
     .split("\n")
     .forEach((linha, i) => {
