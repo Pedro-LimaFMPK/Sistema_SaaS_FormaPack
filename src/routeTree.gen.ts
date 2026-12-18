@@ -19,6 +19,8 @@ import { Route as TerminalSetorRouteImport } from './routes/terminal/$setor'
 import { Route as AppModuloIndexRouteImport } from './routes/_app/$modulo/index'
 import { Route as AppModuloSecaoRouteImport } from './routes/_app/$modulo/$secao'
 import { Route as AppCadastrosSecaoRouteImport } from './routes/_app/cadastros/$secao'
+import { Route as ApiPublicNotasFiscaisRouteImport } from './routes/api/public/notas-fiscais'
+import { Route as ApiPublicReceberNotaFiscalRouteImport } from './routes/api/public/receber-nota-fiscal'
 import { Route as AppModuloSecaoIdRouteImport } from './routes/_app/$modulo/$secao_.$id'
 
 const AppRouteRoute = AppRouteRouteImport.update({
@@ -70,6 +72,17 @@ const AppCadastrosSecaoRoute = AppCadastrosSecaoRouteImport.update({
   path: '/cadastros/$secao',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const ApiPublicNotasFiscaisRoute = ApiPublicNotasFiscaisRouteImport.update({
+  id: '/api/public/notas-fiscais',
+  path: '/api/public/notas-fiscais',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicReceberNotaFiscalRoute =
+  ApiPublicReceberNotaFiscalRouteImport.update({
+    id: '/api/public/receber-nota-fiscal',
+    path: '/api/public/receber-nota-fiscal',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AppModuloSecaoIdRoute = AppModuloSecaoIdRouteImport.update({
   id: '/$modulo/$secao_/$id',
   path: '/$modulo/$secao/$id',
@@ -85,6 +98,8 @@ export interface FileRoutesByFullPath {
   '/terminal/': typeof TerminalIndexRoute
   '/$modulo/$secao': typeof AppModuloSecaoRoute
   '/cadastros/$secao': typeof AppCadastrosSecaoRoute
+  '/api/public/notas-fiscais': typeof ApiPublicNotasFiscaisRoute
+  '/api/public/receber-nota-fiscal': typeof ApiPublicReceberNotaFiscalRoute
   '/$modulo/': typeof AppModuloIndexRoute
   '/$modulo/$secao/$id': typeof AppModuloSecaoIdRoute
 }
@@ -96,6 +111,8 @@ export interface FileRoutesByTo {
   '/terminal': typeof TerminalIndexRoute
   '/$modulo/$secao': typeof AppModuloSecaoRoute
   '/cadastros/$secao': typeof AppCadastrosSecaoRoute
+  '/api/public/notas-fiscais': typeof ApiPublicNotasFiscaisRoute
+  '/api/public/receber-nota-fiscal': typeof ApiPublicReceberNotaFiscalRoute
   '/$modulo': typeof AppModuloIndexRoute
   '/$modulo/$secao/$id': typeof AppModuloSecaoIdRoute
 }
@@ -110,6 +127,8 @@ export interface FileRoutesById {
   '/terminal/': typeof TerminalIndexRoute
   '/_app/$modulo/$secao': typeof AppModuloSecaoRoute
   '/_app/cadastros/$secao': typeof AppCadastrosSecaoRoute
+  '/api/public/notas-fiscais': typeof ApiPublicNotasFiscaisRoute
+  '/api/public/receber-nota-fiscal': typeof ApiPublicReceberNotaFiscalRoute
   '/_app/$modulo/': typeof AppModuloIndexRoute
   '/_app/$modulo/$secao_/$id': typeof AppModuloSecaoIdRoute
 }
@@ -124,6 +143,8 @@ export interface FileRouteTypes {
     | '/terminal/'
     | '/$modulo/$secao'
     | '/cadastros/$secao'
+    | '/api/public/notas-fiscais'
+    | '/api/public/receber-nota-fiscal'
     | '/$modulo/'
     | '/$modulo/$secao/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -135,6 +156,8 @@ export interface FileRouteTypes {
     | '/terminal'
     | '/$modulo/$secao'
     | '/cadastros/$secao'
+    | '/api/public/notas-fiscais'
+    | '/api/public/receber-nota-fiscal'
     | '/$modulo'
     | '/$modulo/$secao/$id'
   id:
@@ -148,6 +171,8 @@ export interface FileRouteTypes {
     | '/terminal/'
     | '/_app/$modulo/$secao'
     | '/_app/cadastros/$secao'
+    | '/api/public/notas-fiscais'
+    | '/api/public/receber-nota-fiscal'
     | '/_app/$modulo/'
     | '/_app/$modulo/$secao_/$id'
   fileRoutesById: FileRoutesById
@@ -156,6 +181,8 @@ export interface RootRouteChildren {
   AppRouteRoute: typeof AppRouteRouteWithChildren
   TerminalRouteRoute: typeof TerminalRouteRouteWithChildren
   LoginRoute: typeof LoginRoute
+  ApiPublicNotasFiscaisRoute: typeof ApiPublicNotasFiscaisRoute
+  ApiPublicReceberNotaFiscalRoute: typeof ApiPublicReceberNotaFiscalRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -230,6 +257,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCadastrosSecaoRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/api/public/notas-fiscais': {
+      id: '/api/public/notas-fiscais'
+      path: '/api/public/notas-fiscais'
+      fullPath: '/api/public/notas-fiscais'
+      preLoaderRoute: typeof ApiPublicNotasFiscaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/receber-nota-fiscal': {
+      id: '/api/public/receber-nota-fiscal'
+      path: '/api/public/receber-nota-fiscal'
+      fullPath: '/api/public/receber-nota-fiscal'
+      preLoaderRoute: typeof ApiPublicReceberNotaFiscalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_app/$modulo/$secao_/$id': {
       id: '/_app/$modulo/$secao_/$id'
       path: '/$modulo/$secao/$id'
@@ -280,6 +321,8 @@ const rootRouteChildren: RootRouteChildren = {
   AppRouteRoute: AppRouteRouteWithChildren,
   TerminalRouteRoute: TerminalRouteRouteWithChildren,
   LoginRoute: LoginRoute,
+  ApiPublicNotasFiscaisRoute: ApiPublicNotasFiscaisRoute,
+  ApiPublicReceberNotaFiscalRoute: ApiPublicReceberNotaFiscalRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
