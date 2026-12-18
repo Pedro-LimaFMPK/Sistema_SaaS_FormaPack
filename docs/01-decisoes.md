@@ -113,6 +113,11 @@
 **Decisão:** revoga a D-022. A fonte é a da D-014: **Helvetica Bold (700) e Regular (400)**, sem Arimo como substituta e sem outra fonte. Onde a Helvetica não estiver instalada, aparece a sans-serif do sistema até a licença web da Helvetica ser resolvida (pendência). "Melhorar o layout" quer dizer fluidez: animações e transições, não troca de identidade visual. Mantidos da D-022: botões e menus com transições suaves e a logo da barra lateral centralizada com 20px de margem.
 **Motivo:** o padrão visual é o do design system (D-012, D-014); a fluidez é o que faltava.
 
+## D-024 · 18/12/2026 · Pedro — ⏳ provisória
+**Decisão:** até a D-009, todo usuário do sistema é administrador (o gatilho `novo_usuario` dá os papéis `usuario` e `admin`).
+**Motivo:** permissões por perfil ainda pendentes; libera a equipe para testar todos os módulos.
+**Detalhamento:** `supabase/migrations/20261218174846_todos_admin_provisorio.sql` (aplicada no banco antes de entrar no repositório).
+
 ---
 
 ## Prompt padrão de fim de conversa
