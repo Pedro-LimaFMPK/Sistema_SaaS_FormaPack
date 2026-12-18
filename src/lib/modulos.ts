@@ -381,6 +381,12 @@ export const MODULOS: Modulo[] = [
         origem: "novo",
       },
       {
+        slug: "importar-clientes",
+        nome: "Importar clientes",
+        descricao: "Carga em lote de clientes por planilha .csv ou .xlsx (Metrics).",
+        origem: "S1",
+      },
+      {
         slug: "categorias",
         nome: "Categorias de produto",
         descricao: "Caixa Rígida, Cartucho, Sacola, Food Box…",

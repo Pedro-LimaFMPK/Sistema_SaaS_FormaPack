@@ -261,7 +261,7 @@ function lerCsv(texto: string): Linha[] {
   return resto.map((l) => Object.fromEntries(cab.map((k, i) => [k, l[i] ?? ""])));
 }
 
-async function lerTabelaPrevia(tabela: string): Promise<Linha[]> {
+export async function lerTabelaPrevia(tabela: string): Promise<Linha[]> {
   const r = await fetch(`/__previa/seeds/${tabela}.csv`);
   if (!r.ok) throw new Error(`CSV ${tabela} não encontrado`);
   return lerCsv(await r.text());

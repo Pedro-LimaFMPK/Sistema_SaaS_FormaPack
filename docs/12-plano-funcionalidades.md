@@ -73,3 +73,17 @@ Achados nos legados que **não** podem ser copiados:
 | Chave de IA para o FormaFinder (o gateway do Lovable não funciona fora dele) | Busca de facas por IA | 3 |
 | `FATURAMENTO_API_KEY` e `APPS_SCRIPT_API_TOKEN` novos (não reaproveitar os antigos) | Robôs de notas e entregas | 4 |
 | Licença/arquivos das fontes do PDF da S.O.D. (hoje vêm do Lovable) | PDFs idênticos | 2 |
+
+## 7. Andamento
+### Fase 1 — Cadastros do S1 (18/12/2026)
+Portado de S1 `/cadastros`: Clientes, Fornecedores, Substratos, Acabamentos, Equipamentos e "Importar CSV / Carga em lote" (agora "Importar clientes"). Mesmas ações: busca, novo, editar, arquivar (clientes e fornecedores), excluir (acabamentos), ativar/desativar, valor do substrato editado na própria linha, filtro por setor, importação com mapeamento automático de colunas, deduplicação e atualização por código → CNPJ → id, com barra de progresso.
+
+Diferenças, todas por causa do cadastro v2 já aprovado (D-010, D-011):
+- **Clientes:** "Negociante / Representante" virou três campos (empresa que atende, representante, vendedor); "Faturamento" virou uma lista (nota de venda / romaneio); e-mails viram lista; CNPJ/CPF guardado só com dígitos (11 ou 14). Na importação, a coluna "Negociante" é separada nesses campos e o texto original fica guardado. O código CLI-0000 continua gerado pelo banco.
+- **Fornecedores:** os campos são os da planilha CADASTRO_FORNECEDORES (tipo, regime, telefones e e-mails comercial/financeiro, grupo, insumos). "Arquivar" desativa o fornecedor.
+- **Substratos:** sem "Unidade de medida" (repetia a de cobrança); ganham gramatura e espessura.
+- **Equipamentos:** o setor é um dos 14 setores produtivos (Verniz dentro de Silk; Guilhotina = Corte/Refile; Coladeira = Colagem Automática).
+- **Aplicações** (substratos e acabamentos): mesmos rótulos na tela; no banco ficam os identificadores das categorias de produto.
+- **Quem grava:** usuários com o módulo Cadastros (clientes também pelo Comercial). No S1 qualquer usuário logado gravava.
+- **Manutenção de anexos** (S1): entra junto com a S.O.D., porque verifica os anexos das S.O.D. e F8.
+- Testes portados: validação de equipamentos (S1). Novos: regras de clientes e importação.
