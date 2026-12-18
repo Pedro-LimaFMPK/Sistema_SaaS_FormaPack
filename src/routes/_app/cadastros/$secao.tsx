@@ -4,7 +4,7 @@ import { DataTable } from "@/components/ds/DataTable";
 import { ExigeModulo } from "@/components/layout/ExigeModulo";
 import { Pagina } from "@/components/layout/Pagina";
 import { CADASTROS, carregarCadastro } from "@/lib/cadastros";
-import { acharModulo, acharSecao } from "@/lib/modulos";
+import { MODULOS, acharModulo, acharSecao } from "@/lib/modulos";
 
 export const Route = createFileRoute("/_app/cadastros/$secao")({
   loader: ({ params }) => {
@@ -26,6 +26,7 @@ function TelaCadastro() {
   return (
     <ExigeModulo modulo="cadastros">
       <Pagina
+        modulo={MODULOS.find((m) => m.slug === "cadastros")}
         sobretitulo="Cadastros"
         titulo={secao.nome}
         descricao={`${secao.descricao} Somente leitura nesta etapa.`}

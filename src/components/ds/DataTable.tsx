@@ -85,7 +85,7 @@ export function DataTable<T>({
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="cascata">
             {carregando
               ? Array.from({ length: 6 }, (_, i) => (
                   <tr key={i}>
@@ -96,8 +96,12 @@ export function DataTable<T>({
                     ))}
                   </tr>
                 ))
-              : filtradas.map((l) => (
-                  <tr key={chaveLinha(l)} className="hover:bg-muted">
+              : filtradas.map((l, i) => (
+                  <tr
+                    key={chaveLinha(l)}
+                    style={{ "--i": i } as React.CSSProperties}
+                    className="fluido hover:bg-muted"
+                  >
                     {colunas.map((c) => (
                       <td
                         key={c.chave}

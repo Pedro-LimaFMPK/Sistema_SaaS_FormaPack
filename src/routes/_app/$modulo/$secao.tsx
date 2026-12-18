@@ -1,11 +1,11 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { Construction, Database } from "lucide-react";
 import { Card, CardDescricao, CardTitulo } from "@/components/ds/Card";
+import { Faixas } from "@/components/ds/Faixas";
 import { ExigeModulo } from "@/components/layout/ExigeModulo";
 import { Pagina } from "@/components/layout/Pagina";
 import { Button } from "@/components/ui/button";
 import { ROTULO_ORIGEM, acharModulo, acharSecao } from "@/lib/modulos";
-import { cn } from "@/lib/utils";
 
 /** Cadastro mestre correspondente, quando a seção do módulo usa um. */
 const CADASTRO_LIGADO: Record<string, string> = {
@@ -27,20 +27,20 @@ export const Route = createFileRoute("/_app/$modulo/$secao")({
 /** Frame da seção: wireframe sem regras de negócio (etapa 3). */
 function FrameSecao() {
   const { modulo, secao } = Route.useLoaderData();
-  const Icone = modulo.icone;
   const cadastro = CADASTRO_LIGADO[`${modulo.slug}/${secao.slug}`];
 
   return (
     <ExigeModulo modulo={modulo.slug}>
-      <Pagina sobretitulo={modulo.nome} titulo={secao.nome} descricao={secao.descricao}>
+      <Pagina
+        modulo={modulo}
+        sobretitulo={modulo.nome}
+        titulo={secao.nome}
+        descricao={secao.descricao}
+      >
         <div className="grid gap-6 lg:grid-cols-3">
           <Card className="gap-0 overflow-hidden p-0 lg:col-span-2">
             <div className="flex items-center gap-4 border-b border-border px-6 py-5">
-              <span
-                className={cn("grid size-11 shrink-0 place-items-center rounded-md", modulo.cor)}
-              >
-                <Icone aria-hidden className="size-5" />
-              </span>
+              <Faixas animado={false} tamanho="sm" />
               <div className="flex min-w-0 flex-col gap-0.5">
                 <CardTitulo className="flex items-center gap-2">
                   Em construção

@@ -543,3 +543,149 @@
     transform: translateY(8px);
   }
 }
+
+/* ---------- Faixas da marca (carregamento e estados vazios) ----------
+ * Três faixas paralelas inclinadas a 30°, como no símbolo da caixa.
+ */
+.faixas {
+  --faixa-largura: var(--space-2);
+  --faixa-altura: var(--space-8);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  transform: skewY(-30deg);
+}
+.faixas-sm {
+  --faixa-largura: var(--space-1);
+  --faixa-altura: var(--space-4);
+}
+.faixas-lg {
+  --faixa-largura: var(--space-3);
+  --faixa-altura: var(--space-12);
+  gap: var(--space-2);
+}
+.faixas > i {
+  display: block;
+  width: var(--faixa-largura);
+  height: var(--faixa-altura);
+  border-radius: var(--radius-full);
+  background: var(--marca-laranja);
+}
+.faixas > i:nth-child(2) {
+  background: var(--marca-verde);
+  height: calc(var(--faixa-altura) * 1.25);
+}
+.dark .faixas > i:nth-child(2) {
+  background: var(--primary);
+}
+.bg-sidebar .faixas > i:nth-child(2) {
+  background: var(--verde-400);
+}
+.faixas-animadas > i {
+  animation: faixa-acende 1100ms var(--curva-tela) infinite both;
+}
+.faixas-animadas > i:nth-child(2) {
+  animation-delay: 140ms;
+}
+.faixas-animadas > i:nth-child(3) {
+  animation-delay: 280ms;
+}
+@keyframes faixa-acende {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(15%) scaleY(0.7);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+/* ---------- Entrada em cascata ----------
+ * Cada item recebe style={{ "--i": índice }} e entra um pouco depois do anterior.
+ */
+.cascata > * {
+  animation: cascata-entra 420ms var(--curva) both;
+  animation-delay: calc(min(var(--i, 0), 14) * 35ms);
+}
+@keyframes cascata-entra {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+/* ---------- Diálogos: abrem crescendo do centro, fundo esmaece ---------- */
+.dialogo-fundo[data-state="open"] {
+  animation: fundo-entra var(--duracao) var(--curva) both;
+}
+.dialogo-fundo[data-state="closed"] {
+  animation: fundo-entra var(--duracao) var(--curva) reverse both;
+}
+.dialogo-conteudo[data-state="open"] {
+  animation: dialogo-entra 260ms var(--curva) both;
+}
+.dialogo-conteudo[data-state="closed"] {
+  animation: dialogo-entra 160ms var(--curva) reverse both;
+}
+@keyframes fundo-entra {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dialogo-entra {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+/* ---------- Cartões: brilho diagonal que atravessa no hover ---------- */
+.cartao-brilho {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    color-mix(in srgb, var(--marca-laranja) 10%, transparent) 50%,
+    transparent 65%
+  );
+  transform: translateX(-100%);
+}
+.group:hover > .cartao-brilho {
+  transition: transform 900ms var(--curva);
+  transform: translateX(100%);
+}
+
+/* ---------- Ícone do módulo "voa" do HUB até o cabeçalho ---------- */
+::view-transition-group(*) {
+  animation-duration: var(--duracao-tela);
+  animation-timing-function: var(--curva-tela);
+}
+/* Título da tela entra deslizando junto com a varredura */
+.titulo-entra {
+  animation: titulo-entra 560ms var(--curva) 120ms both;
+}
+@keyframes titulo-entra {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Ícones de módulo que não têm par na tela nova somem rápido, sem deixar rastro. */
+::view-transition-old(*):only-child {
+  animation: icone-some 220ms var(--curva) both;
+}
+::view-transition-old(conteudo):only-child {
+  animation: tela-sai var(--duracao-tela) var(--curva-tela) both;
+}
+@keyframes icone-some {
+  to {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}

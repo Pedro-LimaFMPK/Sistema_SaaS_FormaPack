@@ -1,6 +1,6 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { ChevronDown, ChevronRight, LogOut, Menu, Moon, Sun } from "lucide-react";
+import { ChevronDown, ChevronRight, LogOut, Menu, Moon, Search, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -84,7 +84,13 @@ export function TrocaTema() {
   );
 }
 
-export function Topo({ onAbrirMenu }: { onAbrirMenu: () => void }) {
+export function Topo({
+  onAbrirMenu,
+  onAbrirBusca,
+}: {
+  onAbrirMenu: () => void;
+  onAbrirBusca: () => void;
+}) {
   const { acesso } = useAcesso();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -111,6 +117,24 @@ export function Topo({ onAbrirMenu }: { onAbrirMenu: () => void }) {
       <div className="min-w-0 flex-1">
         <Trilha />
       </div>
+      <button
+        type="button"
+        onClick={onAbrirBusca}
+        className="hidden min-h-9 w-64 items-center gap-2 rounded-md border border-border bg-muted px-3 texto-small text-muted-foreground fluido hover:border-input hover:text-foreground md:flex"
+      >
+        <Search aria-hidden className="size-icone-sm" />
+        <span className="flex-1 text-left">Buscar ou ir para…</span>
+        <kbd className="rounded-sm border border-border bg-background px-1.5">Ctrl K</kbd>
+      </button>
+      <Button
+        variant="ghost"
+        size="icon"
+        className="md:hidden"
+        onClick={onAbrirBusca}
+        aria-label="Buscar"
+      >
+        <Search aria-hidden />
+      </Button>
       <TrocaTema />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>

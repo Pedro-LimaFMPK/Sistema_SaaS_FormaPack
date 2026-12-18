@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Outlet, createFileRoute, redirect, useRouterState } from "@tanstack/react-router";
+import { BuscaUniversal, useAtalhoBusca } from "@/components/layout/BuscaUniversal";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { TelaCarregando } from "@/components/layout/TelaCarregando";
 import { Topo } from "@/components/layout/Topo";
@@ -27,6 +28,9 @@ function AreaLogada() {
     select: (s) => s.resolvedLocation?.pathname ?? s.location.pathname,
   });
   const [menuAberto, setMenuAberto] = useState(false);
+  const [buscaAberta, setBuscaAberta] = useState(false);
+  const abrirBusca = useCallback(() => setBuscaAberta(true), []);
+  useAtalhoBusca(abrirBusca);
 
   // Volta ao tema escolhido ao sair do terminal (que força o claro).
   useEffect(() => aplicarTema(temaSalvo(), false), []);
@@ -60,13 +64,14 @@ function AreaLogada() {
         </div>
       ) : null}
       <div className={cn("flex min-w-0 flex-1 flex-col")}>
-        <Topo onAbrirMenu={() => setMenuAberto(true)} />
+        <Topo onAbrirMenu={() => setMenuAberto(true)} onAbrirBusca={abrirBusca} />
         <main className="tela-conteudo relative flex-1 overflow-y-auto">
           {/* Faixa que atravessa a área de conteúdo a cada troca de tela */}
           <span key={telaDesenhada} aria-hidden className="varredura" />
           <Outlet />
         </main>
       </div>
+      <BuscaUniversal aberta={buscaAberta} aoMudar={setBuscaAberta} />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import {
   Boxes,
   Database,
@@ -443,3 +444,10 @@ export function gruposDe(modulo: Modulo): { grupo: string | null; secoes: Secao[
   }
   return grupos;
 }
+
+/**
+ * Nome da View Transition que liga o ícone do módulo no HUB ao ícone do
+ * cabeçalho da tela: na troca, o ícone "voa" de um lugar para o outro.
+ */
+export const vtModulo = (slug: string) =>
+  ({ viewTransitionName: `modulo-${slug}` }) as CSSProperties;
