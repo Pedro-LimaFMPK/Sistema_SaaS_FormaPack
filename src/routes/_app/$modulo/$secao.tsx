@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { Construction, Database } from "lucide-react";
 import { Card, CardDescricao, CardTitulo } from "@/components/ds/Card";
@@ -5,7 +6,9 @@ import { Faixas } from "@/components/ds/Faixas";
 import { ExigeModulo } from "@/components/layout/ExigeModulo";
 import { Pagina } from "@/components/layout/Pagina";
 import { Button } from "@/components/ui/button";
+import { CarregandoConteudo } from "@/components/layout/CarregandoConteudo";
 import { ROTULO_ORIGEM, acharModulo, acharSecao } from "@/lib/modulos";
+import { telaDaSecao } from "@/telas/registro";
 
 /** Cadastro mestre correspondente, quando a seção do módulo usa um. */
 const CADASTRO_LIGADO: Record<string, string> = {
@@ -21,8 +24,22 @@ export const Route = createFileRoute("/_app/$modulo/$secao")({
     if (!modulo || !secao) throw notFound();
     return { modulo, secao };
   },
-  component: FrameSecao,
+  component: TelaOuFrame,
 });
+
+/** Tela portada, se houver no registro (`src/telas`); senão, o frame da etapa 3. */
+function TelaOuFrame() {
+  const { modulo, secao } = Route.useLoaderData();
+  const Tela = telaDaSecao(modulo.slug, secao.slug);
+  if (!Tela) return <FrameSecao />;
+  return (
+    <ExigeModulo modulo={modulo.slug}>
+      <Suspense fallback={<CarregandoConteudo />}>
+        <Tela modulo={modulo} secao={secao} />
+      </Suspense>
+    </ExigeModulo>
+  );
+}
 
 /** Frame da seção: wireframe sem regras de negócio (etapa 3). */
 function FrameSecao() {

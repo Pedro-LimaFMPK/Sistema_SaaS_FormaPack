@@ -19,6 +19,7 @@ import { Route as TerminalSetorRouteImport } from './routes/terminal/$setor'
 import { Route as AppModuloIndexRouteImport } from './routes/_app/$modulo/index'
 import { Route as AppModuloSecaoRouteImport } from './routes/_app/$modulo/$secao'
 import { Route as AppCadastrosSecaoRouteImport } from './routes/_app/cadastros/$secao'
+import { Route as AppModuloSecaoIdRouteImport } from './routes/_app/$modulo/$secao_.$id'
 
 const AppRouteRoute = AppRouteRouteImport.update({
   id: '/_app',
@@ -69,6 +70,11 @@ const AppCadastrosSecaoRoute = AppCadastrosSecaoRouteImport.update({
   path: '/cadastros/$secao',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AppModuloSecaoIdRoute = AppModuloSecaoIdRouteImport.update({
+  id: '/$modulo/$secao_/$id',
+  path: '/$modulo/$secao/$id',
+  getParentRoute: () => AppRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
@@ -80,6 +86,7 @@ export interface FileRoutesByFullPath {
   '/$modulo/$secao': typeof AppModuloSecaoRoute
   '/cadastros/$secao': typeof AppCadastrosSecaoRoute
   '/$modulo/': typeof AppModuloIndexRoute
+  '/$modulo/$secao/$id': typeof AppModuloSecaoIdRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/$modulo/$secao': typeof AppModuloSecaoRoute
   '/cadastros/$secao': typeof AppCadastrosSecaoRoute
   '/$modulo': typeof AppModuloIndexRoute
+  '/$modulo/$secao/$id': typeof AppModuloSecaoIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/_app/$modulo/$secao': typeof AppModuloSecaoRoute
   '/_app/cadastros/$secao': typeof AppCadastrosSecaoRoute
   '/_app/$modulo/': typeof AppModuloIndexRoute
+  '/_app/$modulo/$secao_/$id': typeof AppModuloSecaoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/$modulo/$secao'
     | '/cadastros/$secao'
     | '/$modulo/'
+    | '/$modulo/$secao/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/$modulo/$secao'
     | '/cadastros/$secao'
     | '/$modulo'
+    | '/$modulo/$secao/$id'
   id:
     | '__root__'
     | '/_app'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/_app/$modulo/$secao'
     | '/_app/cadastros/$secao'
     | '/_app/$modulo/'
+    | '/_app/$modulo/$secao_/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -218,6 +230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCadastrosSecaoRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/_app/$modulo/$secao_/$id': {
+      id: '/_app/$modulo/$secao_/$id'
+      path: '/$modulo/$secao/$id'
+      fullPath: '/$modulo/$secao/$id'
+      preLoaderRoute: typeof AppModuloSecaoIdRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
   }
 }
 
@@ -227,6 +246,7 @@ interface AppRouteRouteChildren {
   AppModuloSecaoRoute: typeof AppModuloSecaoRoute
   AppCadastrosSecaoRoute: typeof AppCadastrosSecaoRoute
   AppModuloIndexRoute: typeof AppModuloIndexRoute
+  AppModuloSecaoIdRoute: typeof AppModuloSecaoIdRoute
 }
 
 const AppRouteRouteChildren: AppRouteRouteChildren = {
@@ -235,6 +255,7 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppModuloSecaoRoute: AppModuloSecaoRoute,
   AppCadastrosSecaoRoute: AppCadastrosSecaoRoute,
   AppModuloIndexRoute: AppModuloIndexRoute,
+  AppModuloSecaoIdRoute: AppModuloSecaoIdRoute,
 }
 
 const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
@@ -265,10 +286,11 @@ export const routeTree = rootRouteImport
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
+import type { startInstance } from './start.ts'
 declare module '@tanstack/react-start' {
   interface Register {
     ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }
