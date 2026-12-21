@@ -8,7 +8,7 @@
 |---|---|---|
 | categorias_produto | 6 | caixa-rigida, cartucho, sacola, food-box, bercos-acessorios, outros |
 | setores_produtivos | 14 | 12 do mapa + Fresa e Montagem de Caixa Rígida; Verniz faz parte de Impressão Silk |
-| clientes | 262 | IDs do S1 mantidos; CNPJ/CPF validados; empresa (Formapack / Cubo In Box), representante (Embalaê) e vendedor separados |
+| clientes | 262 | IDs do S1 mantidos; CNPJ/CPF validados; empresa (Formapack / Cubo In Box), representante (Embalaê) e vendedor separados. Desde a D-028 vendedor/representante viram `representante_id` → `representantes` (migração 20261222000000) |
 | fornecedores | 92 | Só da planilha (o Lovable não tinha esse cadastro); IDs novos fixos |
 | insumos | 172 | Por fornecedor, com prazo, condição de pagamento e validade |
 | substratos | 55 | IDs do S1; gramatura e espessura extraídas do nome |
