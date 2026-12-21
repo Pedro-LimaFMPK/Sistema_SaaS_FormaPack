@@ -5,6 +5,11 @@ import type { RegistroModulo } from "@/telas/registro";
 export default {
   secoes: {
     faturamento: lazy(() => import("./s2/faturamento/TelaFaturamento")),
+    documentos: lazy(() => import("./s2/documentos/TelaDocumentos")),
+    vencimentos: lazy(() => import("./s2/documentos/TelaPlanner")),
   },
-  detalhes: {},
+  detalhes: {
+    // /financeiro/documentos/novo
+    documentos: lazy(() => import("./s2/documentos/TelaNovoDocumento")),
+  },
 } satisfies RegistroModulo;

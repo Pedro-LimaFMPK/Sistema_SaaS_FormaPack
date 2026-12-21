@@ -455,11 +455,11 @@ begin
     create policy "faturamento-documentos: apaga quem tem Financeiro" on storage.objects
       for delete to authenticated using (bucket_id = 'faturamento-documentos' and public.pode_acessar_financeiro());
 
-    -- `documentos` guarda documentos de vigência, logos de emissores e canhotos
-    -- assinados de romaneio (pasta `romaneios/`).
+    -- `documentos` guarda documentos de vigência, logos de emissores (pasta
+    -- `logotipos/`) e canhotos assinados de romaneio (pasta `romaneios/`).
     create policy "documentos: lê quem tem Financeiro" on storage.objects
       for select to authenticated using (bucket_id = 'documentos' and (public.pode_acessar_financeiro()
-        or ((storage.foldername(name))[1] in ('romaneios', 'emissores') and public.pode_ver_romaneios())));
+        or ((storage.foldername(name))[1] in ('romaneios', 'logotipos') and public.pode_ver_romaneios())));
     create policy "documentos: envia quem tem Financeiro" on storage.objects
       for insert to authenticated with check (bucket_id = 'documentos' and (public.pode_acessar_financeiro()
         or ((storage.foldername(name))[1] = 'romaneios' and public.pode_gerir_romaneios())));

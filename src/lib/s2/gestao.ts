@@ -4,7 +4,7 @@
  * auxiliares de endereço/NF. Logística, fornecedores e produtos ficaram com a
  * frente E. Arquivos em buckets PRIVADOS, abertos por link assinado.
  */
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAcesso } from "@/lib/acesso";
 import { db } from "./db";
 
@@ -548,4 +548,12 @@ export function nfsDoRomaneio(r: {
 }
 export function formatNfs(list: NfEntry[], sep = " • ") {
   return list.map((n) => `NF ${n.number} (${nfTipoCurto(n.type)})`).join(sep);
+}
+
+/** Recarrega todas as consultas (depois de gravar documentos, versões, romaneios...). */
+export function useRefreshAll() {
+  const qc = useQueryClient();
+  return () => {
+    void qc.invalidateQueries();
+  };
 }
