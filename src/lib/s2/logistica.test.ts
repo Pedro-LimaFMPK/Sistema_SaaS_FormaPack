@@ -14,7 +14,6 @@ import {
   kardexProduto,
   normalizarStatus,
   payloadSolicitacao,
-  resumoAvaliacoes,
   segmentosDisponiveis,
   selLabel,
   selRange,
@@ -193,17 +192,5 @@ describe("Kardex", () => {
       documento: "NF 100",
       quantidade: 100,
     });
-  });
-});
-
-describe("avaliações", () => {
-  it("média por fornecedor", () => {
-    const a = [
-      { id: "1", supplier_id: "f", document_id: null, rating: 5, comment: null, created_at: "" },
-      { id: "2", supplier_id: "f", document_id: null, rating: 3, comment: null, created_at: "" },
-      { id: "3", supplier_id: "g", document_id: null, rating: 1, comment: null, created_at: "" },
-    ];
-    expect(resumoAvaliacoes("f", a).media).toBe(4);
-    expect(resumoAvaliacoes("x", a).media).toBeNull();
   });
 });

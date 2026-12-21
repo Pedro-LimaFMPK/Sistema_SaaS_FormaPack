@@ -1,3 +1,5 @@
+> Cotações e avaliação foram retiradas de Compras em 21/12/2026 (D-029).
+
 # Porte do S2 — Expedição, Compras (cotações), Estoque (produtos) e Configurações
 
 Frente E da importação das funcionalidades. Legado: S2 (controledevigencias).

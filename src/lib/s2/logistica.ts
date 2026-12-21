@@ -663,35 +663,3 @@ export function kardexProduto(produto: Produto, romaneios: RomaneioKardex[]) {
     saldo: [...saldoNf.values()].reduce((a, b) => a + b, 0),
   };
 }
-
-/* --------------------------- Cotações e avaliações -------------------------- */
-
-export const QUOTE_STATUSES = ["Pendente", "Aprovado", "Recusado"] as const;
-
-export type Cotacao = {
-  id: string;
-  document_id: string | null;
-  supplier_id: string | null;
-  supplier_name: string | null;
-  contact: string | null;
-  amount: number | null;
-  status: string;
-  notes: string | null;
-  created_at?: string;
-};
-
-export type Avaliacao = {
-  id: string;
-  supplier_id: string;
-  document_id: string | null;
-  rating: number;
-  comment: string | null;
-  created_at: string;
-};
-
-/** Média das notas do fornecedor (null sem avaliações) e a mais recente. */
-export function resumoAvaliacoes(fornecedorId: string, avaliacoes: Avaliacao[]) {
-  const notas = avaliacoes.filter((a) => a.supplier_id === fornecedorId);
-  const media = notas.length ? notas.reduce((s, a) => s + a.rating, 0) / notas.length : null;
-  return { notas, media, ultima: notas[0] ?? null };
-}

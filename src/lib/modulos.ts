@@ -118,12 +118,6 @@ export const MODULOS: Modulo[] = [
         origem: "planilha",
       },
       {
-        slug: "cotacoes",
-        nome: "Cotações e avaliação",
-        descricao: "Cotações e avaliação de fornecedores (confirmar reaproveitamento do S2).",
-        origem: "S2",
-      },
-      {
         slug: "facilities",
         nome: "Facilities",
         descricao: "Compras e serviços de manutenção da empresa.",

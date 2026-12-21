@@ -138,6 +138,11 @@
 **Também entram:** alerta operacional por cliente, Matriz de Contatos por Função da marca (`cliente_contatos`: comercial/compras, marketing/agência, financeiro) e motivo de perda da S.O.D. cancelada ou sem retorno.
 **Detalhamento:** `supabase/migrations/20261222000000_representantes_contas.sql` e `docs/porte/contas.md`.
 
+## D-029 · 22/12/2026 · Pedro
+**Decisão:** a seção "Cotações e avaliação de fornecedores" (vinda do S2) sai do módulo Compras. Telefone, e-mail, nome e ramo do fornecedor ficam no cadastro de fornecedores e de insumos; o sistema não avalia fornecedores.
+**Consequências:** tela, item de menu e tabelas `quotes` e `evaluations` removidos (migração 20261221140000; as tabelas estavam vazias). Compras fica com Fornecedores, Insumos, Facilities e Compras e empenho de substratos.
+**Motivo:** a tela confundia e não tem uso no processo de compras da Formapack.
+
 ---
 
 ## Prompt padrão de fim de conversa

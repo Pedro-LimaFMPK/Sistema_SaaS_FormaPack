@@ -55,7 +55,7 @@ Todas as rotas, menos `/login`, exigem sessão.
 
 ### Seções por módulo (`lib/modulos.ts`, a partir de `06-mapa-modulos.md`)
 - **Comercial:** Gerenciamento de contas · Clientes · S.O.D. · Orçamentos · Pedidos · Métricas
-- **Compras:** Fornecedores · Insumos · Cotações e avaliação · Facilities · Compras e empenho de substratos
+- **Compras:** Fornecedores · Insumos · Facilities · Compras e empenho de substratos
 - **Produção:** Pré-Impressão/Desenvolvimento · PCP · Almoxarifado · Qualidade · Corte/Refile · Impressão Offset · Impressão Silk · Laminação · Corte e Vinco · Hotstamping · Fresa · Colagem Automática · Montagem de Caixa Rígida · Acabamento (agrupados no menu em "Planejamento e apoio" e "Setores produtivos")
 - **Estoque:** Controle de estoque · Itens ativos e inativos
 - **Expedição:** Entregas · Rotas, motoristas e veículos

@@ -25,7 +25,7 @@
 | Financeiro → Faturamento | S2 `/faturamento` (+ bancos, Nota Já, relatórios, manutenção) |
 | Financeiro → Etiquetas e romaneios | S2 `/romaneios`, `/etiquetas` |
 | Financeiro → Documentos e vencimentos | S2 `/documentos`, `/documentos/novo`, `/planner` |
-| Compras → Cotações e avaliação | S2 `/fornecedores` (cotações e avaliações) |
+| ~~Compras → Cotações e avaliação~~ | Retirada (D-029) |
 | Estoque → Itens | S2 produtos + extrato Kardex |
 | Cadastros | S1 `/cadastros` (substratos, acabamentos, equipamentos, importador, manutenção de anexos) + S2 produtos, emissores |
 | Configurações | S2 `/configuracoes` (usuários, setores, auditoria) |

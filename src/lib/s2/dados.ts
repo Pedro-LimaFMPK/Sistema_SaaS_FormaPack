@@ -5,15 +5,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { MODO_PREVIA } from "@/lib/previa";
 import { supabase } from "@/lib/supabase/client";
-import type {
-  Avaliacao,
-  Cotacao,
-  Motorista,
-  Produto,
-  RomaneioKardex,
-  SolicitacaoEntrega,
-  Veiculo,
-} from "./logistica";
+import type { Motorista, Produto, RomaneioKardex, SolicitacaoEntrega, Veiculo } from "./logistica";
 
 async function ler<T>(tabela: string, montar: (q: ReturnType<typeof base>) => unknown) {
   if (MODO_PREVIA) return [] as T[];
@@ -29,10 +21,6 @@ export const CHAVES = {
   veiculos: ["s2", "veiculos"],
   produtos: ["s2", "produtos"],
   romaneios: ["s2", "romaneios"],
-  cotacoes: ["s2", "cotacoes"],
-  avaliacoes: ["s2", "avaliacoes"],
-  fornecedores: ["s2", "fornecedores"],
-  documentos: ["s2", "documentos"],
 } as const;
 
 export function useSolicitacoesEntrega() {
@@ -79,65 +67,6 @@ export function useRomaneios() {
           )
           .order("created_at", { ascending: false }),
       ),
-  });
-}
-
-export function useCotacoes() {
-  return useQuery({
-    queryKey: CHAVES.cotacoes,
-    queryFn: () =>
-      ler<Cotacao>("quotes", (q) => q.select("*").order("created_at", { ascending: false })),
-  });
-}
-
-export function useAvaliacoes() {
-  return useQuery({
-    queryKey: CHAVES.avaliacoes,
-    queryFn: () =>
-      ler<Avaliacao>("evaluations", (q) => q.select("*").order("created_at", { ascending: false })),
-  });
-}
-
-export type FornecedorCompras = {
-  id: string;
-  nome: string;
-  telefone_comercial: string | null;
-  emails_comercial: string[];
-  grupo: string | null;
-  ativo: boolean;
-};
-
-/** Cadastro mestre de fornecedores (Cadastros → Fornecedores). */
-export function useFornecedoresCompras() {
-  return useQuery({
-    queryKey: CHAVES.fornecedores,
-    queryFn: () =>
-      ler<FornecedorCompras>("fornecedores", (q) =>
-        q
-          .select("id, nome, telefone_comercial, emails_comercial, grupo, ativo")
-          .eq("ativo", true)
-          .order("nome"),
-      ),
-  });
-}
-
-/**
- * Documentos (frente Financeiro) para vincular a cotação, como no S2. Se a
- * tabela ainda não existir, a lista vem vazia e a cotação fica sem documento.
- */
-export function useDocumentosParaCotacao() {
-  return useQuery({
-    queryKey: CHAVES.documentos,
-    retry: false,
-    queryFn: async () => {
-      try {
-        return await ler<{ id: string; name: string }>("documents", (q) =>
-          q.select("id, name").order("name"),
-        );
-      } catch {
-        return [];
-      }
-    },
   });
 }
 
