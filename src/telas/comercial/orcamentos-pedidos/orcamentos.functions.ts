@@ -15,7 +15,8 @@ import {
 export interface OrcamentoSalvo {
   requestId: string;
   itemId: string;
-  entradas: unknown;
+  /** Validado/restaurado na tela por restaurarEntradas. */
+  entradas: EntradasOrcamento | null;
   resultados: ResultadoSalvo[];
   atualizadoEm: string;
 }
@@ -55,7 +56,7 @@ export const lerOrcamentosDaSodFn = createServerFn({ method: "POST" })
     return (linhas ?? []).map((l) => ({
       requestId: l.request_id as string,
       itemId: l.item_id as string,
-      entradas: l.entradas,
+      entradas: (l.entradas ?? null) as EntradasOrcamento | null,
       resultados: (l.resultados ?? []) as ResultadoSalvo[],
       atualizadoEm: l.updated_at as string,
     }));

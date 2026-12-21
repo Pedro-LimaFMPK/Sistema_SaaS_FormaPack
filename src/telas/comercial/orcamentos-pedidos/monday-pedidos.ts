@@ -46,7 +46,14 @@ export const nomeItemMonday = (item: RequestItem) =>
   item.modelId;
 
 const mNum = (v: unknown): string | undefined => {
-  const n = typeof v === "number" ? v : Number(String(v ?? "").replace(",", ".").trim());
+  const n =
+    typeof v === "number"
+      ? v
+      : Number(
+          String(v ?? "")
+            .replace(",", ".")
+            .trim(),
+        );
   return v === "" || v === null || v === undefined || !Number.isFinite(n)
     ? undefined
     : String(Math.round(n * 10000) / 10000);
@@ -187,7 +194,9 @@ export function remapearColunas(cv: Record<string, unknown>, ids: Map<string, Bo
 export function itensSemQuantidade(items: RequestItem[]): string[] {
   return items.flatMap((item, index) =>
     typeof item.quantidadeConfirmada !== "number" || item.quantidadeConfirmada <= 0
-      ? [`Item #${index + 1} (${item.nomeProduto?.trim() || item.codigoItem?.trim() || "sem nome"})`]
+      ? [
+          `Item #${index + 1} (${item.nomeProduto?.trim() || item.codigoItem?.trim() || "sem nome"})`,
+        ]
       : [],
   );
 }

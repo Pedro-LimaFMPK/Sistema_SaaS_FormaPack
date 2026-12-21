@@ -23,9 +23,22 @@ const item = {
 
 const req = {
   id: "PED-1",
-  client: { ...emptyClient(), name: "Doce Ltda", nomeFantasia: "Doce", cnpj: "12345678000199", email: "x@doce.com; y@doce.com" },
+  client: {
+    ...emptyClient(),
+    name: "Doce Ltda",
+    nomeFantasia: "Doce",
+    cnpj: "12345678000199",
+    email: "x@doce.com; y@doce.com",
+  },
   items: [item],
-  pedido: { numeroPedido: "00012", guiaOP: "", dataEntrada: "2026-12-18", previsaoEntrega: "", viaFaturamento: "", tipoNota: "" },
+  pedido: {
+    numeroPedido: "00012",
+    guiaOP: "",
+    dataEntrada: "2026-12-18",
+    previsaoEntrega: "",
+    viaFaturamento: "",
+    tipoNota: "",
+  },
 } as unknown as PackagingRequest;
 
 describe("Monday — pedidos (S1)", () => {

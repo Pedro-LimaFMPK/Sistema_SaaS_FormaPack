@@ -22,7 +22,6 @@ import {
   type BudgetInkType,
   type BudgetParameters,
   type BudgetProcesses,
-  type ProcessKey,
 } from "@/lib/s1/budget-parameters";
 import { DEFAULT_MARKUP_RATES, type MarkupRates } from "@/lib/s1/markup-divisor";
 import type { CalcResult } from "@/lib/s1/orcamento-calc";
@@ -86,7 +85,8 @@ export function taxasPadrao(): TaxasTexto {
 
 const ehObjeto = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
-const numeroValido = (v: unknown, min = 0) => typeof v === "number" && Number.isFinite(v) && v >= min;
+const numeroValido = (v: unknown, min = 0) =>
+  typeof v === "number" && Number.isFinite(v) && v >= min;
 const umDe = <T extends string>(v: unknown, opcoes: Record<T, unknown>): v is T =>
   typeof v === "string" && Object.hasOwn(opcoes, v);
 
@@ -194,7 +194,8 @@ export function restaurarEntradas(
   salvo: unknown,
   padrao: EntradasOrcamento,
 ): { entradas: EntradasOrcamento; restaurado: boolean } {
-  if (!ehObjeto(salvo) || salvo.versao !== VERSAO_ORCAMENTO) return { entradas: padrao, restaurado: false };
+  if (!ehObjeto(salvo) || salvo.versao !== VERSAO_ORCAMENTO)
+    return { entradas: padrao, restaurado: false };
   const mesclado = {
     ...padrao,
     ...salvo,

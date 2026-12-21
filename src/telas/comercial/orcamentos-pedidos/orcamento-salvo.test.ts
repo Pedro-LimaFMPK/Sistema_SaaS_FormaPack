@@ -63,7 +63,9 @@ describe("salvar o cálculo do orçamento (defeito do S1)", () => {
     expect(validarEntradas(entradas({ componentes: [] }))).toMatch(/componente/);
     expect(validarEntradas({ ...entradas(), versao: 99 })).toMatch(/Versão/);
     expect(
-      validarEntradas(entradas({ acessorios: { inventado: { ativo: true, consumo: 1 } } as never })),
+      validarEntradas(
+        entradas({ acessorios: { inventado: { ativo: true, consumo: 1 } } as never }),
+      ),
     ).toMatch(/desconhecido/);
   });
 
@@ -80,7 +82,10 @@ describe("salvar o cálculo do orçamento (defeito do S1)", () => {
       string,
       unknown
     >;
-    const { chapa: _semChapa, ...parametrosAntigos } = DEFAULT_BUDGET_PARAMETERS;
+    const parametrosAntigos: Partial<typeof DEFAULT_BUDGET_PARAMETERS> = {
+      ...DEFAULT_BUDGET_PARAMETERS,
+    };
+    delete parametrosAntigos.chapa;
     salvo.parametros = { ...parametrosAntigos, acertoImpressao: 999 };
     const { entradas: e, restaurado } = restaurarEntradas(salvo, entradas());
     expect(restaurado).toBe(true);

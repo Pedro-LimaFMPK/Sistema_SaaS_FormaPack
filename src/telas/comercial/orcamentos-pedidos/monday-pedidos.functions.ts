@@ -100,35 +100,40 @@ async function quadroDoCliente(token: string, req: PackagingRequest) {
 
 export const enviarPedidoMondayFn = createServerFn({ method: "POST" })
   .middleware([exigirLogin])
-  .inputValidator((d: { request: PackagingRequest; mondayPedidoItemIds?: MondayPedidoItemRef[] }) => {
-    if (!d || typeof d !== "object" || !d.request) throw new Error("Pedido inválido.");
-    const req = d.request;
-    if (!Array.isArray(req.items) || req.items.length === 0 || req.items.length > 50)
-      throw new Error("Quantidade de itens inválida (1 a 50).");
-    if (!req.pedido?.numeroPedido?.trim())
-      throw new Error("Salve o pedido antes de sincronizar: o número é gerado ao salvar.");
-    const faltando = itensSemQuantidade(req.items);
-    if (faltando.length)
-      throw new Error(`Informe uma Quantidade maior que zero para: ${faltando.join(", ")}.`);
-    return d;
-  })
+  .inputValidator(
+    (d: { request: PackagingRequest; mondayPedidoItemIds?: MondayPedidoItemRef[] }) => {
+      if (!d || typeof d !== "object" || !d.request) throw new Error("Pedido inválido.");
+      const req = d.request;
+      if (!Array.isArray(req.items) || req.items.length === 0 || req.items.length > 50)
+        throw new Error("Quantidade de itens inválida (1 a 50).");
+      if (!req.pedido?.numeroPedido?.trim())
+        throw new Error("Salve o pedido antes de sincronizar: o número é gerado ao salvar.");
+      const faltando = itensSemQuantidade(req.items);
+      if (faltando.length)
+        throw new Error(`Informe uma Quantidade maior que zero para: ${faltando.join(", ")}.`);
+      return d;
+    },
+  )
   .handler(async ({ data }): Promise<ResultadoMondayPedido> => {
     const token = tokenMonday();
     const req = data.request;
     const warnings: string[] = [];
     const { boardId, boardName, createdBoard } = await quadroDoCliente(token, req);
-    const colRes = await gql<{ boards: { columns: { id: string; title: string; type: string }[] }[] }>(
-      token,
-      `query ($id: [ID!]) { boards(ids: $id) { columns { id title type } } }`,
-      { id: [boardId] },
-    );
+    const colRes = await gql<{
+      boards: { columns: { id: string; title: string; type: string }[] }[];
+    }>(token, `query ($id: [ID!]) { boards(ids: $id) { columns { id title type } } }`, {
+      id: [boardId],
+    });
     const colIds = mapearColunas(colRes.boards[0]?.columns ?? []);
     if (colIds.size === 0)
       throw new Error(`Nenhuma coluna reconhecida no quadro "${boardName}" do Monday.`);
     const mesmoQuadro = req.pedido?.mondayBoardId === boardId;
     const existentes = new Map<string, string>(
       mesmoQuadro
-        ? (data.mondayPedidoItemIds ?? req.mondayPedidoItemIds ?? []).map((r) => [r.itemId, r.mondayItemId])
+        ? (data.mondayPedidoItemIds ?? req.mondayPedidoItemIds ?? []).map((r) => [
+            r.itemId,
+            r.mondayItemId,
+          ])
         : [],
     );
 
