@@ -11,6 +11,8 @@ const EXCECOES = new Set([
   // não lê os tokens do app, as cores vão em estilo inline. Não é interface.
   "src/lib/s2/faturamento-report.ts",
   "src/lib/s2/faturamento-report.test.ts",
+  // Romaneio e etiquetas impressos (janela de impressão), como src/lib/s1.
+  "src/lib/s2/impressao.ts",
 ]);
 const PADROES = [
   { nome: "cor hexadecimal", re: /#[0-9a-fA-F]{3,8}\b(?![\w-])/g },

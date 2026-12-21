@@ -9,13 +9,11 @@
 --   * Notas fiscais são dado fiscal (LGPD): leitura só para quem tem o módulo e
 --     toda inclusão/alteração/exclusão fica em `auditoria`, inclusive as feitas
 --     pela integração (service_role, sem usuário).
---   * Buckets `faturamento-documentos`, `documentos` e `notas-fiscais` PRIVADOS,
---     acesso por link assinado.
---   * Romaneios: tabelas compartilhadas com a frente E (Expedição) — criadas com
---     `if not exists`. Leitura por Financeiro, Expedição e Comercial; gravação
---     por Financeiro e Expedição.
---   * `delivery_requests` (solicitações de entrega) é da frente E; aqui só é
---     criada se ainda não existir, porque a API pública `notas-fiscais` grava nela.
+--   * Buckets `faturamento-documentos` e `documentos` PRIVADOS, acesso por link
+--     assinado. O bucket `notas-fiscais` e a tabela `delivery_requests` (onde a
+--     API pública `notas-fiscais` grava) são criados pela frente E (20261219050000).
+--   * Romaneios: tabelas criadas pela frente E; regras da frente D em
+--     20261219060000_romaneios.sql (roda depois da E).
 
 -- ---------------------------------------------------------------------------
 -- Bancos (cadastro usado no faturamento)
@@ -279,77 +277,9 @@ create policy "issuers: exclui quem tem Financeiro" on public.issuers
   for delete to authenticated using ((select public.pode_acessar_financeiro()));
 
 -- ---------------------------------------------------------------------------
--- Romaneios (compartilhados com a frente E — Expedição)
+-- Acesso aos romaneios (tabelas criadas pela frente E em 20261219050000; as
+-- políticas de gravação e o restante ficam em 20261219060000_romaneios.sql).
 -- ---------------------------------------------------------------------------
-create or replace function public.next_delivery_receipt_number()
-returns text language plpgsql set search_path = public
-as $$
-declare
-  n integer := 1;
-begin
-  while exists (select 1 from public.delivery_receipts where number = 'ROM-' || lpad(n::text, 3, '0')) loop
-    n := n + 1;
-  end loop;
-  return 'ROM-' || lpad(n::text, 3, '0');
-end;
-$$;
-
-create table if not exists public.delivery_receipts (
-  id                uuid primary key default gen_random_uuid(),
-  number            text not null unique,
-  issue_date        date not null default current_date,
-  issued_by         uuid references auth.users(id) on delete set null,
-  issued_by_name    text,
-  receiver_name     text not null,
-  receiver_cnpj     text,
-  client_id         uuid references public.clientes(id) on delete set null,
-  address           text,
-  cep               text,
-  address_number    text,
-  complement        text,
-  neighborhood      text,
-  city              text,
-  state             text,
-  phone             text,
-  invoice_number    text,
-  invoices          jsonb not null default '[]'::jsonb,
-  invoice_mode      text not null default 'Informar NF',
-  issuer_id         uuid references public.issuers(id) on delete set null,
-  issuer_name       text,
-  issuer_logo_url   text,
-  status            text not null default 'Pendente Assinatura',
-  signed_file_url   text,
-  signed_file_name  text,
-  notes             text,
-  created_at        timestamptz not null default now(),
-  updated_at        timestamptz not null default now()
-);
-alter table public.delivery_receipts alter column number set default public.next_delivery_receipt_number();
-create index if not exists delivery_receipts_receiver_name on public.delivery_receipts (receiver_name);
-create index if not exists delivery_receipts_status on public.delivery_receipts (status);
-create index if not exists delivery_receipts_created_at on public.delivery_receipts (created_at desc);
-
-create table if not exists public.delivery_receipt_items (
-  id                 uuid primary key default gen_random_uuid(),
-  receipt_id         uuid not null references public.delivery_receipts(id) on delete cascade,
-  item_name          text not null,
-  item_code          text,
-  order_code         text,
-  quantity           numeric not null default 1,
-  invoiced_quantity  numeric,
-  -- produto do cadastro de Produtos/Kardex (frente E); sem FK aqui para não
-  -- depender da ordem das migrações das frentes.
-  product_id         uuid,
-  volumes            jsonb not null default '[]'::jsonb,
-  notes              text,
-  created_at         timestamptz not null default now()
-);
-create index if not exists delivery_receipt_items_receipt on public.delivery_receipt_items (receipt_id);
-
-drop trigger if exists delivery_receipts_updated_at on public.delivery_receipts;
-create trigger delivery_receipts_updated_at before update on public.delivery_receipts
-  for each row execute function public.atualizar_updated_at();
-
 create or replace function public.pode_ver_romaneios()
 returns boolean language sql stable security definer set search_path = public
 as $$
@@ -364,75 +294,6 @@ $$;
 revoke execute on function public.pode_ver_romaneios(), public.pode_gerir_romaneios() from public, anon;
 grant execute on function public.pode_ver_romaneios(), public.pode_gerir_romaneios() to authenticated, service_role;
 
-alter table public.delivery_receipts enable row level security;
-alter table public.delivery_receipt_items enable row level security;
-grant select, insert, update, delete on public.delivery_receipts, public.delivery_receipt_items to authenticated;
-grant all on public.delivery_receipts, public.delivery_receipt_items to service_role;
-
-do $$
-declare t text;
-begin
-  foreach t in array array['delivery_receipts', 'delivery_receipt_items'] loop
-    execute format('drop policy if exists %I on public.%I', t || ': financeiro lê', t);
-    execute format('create policy %I on public.%I for select to authenticated using ((select public.pode_ver_romaneios()))', t || ': financeiro lê', t);
-    execute format('drop policy if exists %I on public.%I', t || ': financeiro cria', t);
-    execute format('create policy %I on public.%I for insert to authenticated with check ((select public.pode_gerir_romaneios()))', t || ': financeiro cria', t);
-    execute format('drop policy if exists %I on public.%I', t || ': financeiro altera', t);
-    execute format('create policy %I on public.%I for update to authenticated using ((select public.pode_gerir_romaneios())) with check ((select public.pode_gerir_romaneios()))', t || ': financeiro altera', t);
-    execute format('drop policy if exists %I on public.%I', t || ': financeiro exclui', t);
-    execute format('create policy %I on public.%I for delete to authenticated using ((select public.pode_gerir_romaneios()))', t || ': financeiro exclui', t);
-  end loop;
-end $$;
-
--- ---------------------------------------------------------------------------
--- Solicitações de entrega (tabela da frente E). Criada aqui só se ainda não
--- existir, porque a API pública `notas-fiscais` (porte do S2) grava nela.
--- Políticas e telas ficam com a frente E; sem política, só o service_role grava.
--- ---------------------------------------------------------------------------
-create table if not exists public.delivery_requests (
-  id                   uuid primary key default gen_random_uuid(),
-  client_name          text not null,
-  trade_name           text,
-  requester_name       text,
-  invoice_number       text,
-  order_code           text,
-  address              text,
-  cep                  text,
-  address_number       text,
-  complement           text,
-  neighborhood         text,
-  city                 text,
-  state                text,
-  contact              text,
-  phone                text,
-  carrier              text,
-  carrier_cnpj         text,
-  transport_type       text,
-  cargo_segment        text,
-  delivery_window      text,
-  volumes              integer,
-  notes                text,
-  status               text not null default 'Pendente Administrativo',
-  origem               text not null default 'manual',
-  pdf_url              text,
-  xml_url              text,
-  emission_date        date,
-  pcp_date             date,
-  delivery_date        date,
-  mes                  integer generated always as (extract(month from delivery_date)::integer) stored,
-  semana_do_ano        integer generated always as (extract(week from delivery_date)::integer) stored,
-  driver_name          text,
-  vehicle_name         text,
-  route_created_at     timestamptz,
-  signature_photo_url  text,
-  signed_at            timestamptz,
-  created_by           uuid references auth.users(id) on delete set null,
-  created_at           timestamptz not null default now(),
-  updated_at           timestamptz not null default now()
-);
-alter table public.delivery_requests enable row level security;
-grant all on public.delivery_requests to service_role;
-
 -- ---------------------------------------------------------------------------
 -- Storage: buckets privados, acesso por link assinado
 -- ---------------------------------------------------------------------------
@@ -441,8 +302,7 @@ begin
   if exists (select 1 from pg_namespace where nspname = 'storage') then
     insert into storage.buckets (id, name, public)
     values ('faturamento-documentos', 'faturamento-documentos', false),
-           ('documentos', 'documentos', false),
-           ('notas-fiscais', 'notas-fiscais', false)
+           ('documentos', 'documentos', false)
     on conflict (id) do update set public = false;
 
     create policy "faturamento-documentos: lê quem tem Financeiro" on storage.objects
@@ -469,11 +329,5 @@ begin
     create policy "documentos: apaga quem tem Financeiro" on storage.objects
       for delete to authenticated using (bucket_id = 'documentos' and public.pode_acessar_financeiro());
 
-    -- `notas-fiscais`: PDF/XML das NFs recebidas pela API `notas-fiscais`
-    -- (service_role) e canhotos da logística (frente E).
-    create policy "notas-fiscais: lê quem tem Financeiro ou Expedição" on storage.objects
-      for select to authenticated using (bucket_id = 'notas-fiscais' and public.pode_gerir_romaneios());
-    create policy "notas-fiscais: envia quem tem Financeiro ou Expedição" on storage.objects
-      for insert to authenticated with check (bucket_id = 'notas-fiscais' and public.pode_gerir_romaneios());
   end if;
 end $$;

@@ -557,3 +557,10 @@ export function useRefreshAll() {
     void qc.invalidateQueries();
   };
 }
+
+/** Situação do vencimento em palavras (a cor só reforça). */
+export function situacaoVencimento(vencimento: string, hojeIso: string, prefixoMes: string) {
+  if (vencimento < hojeIso) return "vencido" as const;
+  if (vencimento.startsWith(prefixoMes)) return "no-mes" as const;
+  return "futuro" as const;
+}
