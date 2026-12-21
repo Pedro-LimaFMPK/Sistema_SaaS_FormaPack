@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowLeft, Copy, FileDown, LoaderCircle, PackagePlus, Search, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -269,7 +270,9 @@ export function GeradorPedido({
 
   const adicionar = () => setItens((l) => [...l, itemVazio()]);
 
-  return (
+  // Portal no <body>: dentro da página, um ancestral animado com transform
+  // fazia o `fixed` ancorar nele e a tela do gerador aparecia cortada.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -542,7 +545,8 @@ export function GeradorPedido({
         aoFechar={() => setEscolhendoSod(false)}
         aoEscolher={importarSod}
       />
-    </div>
+    </div>,
+    document.body,
   );
 }
 

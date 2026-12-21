@@ -216,8 +216,8 @@ export default function TelaListaSod({ modulo }: PropsTela) {
                   aoDuplicar={() => {
                     putClone(r);
                     void navigate({
-                      to: "/$modulo/$secao",
-                      params: { modulo: "comercial", secao: "sod-nova" },
+                      to: "/$modulo/$secao/$id",
+                      params: { modulo: "comercial", secao: "sod", id: "nova" },
                     });
                   }}
                   aoExcluir={() => setExcluindo(r.id)}
@@ -245,7 +245,7 @@ export default function TelaListaSod({ modulo }: PropsTela) {
             </Link>
           </Button>
           <Button asChild variant="destaque">
-            <Link to="/$modulo/$secao" params={{ modulo: "comercial", secao: "sod-nova" }}>
+            <Link to="/$modulo/$secao/$id" params={{ modulo: "comercial", secao: "sod", id: "nova" }}>
               <Plus aria-hidden />
               Nova S.O.D.
             </Link>
@@ -297,7 +297,7 @@ export default function TelaListaSod({ modulo }: PropsTela) {
             texto="Crie a primeira solicitação de desenvolvimento para começar."
             acao={
               <Button asChild variant="destaque">
-                <Link to="/$modulo/$secao" params={{ modulo: "comercial", secao: "sod-nova" }}>
+                <Link to="/$modulo/$secao/$id" params={{ modulo: "comercial", secao: "sod", id: "nova" }}>
                   <Plus aria-hidden />
                   Nova S.O.D.
                 </Link>

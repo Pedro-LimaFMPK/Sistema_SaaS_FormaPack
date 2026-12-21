@@ -78,12 +78,6 @@ export const MODULOS: Modulo[] = [
         origem: "S1",
       },
       {
-        slug: "sod-nova",
-        nome: "Nova S.O.D.",
-        descricao: "Dados do cliente e as embalagens a desenvolver.",
-        origem: "S1",
-      },
-      {
         slug: "repeticao",
         nome: "Item de repetição",
         descricao: "Pedido de embalagem recorrente, sem passar pela engenharia.",

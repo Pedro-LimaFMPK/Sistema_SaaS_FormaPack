@@ -533,9 +533,12 @@
   }
 }
 
-/* Conteúdo da tela sobe de leve ao entrar (também sem View Transitions). */
+/* Conteúdo da tela sobe de leve ao entrar (também sem View Transitions).
+ * `backwards`, não `both`: com o efeito mantido após o fim, o bloco fica como
+ * "transformado" e todo `position: fixed` dentro dele (gerador de pedido,
+ * ficha F8, modais) se ancora no bloco em vez da tela e aparece cortado. */
 .tela-conteudo > :not(.varredura) {
-  animation: conteudo-sobe var(--duracao-tela) var(--curva) both;
+  animation: conteudo-sobe var(--duracao-tela) var(--curva) backwards;
 }
 @keyframes conteudo-sobe {
   from {
@@ -606,7 +609,7 @@
  * Cada item recebe style={{ "--i": índice }} e entra um pouco depois do anterior.
  */
 .cascata > * {
-  animation: cascata-entra 420ms var(--curva) both;
+  animation: cascata-entra 420ms var(--curva) backwards;
   animation-delay: calc(min(var(--i, 0), 14) * 35ms);
 }
 @keyframes cascata-entra {
@@ -666,7 +669,7 @@
 }
 /* Título da tela entra deslizando junto com a varredura */
 .titulo-entra {
-  animation: titulo-entra 560ms var(--curva) 120ms both;
+  animation: titulo-entra 560ms var(--curva) 120ms backwards;
 }
 @keyframes titulo-entra {
   from {

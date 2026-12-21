@@ -145,7 +145,7 @@ export default function TelaCatalogoFacas({ modulo }: PropsTela) {
     try {
       const rows = componentes[grupo.mestraId] ?? (await listarComponentes(grupo.mestraId));
       storeMolde(grupoToPrefill(grupo, rows));
-      void navigate({ href: "/comercial/sod-nova" });
+      void navigate({ href: "/comercial/sod/nova" });
     } catch {
       toast.error("Não foi possível carregar o molde.");
     }

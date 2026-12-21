@@ -5,10 +5,9 @@ import type { RegistroModulo } from "@/telas/registro";
 export default {
   secoes: {
     sod: lazy(() => import("./sod/TelaListaSod")),
-    "sod-nova": lazy(() => import("./sod/TelaNovaSod")),
     repeticao: lazy(() => import("./sod/TelaRepeticao")),
   },
   detalhes: {
-    sod: lazy(() => import("./sod/TelaDetalheSod")),
+    sod: lazy(() => import("./sod/TelaSodAberta")),
   },
 } satisfies RegistroModulo;
