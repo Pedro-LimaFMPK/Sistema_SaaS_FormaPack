@@ -1,8 +1,8 @@
 /**
  * Porte de S1 src/lib/sod-pdf-fonts.ts.
  * No S1 os arquivos .ttf vinham do servidor de arquivos do Lovable; aqui são
- * servidos pelo próprio sistema em /fonts (public/fonts). Pendência: copiar os
- * três arquivos Noto usados no S1 para public/fonts (etapa dos PDFs da S.O.D.).
+ * servidos pelo próprio sistema em /fonts (public/fonts): Noto Sans Regular,
+ * SemiBold e Italic, licença OFL (public/fonts/OFL.txt).
  */
 import type { jsPDF } from "jspdf";
 
