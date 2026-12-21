@@ -127,6 +127,11 @@
 **Decisão:** da aprovação de arte online do S1, o sistema novo herda só a estrutura validada (link com token, portal público do cliente, comentários por face, decisão gravada e visão do cliente na ficha F8). O aviso por e-mail não foi concluído no S1 (sem chaves configuradas) e não é herdado: o disparo de avisos será desenhado do zero.
 **Motivo:** o envio de e-mails nunca funcionou no legado; melhor definir o fluxo de avisos no sistema novo.
 
+## D-027 · 21/12/2026 · Júlio
+**Decisão:** as integrações do Financeiro com sistemas externos ficam para depois que a infraestrutura e a segurança estiverem instaladas, por tratarem de dados sigilosos. Não há integração com o Nota Já hoje. As rotas `/api/public/receber-nota-fiscal`, `/api/public/notas-fiscais` e `/api/public/solicitacoes-entrega` existem no sistema novo, mas ficam fechadas: sem `FATURAMENTO_API_KEY` e `APPS_SCRIPT_API_TOKEN` na Vercel, recusam todas as chamadas.
+**Contexto:** no legado "Sistema administrativo" (S2), um Google Apps Script lê os e-mails, lista as NFs recebidas e calcula o faturamento a partir dos XML anexos. O S2 recebeu notas em 21/12/2026 (3.347 no total), então essa integração está ativa no legado.
+**Variáveis da Vercel em 21/12/2026:** `SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY` e `APP_URL` (a URL do sistema na Vercel) cadastradas em Production.
+
 ---
 
 ## Prompt padrão de fim de conversa

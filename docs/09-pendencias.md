@@ -7,7 +7,7 @@
 
 ## Segurança — urgente (sistemas em produção)
 - [x] (conferido em 21/12/2026: os buckets `request-files`, `system-assets` e `plantas-tecnicas` do S1 estão privados e não há política para anônimos; no S2 também não) **S1: arquivos públicos.** O armazenamento `request-files` foi criado público: quem tiver o link de uma arte ou anexo baixa sem login. Conferir no painel do Supabase e tornar privado. — Pedro
-- [ ] **S2: chave padrão na API de notas fiscais.** O endpoint `receber-nota-fiscal` aceita uma chave escrita no código se a variável `FATURAMENTO_API_KEY` não estiver configurada. Conferido em 21/12/2026: o valor padrão continua no código (`src/routes/api/public/receber-nota-fiscal.ts`, linha 187). Antes de removê-lo, confirmar nos Secrets do projeto Lovable "Sistema administrativo" se `FATURAMENTO_API_KEY` está cadastrada e qual chave a integração (Nota Já) envia; senão a integração para. — Pedro
+- [ ] **S2: chave padrão na API de notas fiscais.** O endpoint `receber-nota-fiscal` aceita uma chave escrita no código se a variável `FATURAMENTO_API_KEY` não estiver configurada. Conferido em 21/12/2026: o valor padrão continua no código (`src/routes/api/public/receber-nota-fiscal.ts`, linha 187) e o S2 recebeu notas nesse dia, provavelmente pelo Google Apps Script. Antes de remover: (1) ver nos Secrets do projeto Lovable "Sistema administrativo" se `FATURAMENTO_API_KEY` existe; (2) ver no Apps Script qual chave ele envia no cabeçalho `x-api-key`; (3) se usar a padrão, cadastrar um valor novo nos Secrets e no script; (4) só então remover o valor padrão do código. — Pedro
 - [ ] Confirmar dono (Formapack ou Lovable Cloud) e região dos dois projetos Supabase. — Pedro
 
 ## Clientes — Comercial
@@ -51,7 +51,8 @@
 - [ ] Tokens próprios de cor por módulo (hoje provisórios, D-020). — Daniela
 
 ## Sistema novo — porte concluído (21/12/2026)
-- [ ] Cadastrar na Vercel (Settings → Environment Variables, tipo Sensitive) as chaves: `SUPABASE_SERVICE_ROLE_KEY` (convites, F8 e aprovação públicas, varredura de anexos), `ANTHROPIC_API_KEY` (FormaFinder), `FATURAMENTO_API_KEY` e `APPS_SCRIPT_API_TOKEN` (gerar novas; passar aos robôs) e `APP_URL`. Onde obter cada uma: `.env.example`. Monday e Resend saíram (D-025, D-026). Sem elas o sistema funciona e a tela avisa. — Pedro
+- [x] (21/12/2026) Cadastrar na Vercel `SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY` e `APP_URL`. — Pedro
+- [ ] Integrações do Financeiro e robôs (D-027): só depois da infraestrutura e da segurança. Então gerar `FATURAMENTO_API_KEY` e `APPS_SCRIPT_API_TOKEN` novos, cadastrar na Vercel e configurar no Google Apps Script. — Pedro
 - [ ] Migrar os dados antigos dos legados (S.O.D., pedidos, notas, entregas, documentos) para o banco novo. — Júlio, Pedro
 - [ ] Validar as telas em uso e anotar diferenças em relação aos legados. — equipe
 - [ ] Liberar o acesso da equipe ao sistema publicado: hoje a Vercel exige login no time Fmpk para abrir `sistemasaasformapack.vercel.app`. Desligar em Project Settings → Deployment Protection ou ligar um domínio próprio (ex.: `sistema.formapack.ind.br`). — Pedro
