@@ -56,3 +56,5 @@ Seções novas em `src/lib/modulos.ts` (Produção, grupo "Planejamento e apoio"
 
 ## Variáveis de ambiente
 `RESEND_API_KEY`, `RESEND_FROM`, `APROVACAO_NOTIFY_EMAILS`, `ANTHROPIC_API_KEY`, `MONDAY_API_TOKEN`, `MONDAY_PCP_WORKSPACE_ID` (ver `.env.example`).
+
+> **Atualização 21/12/2026:** a TV do PCP lê os pedidos do sistema (D-025, sem Monday) e o aviso por e-mail da aprovação de arte foi retirado (D-026).

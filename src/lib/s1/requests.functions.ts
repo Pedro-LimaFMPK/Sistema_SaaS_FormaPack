@@ -8,8 +8,6 @@ import { createServerFn } from "@tanstack/react-start";
 import { exigirLogin as requireSupabaseAuth } from "@/lib/supabase/middleware";
 import type {
   EngineeringData,
-  MondayPedidoItemRef,
-  MondaySubitemRef,
   PackagingRequest,
   PedidoData,
   RequestStatus,
@@ -29,11 +27,6 @@ function rowToRequest(row: Record<string, unknown>): PackagingRequest {
     createdAt: row.created_at as string,
     updatedAt: row.updated_at as string,
     engineering: (row.engineering ?? undefined) as EngineeringData | undefined,
-    mondayItemId: (row.monday_item_id ?? undefined) as string | undefined,
-    mondaySubitemIds: (row.monday_subitem_ids ?? undefined) as MondaySubitemRef[] | undefined,
-    mondayPedidoItemIds: (row.monday_pedido_item_ids ?? undefined) as
-      | MondayPedidoItemRef[]
-      | undefined,
     pedido: (row.pedido ?? undefined) as PedidoData | undefined,
     equipamentosAlocados: (row.equipamentos_alocados ?? []) as EquipmentAllocation[],
     f8: (row.f8 ?? undefined) as F8Doc | undefined,
@@ -145,9 +138,6 @@ export const saveRequestFn = createServerFn({ method: "POST" })
       created_at: request.createdAt,
       updated_at: request.updatedAt,
       engineering: request.engineering ?? null,
-      monday_item_id: request.mondayItemId ?? null,
-      monday_subitem_ids: request.mondaySubitemIds ?? null,
-      monday_pedido_item_ids: request.mondayPedidoItemIds ?? null,
       pedido: request.pedido ?? null,
       // Alocações são gravadas somente pela operação granular saveRequestEquipmentFn.
       sem_sod: request.semSod ?? false,
@@ -190,44 +180,6 @@ export const updateRequestEngineeringFn = createServerFn({ method: "POST" })
     if (error) dbFail("updateEngineering", error);
     return { ok: true };
   });
-
-export const updateRequestMondayItemIdFn = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string; mondayItemId: string }) => input)
-  .handler(async ({ data, context }) => {
-    const { error } = await context.supabase
-      .from("requests")
-      .update({ monday_item_id: data.mondayItemId })
-      .eq("id", data.id);
-    if (error) dbFail("updateMondayItemId", error);
-    return { ok: true };
-  });
-
-export const updateRequestMondaySubitemIdsFn = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string; mondaySubitemIds: MondaySubitemRef[] }) => input)
-  .handler(async ({ data, context }) => {
-    const { error } = await context.supabase
-      .from("requests")
-      .update({ monday_subitem_ids: data.mondaySubitemIds as any })
-      .eq("id", data.id);
-    if (error) dbFail("updateMondaySubitemIds", error);
-    return { ok: true };
-  });
-
-export const updateRequestMondayPedidoItemIdsFn = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string; mondayPedidoItemIds: MondayPedidoItemRef[] }) => input)
-  .handler(async ({ data, context }) => {
-    const { error } = await context.supabase
-      .from("requests")
-      .update({ monday_pedido_item_ids: data.mondayPedidoItemIds as any })
-      .eq("id", data.id);
-    if (error) dbFail("updateMondayPedidoItemIds", error);
-    return { ok: true };
-  });
-
-
 
 export const deleteRequestFn = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -396,7 +348,7 @@ export const deletePedidoFn = createServerFn({ method: "POST" })
       const { error: delErr } = await sb.from("requests").delete().eq("id", data.id);
       if (delErr) dbFail("deletePedido", delErr);
     } else {
-      const { error: upErr } = await sb.from("requests").update({ pedido: null, monday_pedido_item_ids: null }).eq("id", data.id);
+      const { error: upErr } = await sb.from("requests").update({ pedido: null }).eq("id", data.id);
       if (upErr) dbFail("deletePedido", upErr);
     }
     return { ok: true };

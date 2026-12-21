@@ -64,4 +64,4 @@
 - **app.formapack.ind.br:** sistema anterior, onde ainda estão os arquivos das facas.
 - **FormaFinder:** assistente de IA do S1 para buscar facas.
 - **HUB O.S.:** tela do S1 que concentra as ordens de serviço.
-- **Monday.com:** ferramenta de gestão usada hoje pelo PCP; o S1 envia solicitações e pedidos para um quadro do Monday.
+- **Monday.com:** CRM usado pelo Comercial, PCP e outras áreas até o sistema novo. Descontinuado (D-025): o sistema novo não se integra a ele; tudo fica no banco do sistema.

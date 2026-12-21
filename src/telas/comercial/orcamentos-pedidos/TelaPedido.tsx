@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, CloudUpload, LoaderCircle, PackageOpen, Printer, Save } from "lucide-react";
+import { ArrowLeft, LoaderCircle, PackageOpen, Printer, Save } from "lucide-react";
 import { toast } from "sonner";
 import { EstadoVazio } from "@/components/ds/EstadoVazio";
 import { Selo } from "@/components/ds/Selo";
@@ -14,12 +14,7 @@ import { brl } from "@/lib/s1/orcamento-calc";
 import { calcEntrada } from "@/lib/s1/pedido-entrada";
 import { generatePedidoPDF, pedidoTotals } from "@/lib/s1/pedido-pdf";
 import { FINISHINGS, MATERIALS, MODELS } from "@/lib/s1/pricing";
-import {
-  getRequestFn,
-  saveRequestFn,
-  updateRequestMondayPedidoItemIdsFn,
-  updateRequestStatusFn,
-} from "@/lib/s1/requests.functions";
+import { getRequestFn, saveRequestFn, updateRequestStatusFn } from "@/lib/s1/requests.functions";
 import {
   canConfirmarPedido,
   type ClientData,
@@ -37,12 +32,11 @@ import {
   mensagemDe,
   statusDoPedido,
 } from "./comum";
-import { enviarPedidoMondayFn } from "./monday-pedidos.functions";
-import { itensSemQuantidade } from "./monday-pedidos";
+import { itensSemQuantidade } from "./pedido-regras";
 
 /**
  * Porte de S1 `/pedido/$id` (ConfirmarPedido + PedidoForm "pedido"): conferência
- * dos itens, dados comerciais, PDF do pedido, sincronização com o Monday e
+ * dos itens, dados comerciais, PDF do pedido e
  * "Salvar alterações" (gera número do pedido e Guia O.P. por item no banco).
  */
 export const VIAS_FATURAMENTO = ["Direta", "Representante", "Transportadora", "Retirada"];
@@ -75,7 +69,6 @@ export default function TelaPedido({ modulo, id }: PropsDetalhe) {
   const [items, setItems] = useState<RequestItem[]>([]);
   const [client, setClient] = useState<ClientData | null>(null);
   const [salvando, setSalvando] = useState(false);
-  const [enviando, setEnviando] = useState(false);
   const [exportando, setExportando] = useState(false);
 
   useEffect(() => {
@@ -222,45 +215,6 @@ export default function TelaPedido({ modulo, id }: PropsDetalhe) {
     }
   }
 
-  async function sincronizar() {
-    if (!req) return;
-    if (!pedido.numeroPedido.trim())
-      return void toast.error("Salve o pedido antes de sincronizar: o número é gerado ao salvar.");
-    if (faltando.length)
-      return void toast.error(
-        `Informe uma Quantidade maior que zero para: ${faltando.join(", ")}.`,
-      );
-    setEnviando(true);
-    try {
-      const atual: PackagingRequest = { ...req, client: clienteAtual, items, pedido };
-      const res = await enviarPedidoMondayFn({
-        data: { request: atual, mondayPedidoItemIds: req.mondayPedidoItemIds },
-      });
-      const novoPedido = {
-        ...pedido,
-        mondayBoardId: res.boardId,
-        mondaySyncedAt: new Date().toISOString(),
-      };
-      const sincronizado: PackagingRequest = {
-        ...atual,
-        pedido: novoPedido,
-        mondayPedidoItemIds: res.itemRefs,
-      };
-      await saveRequestFn({ data: { request: sincronizado } });
-      await updateRequestMondayPedidoItemIdsFn({
-        data: { id: req.id, mondayPedidoItemIds: res.itemRefs },
-      });
-      setPedido(novoPedido);
-      setReq(sincronizado);
-      toast.success("Pedido sincronizado no quadro do cliente no Monday.");
-      res.warnings.forEach((w) => toast.warning(w));
-    } catch (e) {
-      toast.error(mensagemDe(e, "Falha ao sincronizar com o Monday."));
-    } finally {
-      setEnviando(false);
-    }
-  }
-
   const orig = req.client;
   const complementar =
     !orig.nomeFantasia || !orig.inscricaoEstadual || !orig.email || !orig.enderecoEntrega;
@@ -288,18 +242,6 @@ export default function TelaPedido({ modulo, id }: PropsDetalhe) {
             )}
             {exportando ? "Gerando…" : "Exportar PDF do pedido"}
           </Button>
-          <Button
-            variant="outline"
-            onClick={sincronizar}
-            disabled={enviando || faltando.length > 0}
-          >
-            {enviando ? (
-              <LoaderCircle aria-hidden className="animate-spin" />
-            ) : (
-              <CloudUpload aria-hidden />
-            )}
-            {enviando ? "Sincronizando…" : "Sincronizar com o Monday"}
-          </Button>
           {botaoSalvar}
         </>
       }
@@ -316,12 +258,6 @@ export default function TelaPedido({ modulo, id }: PropsDetalhe) {
           >
             Abrir S.O.D.
           </Link>
-        ) : null}
-        {pedido.mondaySyncedAt ? (
-          <span>
-            Monday: última sincronização em{" "}
-            {new Date(pedido.mondaySyncedAt).toLocaleString("pt-BR")}
-          </span>
         ) : null}
       </div>
 

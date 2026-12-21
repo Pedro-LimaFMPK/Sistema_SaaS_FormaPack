@@ -243,8 +243,6 @@ export function GeradorPedido({
         valorTotalPedido: totais.total,
         ...entrada,
         statusPedido: sodOrigem?.pedido?.statusPedido ?? "Aguardando PCP",
-        mondayBoardId: sodOrigem?.pedido?.mondayBoardId,
-        mondaySyncedAt: sodOrigem?.pedido?.mondaySyncedAt,
       };
       const agora = new Date().toISOString();
       const salvo = {

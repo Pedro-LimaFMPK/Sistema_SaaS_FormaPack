@@ -66,3 +66,5 @@ Migração `supabase/migrations/20261219020000_orcamentos_pedidos.sql`:
   equivalentes, unificar depois.
 - Não verificado contra o banco real: as telas foram validadas por tipos, testes das regras e build;
   falta abrir com dados reais (prévia) e testar o envio ao Monday com token.
+
+> **Atualização 21/12/2026 (D-025):** a sincronização de pedidos com o Monday foi retirada.

@@ -44,3 +44,5 @@ Código: `src/telas/comercial/sod/` (telas, componentes e `regras.ts` com as reg
 
 - O número do pedido / Guia O.P. do item de repetição é gerado pelo banco no S1; no banco novo isso é da frente B (Pedidos). Até lá o pedido de repetição fica salvo sem número.
 - Nada foi testado contra o banco da nuvem nem contra o Monday real.
+
+> **Atualização 21/12/2026 (D-025):** o envio ao Monday foi retirado. A S.O.D. é só salva no sistema.

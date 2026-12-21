@@ -12,7 +12,6 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { syncClientMasterFn } from "@/lib/s1/clients.functions";
 import { formatCNPJ } from "@/lib/s1/client-mapping";
-import { enviarSodMondayFn } from "@/lib/s1/monday-sod.functions";
 import { CATEGORIES, MODELS, finishingLabel, type RuleNotice } from "@/lib/s1/pricing";
 import {
   emptyClient,
@@ -22,11 +21,7 @@ import {
   type PackagingRequest,
   type RequestItem,
 } from "@/lib/s1/requests";
-import {
-  saveRequestFn,
-  updateRequestMondayItemIdFn,
-  updateRequestMondaySubitemIdsFn,
-} from "@/lib/s1/requests.functions";
+import { saveRequestFn } from "@/lib/s1/requests.functions";
 import { takeMolde } from "@/lib/s1/facas";
 import type { PropsTela } from "@/telas/registro";
 import { ClientForm } from "./ClientForm";
@@ -46,9 +41,6 @@ export default function TelaNovaSod({ modulo }: PropsTela) {
   const [removendo, setRemovendo] = useState<string | null>(null);
   const salvar = useServerFn(saveRequestFn);
   const sincronizarCliente = useServerFn(syncClientMasterFn);
-  const enviarMonday = useServerFn(enviarSodMondayFn);
-  const salvarItemMonday = useServerFn(updateRequestMondayItemIdFn);
-  const salvarSubitensMonday = useServerFn(updateRequestMondaySubitemIdsFn);
 
   // Pré-carrega uma S.O.D. duplicada a partir do histórico.
   useEffect(() => {
@@ -130,26 +122,7 @@ export default function TelaNovaSod({ modulo }: PropsTela) {
       setEnviando(false);
       return;
     }
-    // Correção: no S1, uma falha do Monday depois de salvar deixava a tela aberta
-    // e reenviar criava outra S.O.D. Agora a S.O.D. salva segue para o detalhe,
-    // onde o envio ao Monday pode ser refeito.
-    try {
-      const r = await enviarMonday({ data: { request: req, mondaySubitemIds: [] } });
-      if (!r.configurado) {
-        toast.success(`Solicitação ${id} salva.`);
-        toast.warning(r.mensagem);
-      } else {
-        if (r.itemId) await salvarItemMonday({ data: { id, mondayItemId: r.itemId } });
-        await salvarSubitensMonday({ data: { id, mondaySubitemIds: r.subitemRefs } });
-        toast.success(`Solicitação ${id} enviada ao Monday.com`);
-        r.warnings.slice(0, 2).forEach((w) => toast.warning(w));
-      }
-    } catch (e) {
-      toast.success(`Solicitação ${id} salva.`);
-      toast.error(
-        `O envio ao Monday.com falhou: ${e instanceof Error ? e.message : "erro desconhecido"}. Reenvie pela tela da S.O.D.`,
-      );
-    }
+    toast.success(`Solicitação ${id} salva.`);
     void qc.invalidateQueries({ queryKey: ["sod"] });
     void navigate({ to: "/$modulo/$secao/$id", params: { modulo: "comercial", secao: "sod", id } });
   }

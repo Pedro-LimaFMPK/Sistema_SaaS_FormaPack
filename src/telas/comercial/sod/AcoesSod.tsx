@@ -1,16 +1,10 @@
 import { useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
-import { Check, Download, FileSpreadsheet, FileText, Loader2, Send } from "lucide-react";
+import { Download, FileSpreadsheet, FileText } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { downloadArtProCsv } from "@/lib/s1/csv-artpro";
-import { enviarSodMondayFn } from "@/lib/s1/monday-sod.functions";
 import { MODELS } from "@/lib/s1/pricing";
-import {
-  updateRequestMondayItemIdFn,
-  updateRequestMondaySubitemIdsFn,
-} from "@/lib/s1/requests.functions";
 import type { PackagingRequest } from "@/lib/s1/requests";
 import { baixarTodosAnexos, totalAnexos } from "./arquivos";
 
@@ -39,23 +33,11 @@ export function exportarCsv(req: PackagingRequest, avisar = true) {
   }
 }
 
-type Fase = "idle" | "sending" | "sent" | "error";
-
-export function AcoesSod({
-  req,
-  onSent,
-}: {
-  req: PackagingRequest;
-  onSent?: (r: PackagingRequest) => void;
-}) {
+export function AcoesSod({ req }: { req: PackagingRequest }) {
   const [pdfOcupado, setPdfOcupado] = useState(false);
-  const [fase, setFase] = useState<Fase>("idle");
   const [escolhendo, setEscolhendo] = useState(false);
   const [escolhidos, setEscolhidos] = useState<number[]>([]);
   const [comCapa, setComCapa] = useState(true);
-  const enviarMonday = useServerFn(enviarSodMondayFn);
-  const salvarItemMonday = useServerFn(updateRequestMondayItemIdFn);
-  const salvarSubitensMonday = useServerFn(updateRequestMondaySubitemIdsFn);
   const anexos = totalAnexos(req);
 
   async function rodarPdf(idx?: number[], capa = true) {
@@ -80,45 +62,6 @@ export function AcoesSod({
     setEscolhendo(true);
   }
 
-  async function clicarMonday() {
-    if (fase === "sending" || fase === "sent") return;
-    setFase("sending");
-    try {
-      const r = await enviarMonday({
-        data: {
-          request: req,
-          mondayItemId: req.mondayItemId,
-          mondaySubitemIds: req.mondaySubitemIds ?? [],
-        },
-      });
-      if (!r.configurado) {
-        setFase("idle");
-        return void toast.error(r.mensagem);
-      }
-      if (r.itemId && r.itemId !== req.mondayItemId)
-        await salvarItemMonday({ data: { id: req.id, mondayItemId: r.itemId } });
-      await salvarSubitensMonday({ data: { id: req.id, mondaySubitemIds: r.subitemRefs } });
-      setFase("sent");
-      toast.success(r.updated ? "Solicitação atualizada no Monday.com" : "Enviado ao Monday.com");
-      r.warnings.slice(0, 2).forEach((w) => toast.warning(w));
-      onSent?.({ ...req, mondayItemId: r.itemId, mondaySubitemIds: r.subitemRefs });
-      setTimeout(() => setFase("idle"), 4000);
-    } catch (e) {
-      setFase("error");
-      toast.error(e instanceof Error ? e.message : "Falha ao enviar para o Monday.com");
-      setTimeout(() => setFase("idle"), 2500);
-    }
-  }
-
-  const rotuloMonday =
-    fase === "sending"
-      ? "Enviando..."
-      : fase === "sent"
-        ? "Enviado com sucesso"
-        : fase === "error"
-          ? "Tentar novamente"
-          : "Enviar para o Monday.com";
-
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Button variant="outline" onClick={() => exportarCsv(req)}>
@@ -135,20 +78,6 @@ export function AcoesSod({
           Baixar arquivos ({anexos})
         </Button>
       ) : null}
-      <Button
-        variant="secondary"
-        onClick={() => void clicarMonday()}
-        disabled={fase === "sending" || fase === "sent"}
-      >
-        {fase === "sending" ? (
-          <Loader2 aria-hidden className="animate-spin" />
-        ) : fase === "sent" ? (
-          <Check aria-hidden />
-        ) : (
-          <Send aria-hidden />
-        )}
-        {rotuloMonday}
-      </Button>
 
       <Dialog open={escolhendo} onOpenChange={setEscolhendo}>
         <DialogContent className="flex w-[min(92vw,28rem)] flex-col gap-3 p-6">

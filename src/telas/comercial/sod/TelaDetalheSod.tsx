@@ -44,7 +44,6 @@ import {
   releasePatch,
   type ApprovalStatus,
 } from "@/lib/s1/item-approval";
-import { atualizarStatusMondayFn } from "@/lib/s1/monday-sod.functions";
 import { PACKAGING_OWNERS, ownerPatch, ownerValue } from "@/lib/s1/packaging-owners";
 import { CATEGORIES, MODELS, finishingLabel, type RuleNotice } from "@/lib/s1/pricing";
 import {
@@ -106,7 +105,6 @@ export default function TelaDetalheSod({ modulo, id }: PropsDetalhe) {
   const salvar = useServerFn(saveRequestFn);
   const excluir = useServerFn(deleteRequestFn);
   const mudarStatus = useServerFn(updateRequestStatusFn);
-  const statusMonday = useServerFn(atualizarStatusMondayFn);
   const patchItemFn = useServerFn(patchRequestItemFn);
   const removerItemFn = useServerFn(removeRequestItemFn);
   const inserirItemFn = useServerFn(insertRequestItemAfterFn);
@@ -372,16 +370,6 @@ export default function TelaDetalheSod({ modulo, id }: PropsDetalhe) {
         ? "Ficha concluída — solicitação movida para Em Orçamento."
         : "Ficha técnica deste item concluída.",
     );
-    if (todas && r.mondayItemId) {
-      try {
-        const m = await statusMonday({
-          data: { itemId: r.mondayItemId, status: "Ficha Concluída" },
-        });
-        if (!m.configurado && m.mensagem) toast.warning(m.mensagem);
-      } catch (e) {
-        toast.warning(`Monday: ${e instanceof Error ? e.message : "erro ao atualizar"}`);
-      }
-    }
   }
 
   async function confirmarExclusao() {
@@ -440,16 +428,7 @@ export default function TelaDetalheSod({ modulo, id }: PropsDetalhe) {
           <StatusSod status={r.status} />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <AcoesSod
-            req={r}
-            onSent={(n) =>
-              setReq((c) =>
-                c
-                  ? { ...c, mondayItemId: n.mondayItemId, mondaySubitemIds: n.mondaySubitemIds }
-                  : c,
-              )
-            }
-          />
+          <AcoesSod req={r} />
           {canConfirmarPedido(r.status) ? (
             <Button asChild variant="destaque">
               <a href={`/comercial/pedidos/${encodeURIComponent(r.id)}`}>

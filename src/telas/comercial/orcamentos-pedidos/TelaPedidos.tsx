@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { CloudUpload, Eye, LoaderCircle, Pencil, Plus, Printer, Trash2 } from "lucide-react";
+import { Eye, LoaderCircle, Pencil, Plus, Printer, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { DataTable, type Coluna } from "@/components/ds/DataTable";
 import { DialogoConfirmar } from "@/components/ds/DialogoFormulario";
@@ -23,11 +23,10 @@ import {
   useSolicitacoes,
 } from "./comum";
 import { GeradorPedido } from "./GeradorPedido";
-import { enviarPedidoMondayFn } from "./monday-pedidos.functions";
 
 /**
  * Porte de S1 `/pedidos`: filtros por status com contagem, busca, status
- * alterável na linha, PDF, sincronização com o Monday, editar (gerador
+ * alterável na linha, PDF, editar (gerador
  * unificado), excluir (com as O.P. do PCP) e "Novo pedido".
  */
 type Filtro = PedidoStatus | "Todos";
@@ -89,34 +88,6 @@ export default function TelaPedidos({ modulo, secao }: PropsTela) {
       await generatePedidoPDF({ client: req.client, pedido: req.pedido!, items: req.items });
     } catch (e) {
       toast.error(mensagemDe(e, "Falha ao gerar o PDF."));
-    } finally {
-      marcar(req.id);
-    }
-  }
-
-  async function sincronizar(req: PackagingRequest) {
-    marcar(req.id, "monday");
-    const tid = toast.loading("Sincronizando com o Monday…");
-    try {
-      const res = await enviarPedidoMondayFn({
-        data: { request: req, mondayPedidoItemIds: req.mondayPedidoItemIds },
-      });
-      const next: PackagingRequest = {
-        ...req,
-        mondayPedidoItemIds: res.itemRefs,
-        pedido: {
-          ...req.pedido!,
-          mondayBoardId: res.boardId,
-          mondaySyncedAt: new Date().toISOString(),
-        },
-      };
-      await saveRequestFn({ data: { request: next } });
-      substituir(next);
-      res.warnings.forEach((w) => toast.warning(w));
-      toast.success("Sincronizado com o Monday.", { id: tid });
-    } catch (e) {
-      toast.dismiss(tid);
-      toast.error(mensagemDe(e, "Falha ao sincronizar com o Monday."));
     } finally {
       marcar(req.id);
     }
@@ -223,7 +194,6 @@ export default function TelaPedidos({ modulo, secao }: PropsTela) {
       acoes: true,
       valor: (r) => {
         const b = ocupado[r.id];
-        const sincronizadoEm = r.pedido?.mondaySyncedAt;
         return (
           <div className="flex justify-end gap-1">
             <Button asChild variant="ghost" size="icon" title="Visualizar">
@@ -247,24 +217,6 @@ export default function TelaPedidos({ modulo, secao }: PropsTela) {
                 <LoaderCircle aria-hidden className="animate-spin" />
               ) : (
                 <Printer aria-hidden />
-              )}
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              title={
-                sincronizadoEm
-                  ? `Sincronizar com o Monday (último: ${new Date(sincronizadoEm).toLocaleString("pt-BR")})`
-                  : "Sincronizar com o Monday"
-              }
-              aria-label="Sincronizar com o Monday"
-              disabled={!!b}
-              onClick={() => sincronizar(r)}
-            >
-              {b === "monday" ? (
-                <LoaderCircle aria-hidden className="animate-spin" />
-              ) : (
-                <CloudUpload aria-hidden className={sincronizadoEm ? "text-primary" : undefined} />
               )}
             </Button>
             <Button
@@ -303,7 +255,7 @@ export default function TelaPedidos({ modulo, secao }: PropsTela) {
       modulo={modulo}
       sobretitulo={modulo.nome}
       titulo={secao.nome}
-      descricao="Gestão dos pedidos de produção, PDF oficial e sincronização com o Monday."
+      descricao="Gestão dos pedidos de produção e PDF oficial."
       acoes={
         <Button variant="destaque" onClick={() => setGerador({})}>
           <Plus aria-hidden />

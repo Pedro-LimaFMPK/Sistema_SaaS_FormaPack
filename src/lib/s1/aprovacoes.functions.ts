@@ -5,9 +5,9 @@
  *   token e só então usa a chave de serviço, no servidor.
  * - Novo (plano §5): decisão registrada na visão do cliente da ficha F8, que no
  *   S1 só mostrava uma mensagem e não gravava.
- * - E-mail de aviso pelo Resend (RESEND_API_KEY, RESEND_FROM,
- *   APROVACAO_NOTIFY_EMAILS). Sem as variáveis, a decisão é gravada e o e-mail
- *   não sai (fica registrado no log do servidor).
+ * - D-026: o aviso por e-mail do S1 não chegou a funcionar (sem chaves) e não
+ *   foi herdado. Herdada só a estrutura validada (link, portal, comentários,
+ *   decisão gravada). O disparo de avisos será desenhado do zero.
  */
 import { createServerFn } from "@tanstack/react-start";
 import { exigirLogin } from "@/lib/supabase/middleware";
@@ -136,15 +136,6 @@ export const decisaoInternaArteFn = createServerFn({ method: "POST" })
       console.error("[aprovacao] decisão interna:", error);
       throw new Error("Não foi possível registrar a decisão.");
     }
-    await notificarAprovacaoArte({
-      status: data.status,
-      nome: a.nome || a.email || "Usuário do sistema",
-      email: a.email ?? "",
-      produto: data.produto,
-      revisao: data.revisao,
-      justificativa: data.comentario,
-      validado_em,
-    });
     return row as Aprovacao;
   });
 
@@ -357,62 +348,5 @@ export const decidirAprovacaoPublicFn = createServerFn({ method: "POST" })
       .eq("id", aprov.id)
       .eq("status", "pendente");
     if (error) throw new Error("Falha ao registrar decisão.");
-    await notificarAprovacaoArte({
-      ...data,
-      produto: aprov.produto ?? "",
-      revisao: aprov.revisao ?? "",
-      validado_em,
-    });
     return { ok: true, validadoEm: validado_em };
   });
-
-/** Assunto e corpo do e-mail de aviso (igual ao S1). */
-export function mensagemAviso(d: {
-  status: string;
-  nome: string;
-  produto: string;
-  revisao: string;
-  justificativa: string;
-  validado_em: string;
-}) {
-  const assunto = `Arte ${d.status === "aprovado" ? "APROVADA" : "REPROVADA"} — ${d.produto} ${d.revisao}`.trim();
-  const corpo = `${assunto}\nValidador: ${d.nome}\nData: ${new Date(d.validado_em).toLocaleString("pt-BR", {
-    timeZone: "America/Sao_Paulo",
-  })}${d.justificativa ? `\nJustificativa: ${d.justificativa}` : ""}`;
-  return { assunto, corpo };
-}
-
-/** Envia o aviso pelo Resend. Sem RESEND_API_KEY/RESEND_FROM, só registra no log. */
-async function notificarAprovacaoArte(d: {
-  status: string;
-  nome: string;
-  email: string;
-  produto: string;
-  revisao: string;
-  justificativa: string;
-  validado_em: string;
-}) {
-  const key = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM;
-  const extras = (process.env.APROVACAO_NOTIFY_EMAILS ?? "")
-    .split(",")
-    .map((s) => s.trim())
-    .filter(Boolean);
-  const { assunto, corpo } = mensagemAviso(d);
-  const para = [d.email, ...extras].filter((e) => EMAIL_RE.test(e));
-  if (!key || !from) {
-    console.warn("[aprovacao] RESEND_API_KEY ou RESEND_FROM não configurados; e-mail não enviado:", assunto);
-    return;
-  }
-  if (!para.length) return;
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: para, subject: assunto, text: corpo }),
-    });
-    if (!res.ok) console.error("[aprovacao] Resend falhou:", res.status);
-  } catch (e) {
-    console.error("[aprovacao] erro no envio:", e);
-  }
-}

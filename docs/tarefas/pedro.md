@@ -22,7 +22,7 @@
 - [ ] Definir o primeiro administrador: `npm run criar-admin -- email@formapack.ind.br`.
 
 ## Sistema novo — porte concluído (21/12/2026)
-- [ ] Cadastrar na Vercel (Settings → Environment Variables) as chaves das integrações: `SUPABASE_SERVICE_ROLE_KEY` (convites, F8 e aprovação públicas, varredura de anexos), `MONDAY_API_TOKEN`, `RESEND_API_KEY` + `RESEND_FROM` + `APROVACAO_NOTIFY_EMAILS`, `ANTHROPIC_API_KEY` (FormaFinder), `FATURAMENTO_API_KEY` e `APPS_SCRIPT_API_TOKEN` (novos; passar aos robôs) e `APP_URL`. Sem elas o sistema funciona e a tela avisa.
+- [ ] Cadastrar na Vercel (Settings → Environment Variables, tipo Sensitive) as chaves: `SUPABASE_SERVICE_ROLE_KEY` (convites, F8 e aprovação públicas, varredura de anexos), `ANTHROPIC_API_KEY` (FormaFinder), `FATURAMENTO_API_KEY` e `APPS_SCRIPT_API_TOKEN` (gerar novas; passar aos robôs) e `APP_URL`. Onde obter cada uma: `.env.example`. Monday e Resend saíram (D-025, D-026). Sem elas o sistema funciona e a tela avisa.
 - [ ] Migrar os dados antigos dos legados (S.O.D., pedidos, notas, entregas, documentos) para o banco novo. _(junto com Júlio)_
 - [ ] Liberar o acesso da equipe ao sistema publicado: hoje a Vercel exige login no time Fmpk para abrir `sistemasaasformapack.vercel.app`. Desligar em Project Settings → Deployment Protection ou ligar um domínio próprio (ex.: `sistema.formapack.ind.br`).
 - [ ] Ligar "Leaked password protection" no Supabase Auth (alerta de segurança).

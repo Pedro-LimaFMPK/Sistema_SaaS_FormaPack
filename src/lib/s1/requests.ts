@@ -164,9 +164,6 @@ export interface PedidoData {
   saldoRestante?: number | null;
   /** Status operacional do pedido (painel /pedidos). */
   statusPedido?: PedidoStatus;
-  /** Quadro do cliente no workspace PEDIDOS 2026 do Monday. */
-  mondayBoardId?: string;
-  mondaySyncedAt?: string;
 }
 
 export const PEDIDO_STATUSES = ["Aguardando PCP", "Em Produção", "Faturado / Entregue", "Cancelado"] as const;
@@ -177,18 +174,6 @@ export function canConfirmarPedido(status: RequestStatus): boolean {
   if (status === "Cancelado" || status === "Sem Retorno") return false;
   const idx = STATUSES.indexOf(status);
   return idx >= STATUSES.indexOf("Em Orçamento");
-}
-
-/** Vínculo entre um item interno e o subitem correspondente no Monday. */
-export interface MondaySubitemRef {
-  itemId: string;
-  mondaySubitemId: string;
-}
-
-/** Vínculo entre um item interno e o item criado no board PEDIDOS 2026. */
-export interface MondayPedidoItemRef {
-  itemId: string;
-  mondayItemId: string;
 }
 
 /** Documento persistido da Ficha F8. Os formulários são livres (JSONB). */
@@ -233,9 +218,6 @@ export interface PackagingRequest {
   client: ClientData;
   items: RequestItem[];
   engineering?: EngineeringData;
-  mondayItemId?: string;
-  mondaySubitemIds?: MondaySubitemRef[];
-  mondayPedidoItemIds?: MondayPedidoItemRef[];
   pedido?: PedidoData;
   /** Equipamentos do orçamento, separados por item e componente. */
   equipamentosAlocados?: EquipmentAllocation[];

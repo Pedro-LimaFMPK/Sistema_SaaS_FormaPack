@@ -1,9 +1,9 @@
 // =============================================================================
-// TV do PCP — Chão de Fábrica (porte de fetchTvDashboardItems do S1).
-// Lê os quadros ativos do workspace PCP no Monday e mostra os itens liberados
-// na coluna "TV" com status de produção ativo.
-// Mudança de segurança: no S1 a função não pedia login; aqui exige login e
-// acesso ao módulo Produção (plano §4). Sem MONDAY_API_TOKEN, avisa na tela.
+// TV do PCP — Chão de Fábrica.
+// D-025: o Monday foi descontinuado. A TV lê os pedidos do próprio sistema
+// (tabela requests): um item por produto de cada pedido em produção, com a
+// O.P. (Guia O.P.), a quantidade confirmada e a previsão de entrega do pedido.
+// Exige login e acesso ao módulo Produção (plano §4).
 // =============================================================================
 
 import { createServerFn } from "@tanstack/react-start";
@@ -26,119 +26,53 @@ export interface TvDashboardResposta {
   aviso: string | null;
 }
 
-const MONDAY_API = "https://api.monday.com/v2";
-const WORKSPACE_PADRAO = "10174184";
-const BOARD_BATCH_SIZE = 5;
+/** Status do pedido que aparecem na TV (os demais já saíram da produção). */
+export const TV_STATUS_ATIVOS = ["Aguardando PCP", "Em Produção"];
 
-function normalize(s: string) {
-  return (s || "")
-    .trim()
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+type LinhaPedido = {
+  id: string;
+  client: { nomeFantasia?: string; name?: string } | null;
+  items: Array<{
+    itemId?: string;
+    nomeProduto?: string;
+    codigoItem?: string;
+    guiaOP?: string;
+    quantidadeConfirmada?: number | null;
+  }> | null;
+  pedido: { numeroPedido?: string; statusPedido?: string; previsaoEntrega?: string } | null;
+};
+
+/** Primeira data (ISO ou dd/mm/aaaa) de um texto. */
+export function extractDate(text: string | null | undefined): string | null {
+  if (!text) return null;
+  const iso = text.match(/\d{4}-\d{2}-\d{2}/);
+  if (iso) return iso[0];
+  const br = text.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+  return br ? `${br[3]}-${br[2]}-${br[1]}` : null;
 }
 
-/** Título de coluna sem acentos, sem pontuação, espaços colapsados. */
-function normTitle(s: string) {
-  return normalize(s).replace(/[.\-_/]/g, " ").replace(/\s+/g, " ").trim();
-}
-
-const TV_RELEASED_VALUES = ["liberado", "v", "true", "sim", "ok", "liberada"];
-const TV_ALERT_STATUSES = ["parado", "urgente", "atrasado"];
-const TV_INACTIVE_STATUSES = [
-  "",
-  "concluido",
-  "concluida",
-  "finalizado",
-  "finalizada",
-  "entregue",
-  "cancelado",
-  "cancelada",
-  "faturado",
-];
-
-/** Primeira data (ISO ou dd/mm/aaaa) do texto/valor de uma coluna do Monday. */
-export function extractDate(text: string | null | undefined, value?: string | null): string | null {
-  for (const c of [text, value]) {
-    if (!c) continue;
-    const iso = c.match(/\d{4}-\d{2}-\d{2}/);
-    if (iso) return iso[0];
-    const br = c.match(/(\d{2})\/(\d{2})\/(\d{4})/);
-    if (br) return `${br[3]}-${br[2]}-${br[1]}`;
-  }
-  return null;
-}
-
-/** Cliente, produto e O.P. a partir do nome do quadro ("O.P. - CLIENTE - PRODUTO"). */
-export function partesDoQuadro(boardName: string) {
-  const parts = (boardName || "")
-    .trim()
-    .split(/\s+-\s+|\s-\s/)
-    .map((p) => p.trim())
-    .filter(Boolean);
-  return {
-    cliente: (parts.length >= 3 ? parts[1] : parts[0]) || "—",
-    produto: (parts.length >= 3 ? parts.slice(2).join(" - ") : parts.slice(1).join(" - ")) || "—",
-    op: parts.length >= 3 ? parts[0]! : "",
-  };
-}
-
-export type ColunaMonday = { text: string | null; value?: string | null; column?: { title?: string | null } | null };
-
-/** Converte um item do Monday em linha da TV, ou null se não deve aparecer. */
-export function itemTv(
-  board: { id: string; name: string },
-  it: { id: string; name: string; column_values: ColunaMonday[] },
-): TvDashboardItem | null {
-  const quadro = partesDoQuadro(board.name);
-  const cols = (it.column_values ?? []).map((c) => ({
-    title: normTitle(c.column?.title ?? ""),
-    text: (c.text ?? "").trim(),
-    value: c.value ?? null,
+/** Converte um pedido nas linhas da TV (uma por produto). Vazio se fora da produção. */
+export function linhasTv(r: LinhaPedido, hoje = new Date().toISOString().slice(0, 10)): TvDashboardItem[] {
+  const p = r.pedido ?? {};
+  const numero = String(p.numeroPedido ?? "").trim();
+  const status = String(p.statusPedido ?? "Aguardando PCP");
+  if (!numero || !TV_STATUS_ATIVOS.includes(status)) return [];
+  const dataEntrega = extractDate(p.previsaoEntrega);
+  const urgente = !!dataEntrega && dataEntrega < hoje;
+  const cliente = r.client?.nomeFantasia || r.client?.name || "—";
+  return (r.items ?? []).map((it, i) => ({
+    id: `${r.id}-${it.itemId ?? i}`,
+    pedido: it.guiaOP ? `#${numero} · O.P. ${it.guiaOP}` : `#${numero}`,
+    cliente,
+    produto: it.nomeProduto?.trim() || it.codigoItem?.trim() || `Item ${i + 1}`,
+    quantidade:
+      typeof it.quantidadeConfirmada === "number" && it.quantidadeConfirmada > 0
+        ? it.quantidadeConfirmada.toLocaleString("pt-BR")
+        : "—",
+    status: urgente ? `${status} · Atrasado` : status,
+    urgente,
+    dataEntrega,
   }));
-  const find = (matchers: string[]): string => {
-    for (const m of matchers) {
-      const hit = cols.find((c) => c.title && c.title.includes(m));
-      if (hit && hit.text) return hit.text;
-    }
-    return "";
-  };
-  if (!TV_RELEASED_VALUES.includes(normalize(find(["tv"])))) return null;
-  const status = find(["status producao", "status de producao", "status"]);
-  const statusNorm = normalize(status);
-  if (TV_INACTIVE_STATUSES.includes(statusNorm)) return null;
-  const pedidoBase = find(["o p", "op", "ordem", "pedido"]) || quadro.op || it.name || "—";
-  const entregaCol = cols.find((c) => c.title.includes("entrega") || c.title.includes("data"));
-  return {
-    id: `${board.id}-${it.id}`,
-    pedido: pedidoBase.startsWith("#") ? pedidoBase : `#${pedidoBase}`,
-    cliente: quadro.cliente,
-    produto: it.name || quadro.produto || "—",
-    quantidade: find(["tiragem", "qtd", "quantidade"]) || "—",
-    status,
-    urgente: TV_ALERT_STATUSES.includes(statusNorm),
-    dataEntrega: entregaCol ? extractDate(entregaCol.text, entregaCol.value) : null,
-  };
-}
-
-async function gql<T>(token: string, query: string, variables: Record<string, unknown>): Promise<T> {
-  const res = await fetch(MONDAY_API, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: token, "API-Version": "2024-01" },
-    body: JSON.stringify({ query, variables }),
-  });
-  const json = (await res.json()) as { data?: T; errors?: unknown };
-  if (!res.ok || json.errors || !json.data) {
-    console.error("[Monday] GraphQL:", json.errors ?? res.status);
-    throw new Error("Falha ao comunicar com o Monday.");
-  }
-  return json.data;
-}
-
-function chunk<T>(list: T[], size: number): T[][] {
-  const out: T[][] = [];
-  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
-  return out;
 }
 
 export const fetchTvDashboardItems = createServerFn({ method: "GET" })
@@ -147,50 +81,16 @@ export const fetchTvDashboardItems = createServerFn({ method: "GET" })
     const { data: pode, error } = await context.supabase.rpc("pode_acessar_modulo", { _modulo: "producao" });
     if (error || pode !== true) throw new Error("Sem acesso ao módulo Produção.");
 
-    const token = process.env["MONDAY_API_TOKEN"];
-    const workspaceId = process.env["MONDAY_PCP_WORKSPACE_ID"] || WORKSPACE_PADRAO;
-    if (!token) {
-      return { itens: [], aviso: "Integração com o Monday não configurada (MONDAY_API_TOKEN)." };
+    const { data, error: erroPedidos } = await context.supabase
+      .from("requests")
+      .select("id, client, items, pedido")
+      .not("pedido", "is", null)
+      .order("updated_at", { ascending: false })
+      .limit(300);
+    if (erroPedidos) {
+      console.error("[TV PCP] pedidos:", erroPedidos);
+      return { itens: [], aviso: "Não foi possível ler os pedidos agora." };
     }
-
-    let boards: Array<{ id: string; name: string }> = [];
-    try {
-      const list = await gql<{ boards: Array<{ id: string; name: string }> }>(
-        token,
-        `query ($workspaceId: [ID!]) { boards(workspace_ids: $workspaceId, state: active, limit: 100) { id name } }`,
-        { workspaceId: [workspaceId] },
-      );
-      boards = (list.boards ?? []).filter((b) => !normalize(b.name).startsWith("subelementos de"));
-    } catch (e) {
-      console.warn("[Monday] falha ao listar quadros do workspace PCP:", e);
-      return { itens: [], aviso: "Não foi possível ler os quadros do Monday agora." };
-    }
-
-    const rows: TvDashboardItem[] = [];
-    for (const batch of chunk(boards, BOARD_BATCH_SIZE)) {
-      try {
-        const data = await gql<{
-          boards: Array<{
-            id: string;
-            name: string;
-            items_page: { items: Array<{ id: string; name: string; column_values: ColunaMonday[] }> };
-          }>;
-        }>(
-          token,
-          `query ($ids: [ID!]) {
-             boards(ids: $ids) { id name items_page(limit: 50) { items { id name column_values { id text value type column { title } } } } }
-           }`,
-          { ids: batch.map((b) => b.id) },
-        );
-        for (const board of data.boards ?? []) {
-          for (const it of board.items_page?.items ?? []) {
-            const row = itemTv(board, it);
-            if (row) rows.push(row);
-          }
-        }
-      } catch (e) {
-        console.warn("[Monday] lote de quadros ignorado:", e);
-      }
-    }
-    return { itens: rows, aviso: null };
+    const itens = ((data ?? []) as unknown as LinhaPedido[]).flatMap((r) => linhasTv(r));
+    return { itens, aviso: null };
   });

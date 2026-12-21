@@ -118,6 +118,15 @@
 **Motivo:** permissões por perfil ainda pendentes; libera a equipe para testar todos os módulos.
 **Detalhamento:** `supabase/migrations/20261218174846_todos_admin_provisorio.sql` (aplicada no banco antes de entrar no repositório).
 
+## D-025 · 21/12/2026 · Júlio
+**Decisão:** o Monday.com será descontinuado. O sistema novo não se integra a ele: saem o envio de S.O.D. e pedidos, a sincronização de quadros e a leitura dos quadros do PCP. Todas as informações ficam no banco do Supabase do sistema novo.
+**Consequências:** a TV do PCP passa a mostrar os pedidos do próprio sistema (status "Aguardando PCP" e "Em Produção", uma linha por produto, com O.P., quantidade e previsão de entrega; atrasado vira alerta). As colunas `monday_*` de `requests` foram removidas (migração 20261221010000).
+**Motivo:** o Monday é o CRM usado pelo Comercial e outras áreas e fica obsoleto com o sistema novo.
+
+## D-026 · 21/12/2026 · Júlio
+**Decisão:** da aprovação de arte online do S1, o sistema novo herda só a estrutura validada (link com token, portal público do cliente, comentários por face, decisão gravada e visão do cliente na ficha F8). O aviso por e-mail não foi concluído no S1 (sem chaves configuradas) e não é herdado: o disparo de avisos será desenhado do zero.
+**Motivo:** o envio de e-mails nunca funcionou no legado; melhor definir o fluxo de avisos no sistema novo.
+
 ---
 
 ## Prompt padrão de fim de conversa

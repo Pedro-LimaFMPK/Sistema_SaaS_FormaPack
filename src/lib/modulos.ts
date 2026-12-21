@@ -80,7 +80,7 @@ export const MODULOS: Modulo[] = [
       {
         slug: "sod-nova",
         nome: "Nova S.O.D.",
-        descricao: "Dados do cliente e as embalagens a desenvolver; envia ao Monday.",
+        descricao: "Dados do cliente e as embalagens a desenvolver.",
         origem: "S1",
       },
       {

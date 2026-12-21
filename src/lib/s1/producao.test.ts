@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { planoExclusaoF8, projetarF8Publica } from "./producao.functions";
 import { aplicarRegrasStatus, ordensDoPedido, subelementosDaF8 } from "./op-subelementos.functions";
-import { mensagemAviso, novoToken, tokenValido } from "./aprovacoes.functions";
-import { extractDate, itemTv, partesDoQuadro } from "./tv.functions";
+import { novoToken, tokenValido } from "./aprovacoes.functions";
+import { extractDate, linhasTv } from "./tv.functions";
 import { historicoParaModelo, mapearFacasEncontradas } from "./formafinder.functions";
 import { textoBuscaSeguro } from "./facas";
 import type { F8Doc } from "./requests";
@@ -111,40 +111,31 @@ describe("aprovação de arte", () => {
     expect(() => tokenValido("abc")).toThrow();
     expect(() => tokenValido("a".repeat(30) + "';--")).toThrow();
   });
-  it("assunto do e-mail diz a decisão", () => {
-    const m = mensagemAviso({
-      status: "reprovado",
-      nome: "Ana",
-      produto: "Caixa",
-      revisao: "REV 01",
-      justificativa: "Cor errada",
-      validado_em: "2026-12-18T12:00:00Z",
-    });
-    expect(m.assunto).toBe("Arte REPROVADA — Caixa REV 01");
-    expect(m.corpo).toContain("Justificativa: Cor errada");
-  });
 });
 
-describe("TV do PCP", () => {
+describe("TV do PCP (pedidos do sistema, D-025)", () => {
   it("lê datas ISO e brasileiras", () => {
     expect(extractDate("20/12/2026")).toBe("2026-12-20");
-    expect(extractDate(null, '{"date":"2026-12-21"}')).toBe("2026-12-21");
+    expect(extractDate("2026-12-21")).toBe("2026-12-21");
     expect(extractDate("sem data")).toBeNull();
   });
-  it("separa O.P., cliente e produto do nome do quadro", () => {
-    expect(partesDoQuadro("1234 - ACME - Caixa Rígida")).toEqual({ op: "1234", cliente: "ACME", produto: "Caixa Rígida" });
+  const pedido = (statusPedido: string, previsaoEntrega = "2026-12-30") => ({
+    id: "R1",
+    client: { nomeFantasia: "ACME" },
+    items: [{ itemId: "i1", nomeProduto: "Tampa", guiaOP: "2026-12-007", quantidadeConfirmada: 5000 }],
+    pedido: { numeroPedido: "00077", statusPedido, previsaoEntrega },
   });
-  const board = { id: "b", name: "77 - ACME - Caixa" };
-  const col = (title: string, text: string) => ({ text, column: { title } });
-  it("só mostra itens liberados na coluna TV e com status ativo", () => {
-    expect(itemTv(board, { id: "1", name: "P", column_values: [col("TV", "Não"), col("Status", "Em produção")] })).toBeNull();
-    expect(itemTv(board, { id: "1", name: "P", column_values: [col("TV", "Liberado"), col("Status", "Concluído")] })).toBeNull();
-    const row = itemTv(board, {
-      id: "1",
-      name: "Tampa",
-      column_values: [col("TV", "Sim"), col("Status Produção", "Parado"), col("Tiragem", "5000")],
-    });
-    expect(row).toMatchObject({ pedido: "#77", cliente: "ACME", urgente: true, quantidade: "5000" });
+  it("só mostra pedidos aguardando PCP ou em produção", () => {
+    expect(linhasTv(pedido("Faturado / Entregue"), "2026-12-21")).toEqual([]);
+    expect(linhasTv(pedido("Cancelado"), "2026-12-21")).toEqual([]);
+    expect(linhasTv({ ...pedido("Em Produção"), pedido: { statusPedido: "Em Produção" } })).toEqual([]);
+  });
+  it("uma linha por produto, com O.P. e quantidade; atrasado vira alerta", () => {
+    const [l] = linhasTv(pedido("Em Produção"), "2026-12-21");
+    expect(l).toMatchObject({ pedido: "#00077 · O.P. 2026-12-007", cliente: "ACME", produto: "Tampa", urgente: false });
+    expect(l!.quantidade).toMatch(/5.?000/);
+    const [a] = linhasTv(pedido("Em Produção", "2026-12-20"), "2026-12-21");
+    expect(a).toMatchObject({ urgente: true, status: "Em Produção · Atrasado" });
   });
 });
 
