@@ -576,3 +576,8 @@ export async function signAsset(path: string): Promise<string | null> {
   const { data } = await supabase().storage.from(bucket).createSignedUrl(path, 60 * 60 * 12);
   return data?.signedUrl ?? null;
 }
+
+/** Cor sugerida para uma legenda técnica nova (dado da ficha impressa). */
+export const NOVA_LEGENDA_COR = "#0F766E";
+/** Tom do seletor de cor quando o Pantone não tem amostra conhecida. */
+export const SWATCH_PADRAO = "#cccccc";
