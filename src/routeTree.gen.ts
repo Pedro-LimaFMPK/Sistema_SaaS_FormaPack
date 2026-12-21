@@ -14,6 +14,8 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as TerminalRouteRouteImport } from './routes/terminal/route'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppHubRouteImport } from './routes/_app/hub'
+import { Route as AprovarArteTokenRouteImport } from './routes/aprovar-arte.$token'
+import { Route as F8ViewIdRouteImport } from './routes/f8-view.$id'
 import { Route as TerminalIndexRouteImport } from './routes/terminal/index'
 import { Route as TerminalSetorRouteImport } from './routes/terminal/$setor'
 import { Route as AppModuloIndexRouteImport } from './routes/_app/$modulo/index'
@@ -44,6 +46,16 @@ const AppHubRoute = AppHubRouteImport.update({
   id: '/hub',
   path: '/hub',
   getParentRoute: () => AppRouteRoute,
+} as any)
+const AprovarArteTokenRoute = AprovarArteTokenRouteImport.update({
+  id: '/aprovar-arte/$token',
+  path: '/aprovar-arte/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const F8ViewIdRoute = F8ViewIdRouteImport.update({
+  id: '/f8-view/$id',
+  path: '/f8-view/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const TerminalIndexRoute = TerminalIndexRouteImport.update({
   id: '/',
@@ -81,6 +93,8 @@ export interface FileRoutesByFullPath {
   '/terminal': typeof TerminalRouteRouteWithChildren
   '/login': typeof LoginRoute
   '/hub': typeof AppHubRoute
+  '/aprovar-arte/$token': typeof AprovarArteTokenRoute
+  '/f8-view/$id': typeof F8ViewIdRoute
   '/terminal/$setor': typeof TerminalSetorRoute
   '/terminal/': typeof TerminalIndexRoute
   '/$modulo/$secao': typeof AppModuloSecaoRoute
@@ -91,6 +105,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/hub': typeof AppHubRoute
+  '/aprovar-arte/$token': typeof AprovarArteTokenRoute
+  '/f8-view/$id': typeof F8ViewIdRoute
   '/terminal/$setor': typeof TerminalSetorRoute
   '/': typeof AppIndexRoute
   '/terminal': typeof TerminalIndexRoute
@@ -105,6 +121,8 @@ export interface FileRoutesById {
   '/terminal': typeof TerminalRouteRouteWithChildren
   '/login': typeof LoginRoute
   '/_app/hub': typeof AppHubRoute
+  '/aprovar-arte/$token': typeof AprovarArteTokenRoute
+  '/f8-view/$id': typeof F8ViewIdRoute
   '/terminal/$setor': typeof TerminalSetorRoute
   '/_app/': typeof AppIndexRoute
   '/terminal/': typeof TerminalIndexRoute
@@ -120,6 +138,8 @@ export interface FileRouteTypes {
     | '/terminal'
     | '/login'
     | '/hub'
+    | '/aprovar-arte/$token'
+    | '/f8-view/$id'
     | '/terminal/$setor'
     | '/terminal/'
     | '/$modulo/$secao'
@@ -130,6 +150,8 @@ export interface FileRouteTypes {
   to:
     | '/login'
     | '/hub'
+    | '/aprovar-arte/$token'
+    | '/f8-view/$id'
     | '/terminal/$setor'
     | '/'
     | '/terminal'
@@ -143,6 +165,8 @@ export interface FileRouteTypes {
     | '/terminal'
     | '/login'
     | '/_app/hub'
+    | '/aprovar-arte/$token'
+    | '/f8-view/$id'
     | '/terminal/$setor'
     | '/_app/'
     | '/terminal/'
@@ -156,6 +180,8 @@ export interface RootRouteChildren {
   AppRouteRoute: typeof AppRouteRouteWithChildren
   TerminalRouteRoute: typeof TerminalRouteRouteWithChildren
   LoginRoute: typeof LoginRoute
+  AprovarArteTokenRoute: typeof AprovarArteTokenRoute
+  F8ViewIdRoute: typeof F8ViewIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -194,6 +220,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/hub'
       preLoaderRoute: typeof AppHubRouteImport
       parentRoute: typeof AppRouteRoute
+    }
+    '/aprovar-arte/$token': {
+      id: '/aprovar-arte/$token'
+      path: '/aprovar-arte/$token'
+      fullPath: '/aprovar-arte/$token'
+      preLoaderRoute: typeof AprovarArteTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/f8-view/$id': {
+      id: '/f8-view/$id'
+      path: '/f8-view/$id'
+      fullPath: '/f8-view/$id'
+      preLoaderRoute: typeof F8ViewIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/terminal/': {
       id: '/terminal/'
@@ -280,6 +320,8 @@ const rootRouteChildren: RootRouteChildren = {
   AppRouteRoute: AppRouteRouteWithChildren,
   TerminalRouteRoute: TerminalRouteRouteWithChildren,
   LoginRoute: LoginRoute,
+  AprovarArteTokenRoute: AprovarArteTokenRoute,
+  F8ViewIdRoute: F8ViewIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
