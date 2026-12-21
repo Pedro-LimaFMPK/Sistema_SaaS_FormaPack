@@ -19,6 +19,7 @@ import { Route as TerminalSetorRouteImport } from './routes/terminal/$setor'
 import { Route as AppModuloIndexRouteImport } from './routes/_app/$modulo/index'
 import { Route as AppModuloSecaoRouteImport } from './routes/_app/$modulo/$secao'
 import { Route as AppCadastrosSecaoRouteImport } from './routes/_app/cadastros/$secao'
+import { Route as ApiPublicSolicitacoesEntregaRouteImport } from './routes/api/public/solicitacoes-entrega'
 import { Route as AppModuloSecaoIdRouteImport } from './routes/_app/$modulo/$secao_.$id'
 
 const AppRouteRoute = AppRouteRouteImport.update({
@@ -70,6 +71,12 @@ const AppCadastrosSecaoRoute = AppCadastrosSecaoRouteImport.update({
   path: '/cadastros/$secao',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const ApiPublicSolicitacoesEntregaRoute =
+  ApiPublicSolicitacoesEntregaRouteImport.update({
+    id: '/api/public/solicitacoes-entrega',
+    path: '/api/public/solicitacoes-entrega',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AppModuloSecaoIdRoute = AppModuloSecaoIdRouteImport.update({
   id: '/$modulo/$secao_/$id',
   path: '/$modulo/$secao/$id',
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/terminal/': typeof TerminalIndexRoute
   '/$modulo/$secao': typeof AppModuloSecaoRoute
   '/cadastros/$secao': typeof AppCadastrosSecaoRoute
+  '/api/public/solicitacoes-entrega': typeof ApiPublicSolicitacoesEntregaRoute
   '/$modulo/': typeof AppModuloIndexRoute
   '/$modulo/$secao/$id': typeof AppModuloSecaoIdRoute
 }
@@ -96,6 +104,7 @@ export interface FileRoutesByTo {
   '/terminal': typeof TerminalIndexRoute
   '/$modulo/$secao': typeof AppModuloSecaoRoute
   '/cadastros/$secao': typeof AppCadastrosSecaoRoute
+  '/api/public/solicitacoes-entrega': typeof ApiPublicSolicitacoesEntregaRoute
   '/$modulo': typeof AppModuloIndexRoute
   '/$modulo/$secao/$id': typeof AppModuloSecaoIdRoute
 }
@@ -110,6 +119,7 @@ export interface FileRoutesById {
   '/terminal/': typeof TerminalIndexRoute
   '/_app/$modulo/$secao': typeof AppModuloSecaoRoute
   '/_app/cadastros/$secao': typeof AppCadastrosSecaoRoute
+  '/api/public/solicitacoes-entrega': typeof ApiPublicSolicitacoesEntregaRoute
   '/_app/$modulo/': typeof AppModuloIndexRoute
   '/_app/$modulo/$secao_/$id': typeof AppModuloSecaoIdRoute
 }
@@ -124,6 +134,7 @@ export interface FileRouteTypes {
     | '/terminal/'
     | '/$modulo/$secao'
     | '/cadastros/$secao'
+    | '/api/public/solicitacoes-entrega'
     | '/$modulo/'
     | '/$modulo/$secao/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -135,6 +146,7 @@ export interface FileRouteTypes {
     | '/terminal'
     | '/$modulo/$secao'
     | '/cadastros/$secao'
+    | '/api/public/solicitacoes-entrega'
     | '/$modulo'
     | '/$modulo/$secao/$id'
   id:
@@ -148,6 +160,7 @@ export interface FileRouteTypes {
     | '/terminal/'
     | '/_app/$modulo/$secao'
     | '/_app/cadastros/$secao'
+    | '/api/public/solicitacoes-entrega'
     | '/_app/$modulo/'
     | '/_app/$modulo/$secao_/$id'
   fileRoutesById: FileRoutesById
@@ -156,6 +169,7 @@ export interface RootRouteChildren {
   AppRouteRoute: typeof AppRouteRouteWithChildren
   TerminalRouteRoute: typeof TerminalRouteRouteWithChildren
   LoginRoute: typeof LoginRoute
+  ApiPublicSolicitacoesEntregaRoute: typeof ApiPublicSolicitacoesEntregaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -230,6 +244,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCadastrosSecaoRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/api/public/solicitacoes-entrega': {
+      id: '/api/public/solicitacoes-entrega'
+      path: '/api/public/solicitacoes-entrega'
+      fullPath: '/api/public/solicitacoes-entrega'
+      preLoaderRoute: typeof ApiPublicSolicitacoesEntregaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_app/$modulo/$secao_/$id': {
       id: '/_app/$modulo/$secao_/$id'
       path: '/$modulo/$secao/$id'
@@ -280,6 +301,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppRouteRoute: AppRouteRouteWithChildren,
   TerminalRouteRoute: TerminalRouteRouteWithChildren,
   LoginRoute: LoginRoute,
+  ApiPublicSolicitacoesEntregaRoute: ApiPublicSolicitacoesEntregaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
