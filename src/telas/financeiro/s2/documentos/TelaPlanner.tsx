@@ -19,6 +19,7 @@ import {
   openPdf,
   renewalLabel,
   resolverVersoes,
+  situacaoVencimento,
   useDocumentos,
   useEmissores,
   useTodasVersoes,
@@ -67,13 +68,6 @@ type Evento = {
 
 function iso(d: Date) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
-
-/** Situação do vencimento em palavras (a cor só reforça). */
-export function situacaoVencimento(vencimento: string, hojeIso: string, prefixoMes: string) {
-  if (vencimento < hojeIso) return "vencido" as const;
-  if (vencimento.startsWith(prefixoMes)) return "no-mes" as const;
-  return "futuro" as const;
 }
 
 const TOM = {
