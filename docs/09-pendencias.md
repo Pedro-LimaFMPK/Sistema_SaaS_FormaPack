@@ -50,6 +50,12 @@
 - [ ] Tokens próprios de cor por módulo (hoje provisórios, D-020). — Daniela
 - [ ] Status "Pausada" no terminal: hoje o Pausar volta a O.S. para "Aguardando" na simulação (ver pendência do design system). — Daniela, Pedro
 
+## Sistema novo — porte concluído (21/12/2026)
+- [ ] Cadastrar na Vercel (Settings → Environment Variables) as chaves das integrações: `SUPABASE_SERVICE_ROLE_KEY` (convites, F8 e aprovação públicas, varredura de anexos), `MONDAY_API_TOKEN`, `RESEND_API_KEY` + `RESEND_FROM` + `APROVACAO_NOTIFY_EMAILS`, `ANTHROPIC_API_KEY` (FormaFinder), `FATURAMENTO_API_KEY` e `APPS_SCRIPT_API_TOKEN` (novos; passar aos robôs) e `APP_URL`. Sem elas o sistema funciona e a tela avisa. — Pedro
+- [ ] Migrar os dados antigos dos legados (S.O.D., pedidos, notas, entregas, documentos) para o banco novo. — Júlio, Pedro
+- [ ] Validar as telas em uso e anotar diferenças em relação aos legados. — equipe
+- [ ] Ligar "Leaked password protection" no Supabase Auth (alerta de segurança). — Pedro
+
 ## Decisões em aberto
 - [ ] Permissões por perfil (D-009). — Júlio, Giorgio
 - [ ] Romaneios e etiquetas: Expedição ou Financeiro? — Júlio

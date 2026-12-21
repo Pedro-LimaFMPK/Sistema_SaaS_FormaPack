@@ -1,6 +1,6 @@
 # Plano — porte das funcionalidades dos sistemas legados
 
-> Proposto pelo Claude em 17/12/2026, a pedido do Pedro. **Aguardando validação.**
+> Proposto pelo Claude em 17/12/2026, a pedido do Pedro. **Validado pelo Júlio em 18/12/2026** (defeitos dos legados são corrigidos e registrados). **Porte concluído em 21/12/2026** (§8).
 > Regra do Pedro: **as funcionalidades não mudam**; só o layout segue o design system novo.
 > Base: inventário completo dos dois legados (S1 formapackorc ≈ 29 mil linhas, 25 telas; S2 controledevigencias ≈ 27 mil linhas, 20 telas, 3 APIs).
 
@@ -94,3 +94,14 @@ Diferenças, todas por causa do cadastro v2 já aprovado (D-010, D-011):
 - **Regras portadas para `src/lib/s1/`:** bibliotecas puras do S1 copiadas sem mudança (motor de orçamento, markup divisor, alocação de máquinas, regras de acabamento, F8, CSV ArtPro+, PDFs) e as que acessam o banco adaptadas ao cadastro v2 (clientes, substratos, acabamentos, equipamentos, uploads com link assinado). **Os 16 arquivos de teste do S1 rodam no sistema novo: 121 testes passando** (inclui os do motor de orçamento). Únicas adaptações nos testes: aplicações como identificadores (substratos) — mesmo comportamento.
 - **Funções de servidor** de S.O.D. e clientes portadas, com login obrigatório e RLS do usuário.
 - **Pendências desta fase:** fontes Noto do PDF da S.O.D. (vinham do servidor do Lovable; vão para `public/fonts`); telas (histórico, nova S.O.D., edição/engenharia); Monday (`MONDAY_API_TOKEN`).
+
+## 8. Porte concluído (21/12/2026, Júlio com o Claude)
+Todas as telas dos dois legados foram portadas, em 5 frentes. Detalhes, defeitos corrigidos e o que ficou de fora em `docs/porte/`:
+- `sod.md` — S.O.D. (lista, nova, detalhe em tempo real, repetição, PDF, Monday, manutenção de anexos).
+- `orcamentos-pedidos.md` — orçamento (cálculo agora salvo), pedidos e Guia O.P., contas, métricas.
+- `producao.md` — F8 (ficha, dashboard, conjugada, PDFs, QR), aprovação de arte pública, catálogo de facas e FormaFinder (IA da Anthropic), PCP, HUB O.S., TV, estoque do S1.
+- `financeiro.md` — faturamento e APIs de notas, romaneios, etiquetas, documentos, vencimentos.
+- `expedicao-compras-config.md` — entregas, rotas, motorista, comprovantes, API de entregas, cotações, itens e Kardex, configurações (convite por e-mail).
+
+Banco: migrações 20261219020000 a 20261221000000 aplicadas no projeto da nuvem em 21/12/2026. Verificação: 316 testes, typecheck, lint, tokens, migrações (PGlite) e build. As telas não foram testadas com dados reais antes da publicação: validar em uso.
+Fora do porte: migração dos dados antigos dos legados (S.O.D., notas, entregas) — pendente.
