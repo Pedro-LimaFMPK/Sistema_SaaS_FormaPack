@@ -370,6 +370,12 @@ export const MODULOS: Modulo[] = [
         origem: "S2",
       },
       {
+        slug: "vencimentos",
+        nome: "Planner de vencimentos",
+        descricao: "Calendário dos vencimentos de documentos e subelementos, com alertas.",
+        origem: "S2",
+      },
+      {
         slug: "nfe",
         nome: "Emissão de NF-e",
         descricao: "Exige emissor integrado e certificado digital.",

@@ -4,7 +4,16 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const RAIZ = "src";
-const EXCECOES = new Set(["src/styles/globals.css", "src/routeTree.gen.ts"]);
+const EXCECOES = new Set([
+  "src/styles/globals.css",
+  "src/routeTree.gen.ts",
+  // HTML do relatório de faturamento enviado por e-mail (S2): cliente de e-mail
+  // não lê os tokens do app, as cores vão em estilo inline. Não é interface.
+  "src/lib/s2/faturamento-report.ts",
+  "src/lib/s2/faturamento-report.test.ts",
+  // Romaneio e etiquetas impressos (janela de impressão), como src/lib/s1.
+  "src/lib/s2/impressao.ts",
+]);
 const PADROES = [
   { nome: "cor hexadecimal", re: /#[0-9a-fA-F]{3,8}\b(?![\w-])/g },
   { nome: "cor rgb/hsl", re: /\b(?:rgba?|hsla?|oklch)\(/g },
