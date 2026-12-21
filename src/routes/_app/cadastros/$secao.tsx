@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import { Suspense, type ComponentType } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { TelaAcabamentos } from "@/components/cadastros/TelaAcabamentos";
@@ -11,7 +11,9 @@ import { DataTable } from "@/components/ds/DataTable";
 import { ExigeModulo } from "@/components/layout/ExigeModulo";
 import { Pagina } from "@/components/layout/Pagina";
 import { CADASTROS, carregarCadastro } from "@/lib/cadastros";
+import { CarregandoConteudo } from "@/components/layout/CarregandoConteudo";
 import { MODULOS, acharModulo, acharSecao } from "@/lib/modulos";
+import { telaDaSecao } from "@/telas/registro";
 
 /** Telas com edição (porte do S1). As demais seções são listas somente leitura. */
 const TELAS: Record<string, ComponentType> = {
@@ -27,15 +29,28 @@ export const Route = createFileRoute("/_app/cadastros/$secao")({
   loader: ({ params }) => {
     const modulo = acharModulo("cadastros");
     const secao = modulo && acharSecao(modulo, params.secao);
-    if (!secao || (!TELAS[params.secao] && !CADASTROS[params.secao])) throw notFound();
-    return { secao, chave: params.secao };
+    const registrada = !!telaDaSecao("cadastros", params.secao);
+    if (!modulo || !secao || (!TELAS[params.secao] && !CADASTROS[params.secao] && !registrada))
+      throw notFound();
+    return { modulo, secao, chave: params.secao };
   },
   component: TelaCadastro,
 });
 
 function TelaCadastro() {
-  const { secao, chave } = Route.useLoaderData();
+  const { modulo, secao, chave } = Route.useLoaderData();
   const Tela = TELAS[chave];
+  // Telas de outras frentes registradas em src/telas/cadastros (desenham a própria página).
+  const Registrada = telaDaSecao("cadastros", chave);
+  if (Registrada && !Tela) {
+    return (
+      <ExigeModulo modulo="cadastros">
+        <Suspense fallback={<CarregandoConteudo />}>
+          <Registrada modulo={modulo} secao={secao} />
+        </Suspense>
+      </ExigeModulo>
+    );
+  }
   return (
     <ExigeModulo modulo="cadastros">
       <Pagina

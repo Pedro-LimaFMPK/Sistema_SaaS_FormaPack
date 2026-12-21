@@ -78,6 +78,18 @@ export const MODULOS: Modulo[] = [
         origem: "S1",
       },
       {
+        slug: "sod-nova",
+        nome: "Nova S.O.D.",
+        descricao: "Dados do cliente e as embalagens a desenvolver; envia ao Monday.",
+        origem: "S1",
+      },
+      {
+        slug: "repeticao",
+        nome: "Item de repetição",
+        descricao: "Pedido de embalagem recorrente, sem passar pela engenharia.",
+        origem: "S1",
+      },
+      {
         slug: "orcamentos",
         nome: "Orçamentos",
         descricao: "Motor de cálculo, markup divisor e ficha de orçamento.",
@@ -391,6 +403,12 @@ export const MODULOS: Modulo[] = [
         nome: "Categorias de produto",
         descricao: "Caixa Rígida, Cartucho, Sacola, Food Box…",
         origem: "novo",
+      },
+      {
+        slug: "manutencao-anexos",
+        nome: "Manutenção de anexos",
+        descricao: "Verifica os anexos das S.O.D. e F8 e reconecta os arquivos perdidos.",
+        origem: "S1",
       },
     ],
   },
