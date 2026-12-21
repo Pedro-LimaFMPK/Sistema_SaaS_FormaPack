@@ -5,7 +5,7 @@ Sistema de gestão da Formapack, indústria gráfica de embalagens (caixas rígi
 Idioma: interface, documentação e mensagens de commit em português do Brasil.
 
 ## Onde está o contexto
-- `docs/01-decisoes.md` — decisões tomadas (D-001 a D-027). Não contrariar uma decisão sem registrar uma nova.
+- `docs/01-decisoes.md` — decisões tomadas (D-001 a D-028). Não contrariar uma decisão sem registrar uma nova.
 - `docs/06-mapa-modulos.md` — módulos, seções e o escopo da etapa atual.
 - `docs/03-glossario.md` — termos do negócio (S.O.D., F8, O.S., Guia O.P., setores).
 - `docs/08-cadastros-mestres.md` e `docs/dados/` — cadastros mestres tratados (schema, seed, dicionário de dados).

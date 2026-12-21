@@ -11,8 +11,7 @@ registro em `src/telas/comercial/orcamentos-pedidos.registro.ts`.
 | `/orcamento/$id` | `/comercial/orcamentos/<id da S.O.D.>?item=<itemId>` | `TelaOrcamento.tsx` (+ `partes-orcamento.tsx`, `EquipamentosOrcamento.tsx`, `orcamento-tela.ts`) |
 | `/pedidos` (+ UnifiedOrderGenerator) | `/comercial/pedidos` | `TelaPedidos.tsx`, `GeradorPedido.tsx` |
 | `/pedido/$id` (PedidoForm, ClientForm) | `/comercial/pedidos/<id>` | `TelaPedido.tsx`, `FormularioCliente.tsx` |
-| — (não existia) | `/comercial/contas` | `TelaContas.tsx` |
-| — (não existia) | `/comercial/metricas` | `TelaMetricas.tsx` |
+| — | `/comercial/contas` e `/comercial/metricas` | Substituídas pelo novo Gerenciamento de Contas (D-028): ver `docs/porte/contas.md` |
 
 Links para a S.O.D. apontam para `/comercial/sod/<id>` (Frente A).
 
@@ -28,12 +27,8 @@ Links para a S.O.D. apontam para `/comercial/sod/<id>` (Frente A).
 ### Telas novas (sem legado)
 - **Orçamentos**: um orçamento por item com ficha técnica, com filtro "com/sem orçamento salvo",
   tiragens e preço unitário da 1ª tiragem.
-- **Gerenciamento de contas**: carteira dos clientes não arquivados do cadastro mestre, agrupada por
-  vendedor, representante ou empresa, com S.O.D., S.O.D. em aberto, pedidos, valor vendido e última
-  atividade. A S.O.D. é ligada ao cliente pelo id mestre, pelo código (CLI-0001) ou pelo CNPJ.
-- **Métricas comerciais**: por período — S.O.D. abertas, conversão (pedidos ÷ S.O.D. encerradas),
-  valor vendido com IPI, ticket médio, orçamentos salvos e itens sem orçamento, S.O.D. por status,
-  pedidos por mês e resumo por vendedor. Pedidos cancelados ficam fora. Regras em `carteira.ts`.
+- **Gerenciamento de contas** e **Métricas comerciais**: refeitos em 22/12/2026 (D-028) — ver
+  `docs/porte/contas.md`. As métricas (`calcularMetricas` em `carteira.ts`) viraram a aba Métricas.
 
 ## Defeitos do S1 corrigidos
 1. **O cálculo do orçamento não era salvo** (só a alocação de máquinas): ao reabrir, tudo voltava ao

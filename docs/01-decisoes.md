@@ -132,6 +132,12 @@
 **Contexto:** no legado "Sistema administrativo" (S2), um Google Apps Script lê os e-mails, lista as NFs recebidas e calcula o faturamento a partir dos XML anexos. O S2 recebeu notas em 21/12/2026 (3.347 no total), então essa integração está ativa no legado.
 **Variáveis da Vercel em 21/12/2026:** `SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY` e `APP_URL` (a URL do sistema na Vercel) cadastradas em Production.
 
+## D-028 · 22/12/2026 · Júlio
+**Decisão:** o **Gerenciamento de Contas** é a principal área do Comercial: overview de tarefas, pedidos, negociações, follow-ups e métricas, no estilo do MVP "Hub Comercial" do S1 (21/12/2026). As seções **Clientes** e **Métricas comerciais** saem do menu do Comercial e passam para dentro de Contas (abas). Clientes novos podem ser cadastrados por três caminhos: S.O.D., Cadastros › Clientes e Gerenciamento de Contas.
+**Representantes:** "Vendedor" passa a se chamar **Representante** em todo o sistema. Novo cadastro `representantes` (Cadastros › Representantes: nome, e-mail, telefone, comissão padrão, meta mensal, ativo) e `clientes.representante_id`, carregado dos nomes existentes: representante do cliente = vendedor, senão o texto de representante (Embalaê); **"Plaza" e "Rodrigo Plaza" viram um só, "Rodrigo Plaza"**; **"Sara" não é criada e os clientes dela vão para "Formapack"** (conta da casa). As colunas de texto `vendedor` e `representante` de `clientes` foram removidas (ficam `negociante_original`, `empresa` e `comissao_pct`).
+**Também entram:** alerta operacional por cliente, Matriz de Contatos por Função da marca (`cliente_contatos`: comercial/compras, marketing/agência, financeiro) e motivo de perda da S.O.D. cancelada ou sem retorno.
+**Detalhamento:** `supabase/migrations/20261222000000_representantes_contas.sql` e `docs/porte/contas.md`.
+
 ---
 
 ## Prompt padrão de fim de conversa
