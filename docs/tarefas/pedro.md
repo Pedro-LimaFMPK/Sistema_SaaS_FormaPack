@@ -1,10 +1,10 @@
 # Tarefas — Pedro
 
-> 17 pendências abertas em 21/12/2026. Origem: [`docs/09-pendencias.md`](../09-pendencias.md). Ao concluir, marque [x] aqui e lá, com a data.
+> 16 pendências abertas em 21/12/2026. Origem: [`docs/09-pendencias.md`](../09-pendencias.md). Ao concluir, marque [x] aqui e lá, com a data.
 
 ## Segurança — urgente (sistemas em produção)
-- [ ] **S1: arquivos públicos.** O armazenamento `request-files` foi criado público: quem tiver o link de uma arte ou anexo baixa sem login. Conferir no painel do Supabase e tornar privado.
-- [ ] **S2: chave padrão na API de notas fiscais.** O endpoint `receber-nota-fiscal` aceita uma chave escrita no código se a variável `FATURAMENTO_API_KEY` não estiver configurada. Conferir, trocar a chave e remover o valor padrão.
+- [x] (conferido em 21/12/2026: os buckets `request-files`, `system-assets` e `plantas-tecnicas` do S1 estão privados e não há política para anônimos; no S2 também não) **S1: arquivos públicos.** O armazenamento `request-files` foi criado público: quem tiver o link de uma arte ou anexo baixa sem login. Conferir no painel do Supabase e tornar privado.
+- [ ] **S2: chave padrão na API de notas fiscais.** O endpoint `receber-nota-fiscal` aceita uma chave escrita no código se a variável `FATURAMENTO_API_KEY` não estiver configurada. Conferido em 21/12/2026: o valor padrão continua no código (`src/routes/api/public/receber-nota-fiscal.ts`, linha 187). Antes de removê-lo, confirmar nos Secrets do projeto Lovable "Sistema administrativo" se `FATURAMENTO_API_KEY` está cadastrada e qual chave a integração (Nota Já) envia; senão a integração para.
 - [ ] Confirmar dono (Formapack ou Lovable Cloud) e região dos dois projetos Supabase.
 
 ## Custos e prazos — Orçamento e PCP

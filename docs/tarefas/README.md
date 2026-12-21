@@ -5,7 +5,7 @@
 
 | Pessoa | Tarefas | Arquivo |
 |---|---|---|
-| Pedro | 17 | [pedro.md](pedro.md) |
+| Pedro | 16 | [pedro.md](pedro.md) |
 | Júlio | 11 | [julio.md](julio.md) |
 | Jackeline | 6 | [jackeline.md](jackeline.md) |
 | Daniela | 6 | [daniela.md](daniela.md) |
