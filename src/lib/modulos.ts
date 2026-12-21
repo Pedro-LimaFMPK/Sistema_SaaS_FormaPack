@@ -95,6 +95,12 @@ export const MODULOS: Modulo[] = [
         descricao: "Indicadores de orçamentos, conversão e vendas.",
         origem: "S1",
       },
+      {
+        slug: "previsao-entrega",
+        nome: "Previsões de entrega",
+        descricao: "Solicitações de entrega criadas pelo Comercial antes do faturamento.",
+        origem: "S2",
+      },
     ],
   },
   {
@@ -282,6 +288,18 @@ export const MODULOS: Modulo[] = [
         slug: "rotas",
         nome: "Rotas, motoristas e veículos",
         descricao: "Planejamento de rotas e frota.",
+        origem: "S2",
+      },
+      {
+        slug: "motorista",
+        nome: "Motorista",
+        descricao: "Entregas em rota e foto do canhoto assinado (celular).",
+        origem: "S2",
+      },
+      {
+        slug: "assinados",
+        nome: "Notas e romaneios assinados",
+        descricao: "Arquivo dos comprovantes de entrega.",
         origem: "S2",
       },
     ],
