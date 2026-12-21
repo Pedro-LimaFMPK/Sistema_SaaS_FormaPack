@@ -2,6 +2,7 @@
 
 > Lista única de tudo que depende da equipe. Responsáveis sugeridos: confirmar e ajustar. Ao resolver um item, marcar [x] e registrar a data.
 > Última atualização: 17/12/2026 — por Júlio César; seção "Design system" incluída em 17/12/2026 por Daniela Novais; seção "Sistema novo — etapa 3" incluída em 17/12/2026 por Pedro, com o Claude
+> Tarefas separadas por pessoa: [`docs/tarefas/`](tarefas/) (gerado desta lista; ao concluir, marque aqui e lá).
 > Detalhes de cada registro: planilha `Revisao_cadastros_Formapack.xlsx` (pacote de cadastros v2).
 
 ## Segurança — urgente (sistemas em produção)
@@ -42,18 +43,18 @@
 - [ ] Apresentar o design system à diretoria e validar. — Daniela, Giorgio
 
 ## Sistema novo — etapa 3
-- [ ] Criar (ou confirmar) o projeto Supabase da nuvem, região São Paulo, e preencher `.env.local` a partir de `.env.example`. — Pedro
-- [ ] Aplicar as migrações e o seed no projeto (`npx supabase link` + `npx supabase db push --include-seed`, ou pelo conector do Supabase no Claude). — Pedro, com o Claude
+- [x] (21/12/2026) Criar (ou confirmar) o projeto Supabase da nuvem, região São Paulo, e preencher `.env.local` a partir de `.env.example`. — Pedro
+- [x] (21/12/2026) Aplicar as migrações e o seed no projeto (`npx supabase link` + `npx supabase db push --include-seed`, ou pelo conector do Supabase no Claude). — Pedro, com o Claude
 - [ ] No painel do Supabase (Authentication → Sign In / Providers), **desligar o cadastro público** (Allow new users to sign up): os usuários são convidados pelo admin. — Pedro
 - [ ] Definir o primeiro administrador: `npm run criar-admin -- email@formapack.ind.br`. — Pedro
 - [ ] Criar os setores de acesso e seus módulos padrão (exportar os do S2). — Júlio
 - [ ] Tokens próprios de cor por módulo (hoje provisórios, D-020). — Daniela
-- [ ] Status "Pausada" no terminal: hoje o Pausar volta a O.S. para "Aguardando" na simulação (ver pendência do design system). — Daniela, Pedro
 
 ## Sistema novo — porte concluído (21/12/2026)
 - [ ] Cadastrar na Vercel (Settings → Environment Variables) as chaves das integrações: `SUPABASE_SERVICE_ROLE_KEY` (convites, F8 e aprovação públicas, varredura de anexos), `MONDAY_API_TOKEN`, `RESEND_API_KEY` + `RESEND_FROM` + `APROVACAO_NOTIFY_EMAILS`, `ANTHROPIC_API_KEY` (FormaFinder), `FATURAMENTO_API_KEY` e `APPS_SCRIPT_API_TOKEN` (novos; passar aos robôs) e `APP_URL`. Sem elas o sistema funciona e a tela avisa. — Pedro
 - [ ] Migrar os dados antigos dos legados (S.O.D., pedidos, notas, entregas, documentos) para o banco novo. — Júlio, Pedro
 - [ ] Validar as telas em uso e anotar diferenças em relação aos legados. — equipe
+- [ ] Liberar o acesso da equipe ao sistema publicado: hoje a Vercel exige login no time Fmpk para abrir `sistemasaasformapack.vercel.app`. Desligar em Project Settings → Deployment Protection ou ligar um domínio próprio (ex.: `sistema.formapack.ind.br`). — Pedro
 - [ ] Ligar "Leaked password protection" no Supabase Auth (alerta de segurança). — Pedro
 
 ## Decisões em aberto
