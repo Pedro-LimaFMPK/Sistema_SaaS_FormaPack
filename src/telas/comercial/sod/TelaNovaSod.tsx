@@ -27,6 +27,7 @@ import {
   updateRequestMondayItemIdFn,
   updateRequestMondaySubitemIdsFn,
 } from "@/lib/s1/requests.functions";
+import { takeMolde } from "@/lib/s1/facas";
 import type { PropsTela } from "@/telas/registro";
 import { ClientForm } from "./ClientForm";
 import { ItemForm } from "./ItemForm";
@@ -56,6 +57,24 @@ export default function TelaNovaSod({ modulo }: PropsTela) {
     setClient(clone.client);
     setItems(clone.items);
     toast.info("Dados da S.O.D. clonados! Faça os ajustes necessários e clique em Enviar.");
+  }, []);
+
+  // Pré-carrega itens a partir de um molde escolhido no Catálogo de Facas (S1).
+  useEffect(() => {
+    const molde = takeMolde();
+    if (!molde || molde.items.length === 0) return;
+    const novos = molde.items.map((m) => ({
+      ...itemEmBranco(),
+      modelId: m.modelId,
+      nomeProduto: m.nomeProduto,
+      width: m.width,
+      height: m.height,
+      length: m.length,
+      codigoItem: m.codigoItem,
+    }));
+    setItems(novos);
+    if (novos[0]) setEditing({ ...novos[0] });
+    toast.success(`Molde "${molde.nome}" carregado do Catálogo de Facas.`);
   }, []);
 
   const avisos = (n: RuleNotice[]) =>
