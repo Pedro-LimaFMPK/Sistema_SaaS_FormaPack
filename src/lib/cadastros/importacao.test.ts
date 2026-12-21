@@ -68,4 +68,19 @@ describe("importação de clientes", () => {
       nome_fantasia: "Nova",
     });
   });
+  test("representante da planilha vira representante_id pelo nome (D-028)", () => {
+    const regs = montarRegistros(
+      [
+        { razao: "A", neg: "FORMA PACK (SARA)" },
+        { razao: "B", neg: "EMBALAÊ", vend: "plaza" },
+      ],
+      { razao: "razao_social", neg: "negociante", vend: "representante" },
+    );
+    expect(regs.map((r) => r.representante_nome)).toEqual(["Formapack", "Rodrigo Plaza"]);
+    const ids: Record<string, string> = { Formapack: "rep-1" };
+    const corpo = corpoGravacao(regs[0]!, null, (n) => ids[n]);
+    expect(corpo).toMatchObject({ representante_id: "rep-1", empresa: "Formapack" });
+    expect(corpo).not.toHaveProperty("representante_nome");
+    expect(corpoGravacao(regs[1]!, null)).not.toHaveProperty("representante_id");
+  });
 });

@@ -109,7 +109,6 @@ export const CADASTROS: Record<string, DefinicaoCadastro> = {
         valor: (l) => [txt(l["cidade"]), txt(l["uf"])].filter(Boolean).join("/") || null,
       }),
       col("empresa", "Empresa"),
-      col("vendedor", "Vendedor"),
     ],
   },
   fornecedores: {

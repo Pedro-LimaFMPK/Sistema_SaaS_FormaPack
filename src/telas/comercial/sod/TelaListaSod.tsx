@@ -245,7 +245,10 @@ export default function TelaListaSod({ modulo }: PropsTela) {
             </Link>
           </Button>
           <Button asChild variant="destaque">
-            <Link to="/$modulo/$secao/$id" params={{ modulo: "comercial", secao: "sod", id: "nova" }}>
+            <Link
+              to="/$modulo/$secao/$id"
+              params={{ modulo: "comercial", secao: "sod", id: "nova" }}
+            >
               <Plus aria-hidden />
               Nova S.O.D.
             </Link>
@@ -297,7 +300,10 @@ export default function TelaListaSod({ modulo }: PropsTela) {
             texto="Crie a primeira solicitação de desenvolvimento para começar."
             acao={
               <Button asChild variant="destaque">
-                <Link to="/$modulo/$secao/$id" params={{ modulo: "comercial", secao: "sod", id: "nova" }}>
+                <Link
+                  to="/$modulo/$secao/$id"
+                  params={{ modulo: "comercial", secao: "sod", id: "nova" }}
+                >
                   <Plus aria-hidden />
                   Nova S.O.D.
                 </Link>

@@ -1,8 +1,9 @@
 /**
  * Porte de S1 src/lib/client-mapping.ts.
- * Adaptação: o cadastro mestre agora é o v2 (codigo, documento, empresa /
- * representante / vendedor, tipo_faturamento, uf_faturamento, emails[]).
- * A S.O.D. continua guardando o cliente no formato ClientData do S1.
+ * Adaptação: o cadastro mestre agora é o v2 (codigo, documento, empresa,
+ * representante_id → `representantes` (D-028), tipo_faturamento,
+ * uf_faturamento, emails[]). A S.O.D. continua guardando o cliente no formato
+ * ClientData do S1: `representante` é o nome do representante do cadastro.
  */
 import type { ClientData } from "./requests";
 import {
@@ -10,17 +11,20 @@ import {
   formatarDocumento,
   interpretarFaturamento,
   separarEmails,
-  separarNegociante,
 } from "@/lib/cadastros/clientes";
 
 const text = (value: unknown) => String(value ?? "").trim();
 
-/** "Formapack / Embalaê (Giba)" a partir dos campos separados do cadastro v2. */
-export function negocianteDe(row: Record<string, unknown>): string {
-  const base = [text(row.empresa), text(row.representante)].filter(Boolean).join(" / ");
-  const vendedor = text(row.vendedor);
-  const composto = vendedor ? (base ? `${base} (${vendedor})` : vendedor) : base;
-  return composto || text(row.negociante_original);
+/** Colunas de `clientes` com o nome do representante (embed do PostgREST). */
+export const SELECT_CLIENTE = "*, representantes(id, nome)";
+
+/** Nome do representante da linha do cadastro (embed `representantes`). */
+export function representanteDe(row: Record<string, unknown>): { id: string; nome: string } {
+  const rep = row.representantes as { id?: unknown; nome?: unknown } | null | undefined;
+  return {
+    id: text(rep?.id ?? row.representante_id),
+    nome: text(rep?.nome ?? row.representante_nome),
+  };
 }
 
 function faturamentoDe(row: Record<string, unknown>): string {
@@ -31,6 +35,7 @@ function faturamentoDe(row: Record<string, unknown>): string {
 
 export function clientRowToData(row: Record<string, unknown>): ClientData {
   const emails = Array.isArray(row.emails) ? (row.emails as string[]).join("; ") : text(row.emails);
+  const rep = representanteDe(row);
   return {
     clienteId: text(row.id),
     codigoCliente: text(row.codigo),
@@ -38,7 +43,8 @@ export function clientRowToData(row: Record<string, unknown>): ClientData {
     nomeFantasia: text(row.nome_fantasia),
     cnpj: formatarDocumento(text(row.documento)),
     inscricaoEstadual: text(row.inscricao_estadual),
-    representante: negocianteDe(row),
+    representante: rep.nome,
+    ...(rep.id ? { representanteId: rep.id } : {}),
     comissao: row.comissao_pct == null ? "" : text(row.comissao_pct),
     address: text(row.endereco_fiscal),
     enderecoEntrega: text(row.endereco_entrega),
@@ -49,22 +55,22 @@ export function clientRowToData(row: Record<string, unknown>): ClientData {
   };
 }
 
-/** ClientData da S.O.D. → colunas do cadastro v2 (S1: clientPayload). */
+/**
+ * ClientData da S.O.D. → colunas do cadastro v2 (S1: clientPayload).
+ * `representante_id` vem do id escolhido no formulário; as funções de servidor
+ * resolvem pelo nome quando só houver o texto (clients.functions.ts).
+ */
 export function clientDataToRow(client: ClientData): Record<string, unknown> {
   const digits = text(client.cnpj).replace(/\D/g, "");
   const documento = digits.length === 11 || digits.length === 14 ? digits : null;
   const comissao = Number(text(client.comissao).replace(",", "."));
-  const negociante = separarNegociante(client.representante);
   return {
     razao_social: text(client.name),
     nome_fantasia: text(client.nomeFantasia) || text(client.name),
     tipo_documento: documento ? (documento.length === 14 ? "cnpj" : "cpf") : null,
     documento,
     inscricao_estadual: text(client.inscricaoEstadual) || null,
-    negociante_original: text(client.representante) || null,
-    empresa: negociante.empresa,
-    representante: negociante.representante,
-    vendedor: negociante.vendedor,
+    representante_id: text(client.representanteId) || null,
     comissao_pct: Number.isFinite(comissao) ? comissao : 0,
     endereco_fiscal: text(client.address) || null,
     endereco_entrega: text(client.enderecoEntrega) || null,
@@ -78,7 +84,13 @@ export function clientDataToRow(client: ClientData): Record<string, unknown> {
 }
 
 export function mergeClientMaster(stored: ClientData, row: Record<string, unknown>): ClientData {
-  return { ...stored, ...clientRowToData(row) };
+  const master = clientRowToData(row);
+  // Cliente sem representante no cadastro: mantém o texto gravado na S.O.D.
+  if (!master.representante) {
+    master.representante = stored.representante;
+    if (stored.representanteId) master.representanteId = stored.representanteId;
+  }
+  return { ...stored, ...master };
 }
 
 export function formatCNPJ(value: string): string {

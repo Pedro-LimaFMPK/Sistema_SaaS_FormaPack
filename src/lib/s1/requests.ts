@@ -40,7 +40,10 @@ export interface ClientData {
   cnpj: string;
   /** Endereço fiscal. */
   address: string;
+  /** Nome do representante comercial (cadastro `representantes`, D-028). */
   representante: string;
+  /** UUID do representante em `representantes` (nunca exibido). */
+  representanteId?: string;
   condicaoPagamento: string;
   faturamento: string;
   estadoFaturamento: string;
@@ -227,6 +230,8 @@ export interface PackagingRequest {
   semSod?: boolean;
   /** Origem do registro: fluxo comercial (SOD) ou Ficha F8 criada manualmente. */
   origemRegistro?: OrigemRegistro;
+  /** Por que a S.O.D. foi cancelada ou ficou sem retorno (D-028). */
+  motivoPerda?: string;
 }
 
 

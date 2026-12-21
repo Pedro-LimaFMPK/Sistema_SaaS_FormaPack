@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { LoaderCircle, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { SeletorRepresentante } from "@/components/cadastros/SeletorRepresentante";
 import { Label } from "@/components/ui/label";
 import { SelectNativo } from "@/components/ui/select-nativo";
 import { formatCNPJ } from "@/lib/s1/client-mapping";
@@ -314,8 +315,20 @@ export function ClientForm({
             <Campo rotulo="Inscrição estadual" id={`${base}-inscricaoEstadual`}>
               {campo("inscricaoEstadual")}
             </Campo>
-            <Campo rotulo="Representante / comercial" id={`${base}-representante`}>
-              {campo("representante", "Responsável pela conta")}
+            <Campo rotulo="Representante" id={`${base}-representante`}>
+              <SeletorRepresentante
+                id={`${base}-representante`}
+                valorId={value.representanteId}
+                nome={value.representante}
+                disabled={disabled || travado("representante")}
+                aoMudar={(rep) =>
+                  onChange({
+                    ...value,
+                    representante: rep.nome,
+                    representanteId: rep.id ?? undefined,
+                  })
+                }
+              />
             </Campo>
             <Campo rotulo="Condição de pagamento" id={`${base}-condicaoPagamento`}>
               {campo("condicaoPagamento", "Ex: 30/60/90 dias")}

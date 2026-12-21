@@ -62,13 +62,8 @@ export const MODULOS: Modulo[] = [
       {
         slug: "contas",
         nome: "Gerenciamento de contas",
-        descricao: "Carteira de clientes por vendedor e representante.",
-        origem: "S1",
-      },
-      {
-        slug: "clientes",
-        nome: "Clientes",
-        descricao: "Cadastro de clientes usado em S.O.D., orçamentos e pedidos.",
+        descricao:
+          "Área principal do Comercial: carteira por marca e representante, radar de pendências, funil, clientes e métricas.",
         origem: "S1",
       },
       {
@@ -93,12 +88,6 @@ export const MODULOS: Modulo[] = [
         slug: "pedidos",
         nome: "Pedidos",
         descricao: "Gestão de pedidos com Guia O.P. por item.",
-        origem: "S1",
-      },
-      {
-        slug: "metricas",
-        nome: "Métricas comerciais",
-        descricao: "Indicadores de orçamentos, conversão e vendas.",
         origem: "S1",
       },
       {
@@ -401,6 +390,12 @@ export const MODULOS: Modulo[] = [
         nome: "Clientes",
         descricao: "262 clientes do S1, tratados.",
         origem: "S1",
+      },
+      {
+        slug: "representantes",
+        nome: "Representantes",
+        descricao: "Representantes comerciais, comissão padrão e meta mensal (D-028).",
+        origem: "novo",
       },
       {
         slug: "fornecedores",

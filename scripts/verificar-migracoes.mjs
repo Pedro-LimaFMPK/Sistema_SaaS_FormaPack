@@ -45,7 +45,24 @@ do $$ begin create publication supabase_realtime; exception when duplicate_objec
 await db.exec(ESQUELETO);
 const pasta = resolve(raiz, "supabase/migrations");
 const arquivos = (await readdir(pasta)).filter((f) => f.endsWith(".sql")).sort();
+
+// O seed foi carregado na nuvem antes das migrações a partir desta data; elas
+// trazem cargas de dados (ex.: representantes, D-028) e são validadas sobre ele.
+const SEED_ANTES_DE = "20261222000000";
+let seedAplicado = false;
+async function aplicarSeed() {
+  try {
+    await db.exec(await readFile(resolve(raiz, "supabase/seed.sql"), "utf8"));
+    console.log("ok   seed.sql");
+    seedAplicado = true;
+  } catch (e) {
+    console.error(`ERRO seed.sql\n${e.message}`);
+    process.exit(1);
+  }
+}
+
 for (const f of arquivos) {
+  if (!seedAplicado && f >= SEED_ANTES_DE) await aplicarSeed();
   const sql = await readFile(resolve(pasta, f), "utf8");
   try {
     await db.exec(sql);
@@ -55,11 +72,5 @@ for (const f of arquivos) {
     process.exit(1);
   }
 }
-try {
-  await db.exec(await readFile(resolve(raiz, "supabase/seed.sql"), "utf8"));
-  console.log("ok   seed.sql");
-} catch (e) {
-  console.error(`ERRO seed.sql\n${e.message}`);
-  process.exit(1);
-}
+if (!seedAplicado) await aplicarSeed();
 console.log(`\n${arquivos.length} migrações e o seed aplicados sem erro.`);

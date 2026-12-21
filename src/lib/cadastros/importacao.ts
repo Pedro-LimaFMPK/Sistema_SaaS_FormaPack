@@ -3,11 +3,16 @@
  * Mesmo fluxo: mapeamento automático de colunas por apelidos, limpeza de vazios,
  * deduplicação dentro do arquivo e resolução do cliente existente por
  * código → CNPJ → id (UPDATE), senão INSERT. Adaptado às colunas do banco novo.
+ *
+ * Representante (D-028): as colunas "Negociante", "Representante" ou "Vendedor"
+ * da planilha viram `representante_nome`; a tela resolve o nome para um cadastro
+ * de `representantes` (criando os que não existem) e grava `representante_id`.
  */
 import { digitos } from "@/lib/gravacao";
 import {
   diasDaCondicao,
   interpretarFaturamento,
+  nomeCanonicoRepresentante,
   separarEmails,
   separarNegociante,
 } from "./clientes";
@@ -37,8 +42,7 @@ export const APELIDOS_COLUNA: Record<string, string[]> = {
   inscricao_estadual: ["inscricaoestadual", "ie", "inscestadual"],
   negociante: ["negociante"],
   empresa: ["empresa"],
-  representante: ["representante"],
-  vendedor: ["vendedor"],
+  representante: ["representante", "vendedor", "representantecomercial"],
   comissao_pct: ["comissao", "comissaopercent", "comissao%", "comissaopct"],
   endereco_fiscal: ["enderecofiscal", "endereco", "logradouro"],
   endereco_entrega: ["enderecoentrega", "entrega", "enderecodeentrega"],
@@ -110,9 +114,17 @@ export function montarRegistros(
           case "emails":
             o.emails = separarEmails(v ?? "");
             break;
-          case "negociante":
+          case "negociante": {
             o.negociante_original = v;
-            Object.assign(o, separarNegociante(v));
+            const neg = separarNegociante(v);
+            o.empresa = neg.empresa;
+            if (neg.representante && !o.representante_nome)
+              o.representante_nome = neg.representante;
+            break;
+          }
+          case "representante":
+            // Coluna própria tem prioridade sobre o que veio do negociante.
+            if (v) o.representante_nome = nomeCanonicoRepresentante(v);
             break;
           case "faturamento":
             o.faturamento_original = v;
@@ -172,9 +184,20 @@ export function resolverAlvo(
   );
 }
 
-/** Corpo do UPDATE/INSERT: sem a PK; não apaga CNPJ existente quando a planilha não traz. */
-export function corpoGravacao(registro: RegistroImportacao, alvo: ClienteExistente | null) {
-  const { id, ...corpo } = registro;
+/**
+ * Corpo do UPDATE/INSERT: sem a PK; não apaga CNPJ existente quando a planilha não traz.
+ * `idRepresentante` resolve o `representante_nome` da planilha para o cadastro.
+ */
+export function corpoGravacao(
+  registro: RegistroImportacao,
+  alvo: ClienteExistente | null,
+  idRepresentante: (nome: string) => string | undefined = () => undefined,
+) {
+  const { id, representante_nome, ...corpo } = registro;
+  if (typeof representante_nome === "string" && representante_nome) {
+    const rep = idRepresentante(representante_nome);
+    if (rep) (corpo as Record<string, unknown>).representante_id = rep;
+  }
   if (alvo && corpo.documento == null) {
     delete corpo.documento;
     delete corpo.tipo_documento;

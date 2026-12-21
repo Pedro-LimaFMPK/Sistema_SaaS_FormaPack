@@ -6,6 +6,7 @@ import { TelaClientes } from "@/components/cadastros/TelaClientes";
 import { TelaEquipamentos } from "@/components/cadastros/TelaEquipamentos";
 import { TelaFornecedores } from "@/components/cadastros/TelaFornecedores";
 import { TelaImportarClientes } from "@/components/cadastros/TelaImportarClientes";
+import { TelaRepresentantes } from "@/components/cadastros/TelaRepresentantes";
 import { TelaSubstratos } from "@/components/cadastros/TelaSubstratos";
 import { DataTable } from "@/components/ds/DataTable";
 import { ExigeModulo } from "@/components/layout/ExigeModulo";
@@ -18,6 +19,7 @@ import { telaDaSecao } from "@/telas/registro";
 /** Telas com edição (porte do S1). As demais seções são listas somente leitura. */
 const TELAS: Record<string, ComponentType> = {
   clientes: TelaClientes,
+  representantes: TelaRepresentantes,
   fornecedores: TelaFornecedores,
   substratos: TelaSubstratos,
   acabamentos: TelaAcabamentos,

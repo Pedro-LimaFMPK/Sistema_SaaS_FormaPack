@@ -12,7 +12,6 @@ import { telaDaSecao } from "@/telas/registro";
 
 /** Cadastro mestre correspondente, quando a seção do módulo usa um. */
 const CADASTRO_LIGADO: Record<string, string> = {
-  "comercial/clientes": "clientes",
   "compras/fornecedores": "fornecedores",
   "compras/insumos": "insumos",
 };

@@ -177,7 +177,7 @@ export async function uploadPlantaTecnica(facaId: string, file: File): Promise<s
   return path;
 }
 
-/** Link temporário (7 dias) da planta para o vendedor compartilhar. */
+/** Link temporário (7 dias) da planta para o representante compartilhar. */
 export async function linkPlantaTecnica(pathOrUrl: string): Promise<string> {
   if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
   const { data, error } = await supabase()

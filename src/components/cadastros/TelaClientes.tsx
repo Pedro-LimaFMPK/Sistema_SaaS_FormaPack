@@ -3,6 +3,7 @@ import { Archive, Pencil, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { DataTable, type Coluna } from "@/components/ds/DataTable";
 import { DialogoConfirmar, DialogoFormulario } from "@/components/ds/DialogoFormulario";
+import { SeletorRepresentante } from "@/components/cadastros/SeletorRepresentante";
 import { Field } from "@/components/ds/Field";
 import { Selo } from "@/components/ds/Selo";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ import {
   type Cliente,
 } from "@/lib/cadastros/clientes";
 import { useRecarregar, useTabela } from "@/lib/cadastros/dados";
+import { SELECT_CLIENTE, clientBrandKey } from "@/lib/s1/client-mapping";
 import {
   digitos,
   exigirBanco,
@@ -31,7 +33,10 @@ import {
 /**
  * Porte de S1 EntityTab (clientes): lista dos não arquivados, busca por nome,
  * razão social, código ou CNPJ, novo/editar em dois blocos e arquivar.
+ * Usada em Cadastros → Clientes e dentro do Gerenciamento de Contas (D-028),
+ * onde pode ser filtrada por marca (`marca` = clientBrandKey do nome fantasia).
  */
+type ClienteLinha = Cliente & { representantes?: { nome: string } | null };
 type Rascunho = Partial<Omit<Cliente, "emails">> & { emails?: string; documentoTexto?: string };
 const TABELA = "clientes";
 const semAcento = (t: string) =>
@@ -40,8 +45,25 @@ const semAcento = (t: string) =>
     .replace(/[\u0300-\u036f]/g, "")
     .toLocaleLowerCase("pt-BR");
 
-export function TelaClientes() {
-  const q = useTabela<Cliente>(TABELA, { ordem: ["razao_social"], somente: { arquivado: false } });
+export function TelaClientes({
+  marca,
+  fantasiaPadrao,
+}: {
+  /** Só os clientes desta marca (chave de clientBrandKey). */
+  marca?: string;
+  /** Nome fantasia sugerido no "Novo cliente". */
+  fantasiaPadrao?: string;
+} = {}) {
+  const q = useTabela<ClienteLinha>(TABELA, {
+    ordem: ["razao_social"],
+    somente: { arquivado: false },
+    select: SELECT_CLIENTE,
+  });
+  const linhas = marca
+    ? (q.data ?? []).filter(
+        (c) => clientBrandKey({ nomeFantasia: c.nome_fantasia, name: c.razao_social }) === marca,
+      )
+    : (q.data ?? []);
   const recarregar = useRecarregar();
   const [editando, setEditando] = useState<Rascunho | null>(null);
   const [arquivando, setArquivando] = useState<Cliente | null>(null);
@@ -51,7 +73,7 @@ export function TelaClientes() {
     setEditando(
       c
         ? { ...c, emails: c.emails.join("; "), documentoTexto: formatarDocumento(c.documento) }
-        : { comissao_pct: 0 },
+        : { comissao_pct: 0, nome_fantasia: fantasiaPadrao ?? "" },
     );
   }
 
@@ -71,8 +93,8 @@ export function TelaClientes() {
       inscricao_estadual: vazioParaNulo(editando.inscricao_estadual),
       emails: separarEmails(editando.emails ?? ""),
       empresa: editando.empresa || null,
-      representante: vazioParaNulo(editando.representante),
-      vendedor: vazioParaNulo(editando.vendedor),
+      representante_id: editando.representante_id || null,
+      alerta_operacional: vazioParaNulo(editando.alerta_operacional),
       comissao_pct: numeroOuNulo(editando.comissao_pct) ?? 0,
       condicao_pagamento: vazioParaNulo(editando.condicao_pagamento),
       condicao_pagamento_dias: diasDaCondicao(editando.condicao_pagamento),
@@ -118,7 +140,7 @@ export function TelaClientes() {
     }
   }
 
-  const colunas: Coluna<Cliente>[] = [
+  const colunas: Coluna<ClienteLinha>[] = [
     {
       chave: "razao",
       titulo: "Razão social",
@@ -152,8 +174,8 @@ export function TelaClientes() {
     },
     {
       chave: "negociante",
-      titulo: "Empresa · Representante · Vendedor",
-      valor: (c) => [c.empresa, c.representante, c.vendedor].filter(Boolean).join(" · ") || null,
+      titulo: "Empresa · Representante",
+      valor: (c) => [c.empresa, c.representantes?.nome].filter(Boolean).join(" · ") || null,
     },
     {
       chave: "acoes",
@@ -186,7 +208,7 @@ export function TelaClientes() {
     <>
       <DataTable
         colunas={colunas}
-        linhas={q.data ?? []}
+        linhas={linhas}
         carregando={q.isLoading}
         erro={q.error ? "Não foi possível carregar os cadastros." : null}
         chaveLinha={(c) => c.id}
@@ -248,17 +270,11 @@ export function TelaClientes() {
                 <Field
                   id="cli-rep"
                   rotulo="Representante"
-                  ajuda="Parceiro que vende, ex.: Embalaê."
+                  ajuda="Cadastro em Cadastros › Representantes."
                 >
-                  <Input
-                    value={editando.representante ?? ""}
-                    onChange={(e) => set("representante", e.target.value)}
-                  />
-                </Field>
-                <Field id="cli-vend" rotulo="Vendedor">
-                  <Input
-                    value={editando.vendedor ?? ""}
-                    onChange={(e) => set("vendedor", e.target.value)}
+                  <SeletorRepresentante
+                    valorId={editando.representante_id}
+                    aoMudar={(rep) => set("representante_id", rep.id)}
                   />
                 </Field>
                 <Field id="cli-com" rotulo="Comissão %">
@@ -293,6 +309,17 @@ export function TelaClientes() {
                     maxLength={2}
                     value={editando.uf_faturamento ?? ""}
                     onChange={(e) => set("uf_faturamento", e.target.value.toUpperCase())}
+                  />
+                </Field>
+                <Field
+                  id="cli-alerta"
+                  rotulo="Alerta operacional"
+                  ajuda="Aparece no dossiê da conta. Ex.: cliente paga o papel direto ao fornecedor."
+                  className="sm:col-span-2"
+                >
+                  <Textarea
+                    value={editando.alerta_operacional ?? ""}
+                    onChange={(e) => set("alerta_operacional", e.target.value)}
                   />
                 </Field>
                 <Field

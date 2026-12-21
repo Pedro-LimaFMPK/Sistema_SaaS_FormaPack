@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { LoaderCircle, Search } from "lucide-react";
+import { SeletorRepresentante } from "@/components/cadastros/SeletorRepresentante";
 import { Input } from "@/components/ui/input";
 import { SelectNativo } from "@/components/ui/select-nativo";
 import { formatCNPJ } from "@/lib/s1/client-mapping";
@@ -270,8 +271,19 @@ export function FormularioCliente({
               />
             </Rotulado>
             <Rotulado rotulo="Inscrição estadual">{campo("inscricaoEstadual")}</Rotulado>
-            <Rotulado rotulo="Representante / comercial">
-              {campo("representante", "Responsável pela conta")}
+            <Rotulado rotulo="Representante">
+              <SeletorRepresentante
+                valorId={value.representanteId}
+                nome={value.representante}
+                disabled={disabled || travado("representante")}
+                aoMudar={(rep) =>
+                  onChange({
+                    ...value,
+                    representante: rep.nome,
+                    representanteId: rep.id ?? undefined,
+                  })
+                }
+              />
             </Rotulado>
             <Rotulado rotulo="Condição de pagamento">
               {campo("condicaoPagamento", "Ex.: 30/60/90 dias")}

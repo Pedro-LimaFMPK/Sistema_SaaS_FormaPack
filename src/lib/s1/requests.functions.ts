@@ -14,7 +14,7 @@ import type {
   F8Doc,
 } from "./requests";
 import { f8IdCandidates } from "./f8-identifiers";
-import { mergeClientMaster } from "./client-mapping";
+import { SELECT_CLIENTE, mergeClientMaster } from "./client-mapping";
 import { validarConjugacao, instrucaoConjugada } from "./f8-conjugada";
 import type { EquipmentAllocation } from "./equipamento-alocacao";
 
@@ -37,6 +37,7 @@ function rowToRequest(row: Record<string, unknown>): PackagingRequest {
     facaConjugadaId: (row.faca_conjugada_id ?? undefined) as string | undefined,
     semSod: (row.sem_sod ?? false) as boolean,
     origemRegistro: ((row.origem_registro as string) ?? "SOD") as PackagingRequest["origemRegistro"],
+    motivoPerda: (row.motivo_perda ?? undefined) as string | undefined,
   };
 }
 
@@ -56,7 +57,7 @@ export const listRequestsFn = createServerFn({ method: "GET" })
     const requests = (data ?? []).map((row) => rowToRequest(row as unknown as Record<string, unknown>));
     const ids = [...new Set(requests.map((request) => request.client?.clienteId).filter((id): id is string => !!id))];
     if (!ids.length) return requests;
-    const { data: clients } = await context.supabase.from("clientes").select("*").in("id", ids);
+    const { data: clients } = await context.supabase.from("clientes").select(SELECT_CLIENTE).in("id", ids);
     const byId = new Map((clients ?? []).map((client) => [client.id, client as Record<string, unknown>]));
     return requests.map((request) => {
       const row = request.client?.clienteId ? byId.get(request.client.clienteId) : undefined;
@@ -80,7 +81,7 @@ export const getRequestFn = createServerFn({ method: "POST" })
     if (!clienteId) return request;
     const { data: client } = await context.supabase
       .from("clientes")
-      .select("*")
+      .select(SELECT_CLIENTE)
       .eq("id", clienteId)
       .maybeSingle();
     return client
@@ -166,6 +167,28 @@ export const updateRequestStatusFn = createServerFn({ method: "POST" })
       .update({ status: data.status })
       .eq("id", data.id);
     if (error) dbFail("updateStatus", error);
+    return { ok: true };
+  });
+
+/** Motivo de perda da S.O.D. cancelada ou sem retorno (Gerenciamento de Contas, D-028). */
+export const registrarMotivoPerdaFn = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: { id: string; motivo: string }) => {
+    if (typeof input?.id !== "string" || !input.id || input.id.length > 120) throw new Error("S.O.D. inválida.");
+    const motivo = String(input.motivo ?? "").trim();
+    if (motivo.length > 500) throw new Error("Resuma o motivo em até 500 caracteres.");
+    return { id: input.id, motivo };
+  })
+  .handler(async ({ data, context }) => {
+    const { data: row, error: erroLeitura } = await context.supabase
+      .from("requests").select("status").eq("id", data.id).maybeSingle();
+    if (erroLeitura) dbFail("motivoPerda", erroLeitura);
+    if (!row) throw new Error("S.O.D. não encontrada.");
+    if (row.status !== "Cancelado" && row.status !== "Sem Retorno")
+      throw new Error("O motivo de perda só vale para S.O.D. cancelada ou sem retorno.");
+    const { error } = await context.supabase
+      .from("requests").update({ motivo_perda: data.motivo || null }).eq("id", data.id);
+    if (error) dbFail("motivoPerda", error);
     return { ok: true };
   });
 

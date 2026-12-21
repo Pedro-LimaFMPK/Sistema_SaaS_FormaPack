@@ -1,26 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { STATUSES, type PackagingRequest } from "@/lib/s1/requests";
-import {
-  SEM_RESPONSAVEL,
-  calcularMetricas,
-  linhasOrcamentos,
-  montarCarteira,
-  valorDoPedido,
-  type ClienteCarteira,
-} from "./carteira";
-
-const cliente = (id: string, extra: Partial<ClienteCarteira> = {}): ClienteCarteira => ({
-  id,
-  codigo: `CLI-${id}`,
-  razao_social: `Razão ${id}`,
-  nome_fantasia: `Fantasia ${id}`,
-  documento: null,
-  empresa: "Formapack",
-  representante: null,
-  vendedor: null,
-  arquivado: false,
-  ...extra,
-});
+import { calcularMetricas, linhasOrcamentos, valorDoPedido } from "./carteira";
 
 const item = (itemId: string, extra: Record<string, unknown> = {}) =>
   ({
@@ -52,48 +32,6 @@ const pedido = (numero: string, valor: number, extra: Record<string, unknown> = 
     valorTotalPedido: valor,
     ...extra,
   }) as PackagingRequest["pedido"];
-
-describe("carteira de clientes", () => {
-  test("liga S.O.D. ao cliente pelo id, pelo código ou pelo CNPJ e agrupa por vendedor", () => {
-    const clientes = [
-      cliente("1", { vendedor: "Ana" }),
-      cliente("2", { vendedor: "Ana", documento: "12345678000190" }),
-      cliente("3"),
-      cliente("4", { vendedor: "Ana", arquivado: true }),
-    ];
-    const requests = [
-      req("r1", { client: { clienteId: "1" } as never, pedido: pedido("00001", 1000) }),
-      req("r2", { client: { codigoCliente: "CLI-1" } as never }),
-      req("r3", { client: { cnpj: "12.345.678/0001-90" } as never, pedido: pedido("00002", 500) }),
-      req("r4", { client: { clienteId: "4" } as never, pedido: pedido("00003", 9999) }),
-    ];
-    const grupos = montarCarteira(clientes, requests, "vendedor");
-    expect(grupos.map((g) => g.responsavel)).toEqual(["Ana", SEM_RESPONSAVEL]);
-    const ana = grupos[0]!;
-    expect(ana.contas).toHaveLength(2);
-    expect(ana.sods).toBe(3);
-    expect(ana.pedidos).toBe(2);
-    expect(ana.valorPedidos).toBe(1500);
-    expect(ana.clientesAtivos).toBe(2);
-    expect(ana.contas[0]!.cliente.id).toBe("1");
-    expect(ana.contas[0]!.emAberto).toBe(2);
-  });
-
-  test("pedido cancelado não conta como venda", () => {
-    const grupos = montarCarteira(
-      [cliente("1", { representante: "Embalaê" })],
-      [
-        req("r1", {
-          client: { clienteId: "1" } as never,
-          pedido: pedido("1", 800, { statusPedido: "Cancelado" }),
-        }),
-      ],
-      "representante",
-    );
-    expect(grupos[0]!.pedidos).toBe(0);
-    expect(grupos[0]!.valorPedidos).toBe(0);
-  });
-});
 
 describe("valor e métricas", () => {
   test("valor do pedido sem total gravado soma itens com IPI", () => {

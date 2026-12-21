@@ -5,6 +5,7 @@ import {
   interpretarFaturamento,
   lerDocumento,
   separarEmails,
+  nomeCanonicoRepresentante,
   separarNegociante,
 } from "./clientes";
 
@@ -42,26 +43,24 @@ describe("clientes", () => {
     expect(interpretarFaturamento("Nota de venda")).toBe("nota_venda");
     expect(interpretarFaturamento("Lucro presumido")).toBeNull();
   });
-  test("negociante do S1 vira empresa, representante e vendedor (D-011)", () => {
+  test("negociante do S1 vira empresa e representante (D-011, D-028)", () => {
     expect(separarNegociante("FORMA PACK (GIBA)")).toEqual({
       empresa: "Formapack",
-      representante: null,
-      vendedor: "Giba",
+      representante: "Giba",
     });
     expect(separarNegociante("CUBO IN BOX")).toEqual({
       empresa: "Cubo In Box",
       representante: null,
-      vendedor: null,
     });
-    expect(separarNegociante("EMBALAÊ")).toEqual({
-      empresa: null,
-      representante: "Embalaê",
-      vendedor: null,
-    });
-    expect(separarNegociante("DOMENICO")).toEqual({
-      empresa: null,
-      representante: null,
-      vendedor: "Domenico",
-    });
+    expect(separarNegociante("EMBALAÊ")).toEqual({ empresa: null, representante: "Embalaê" });
+    expect(separarNegociante("EMBALAÊ (CAUE)")).toEqual({ empresa: null, representante: "Caue" });
+    expect(separarNegociante("DOMENICO")).toEqual({ empresa: null, representante: "Domenico" });
+  });
+
+  test("Sara vira Formapack e Plaza vira Rodrigo Plaza (D-028)", () => {
+    expect(separarNegociante("FORMA PACK (SARA)").representante).toBe("Formapack");
+    expect(separarNegociante("PLAZA").representante).toBe("Rodrigo Plaza");
+    expect(nomeCanonicoRepresentante("  rodrigo   plaza ")).toBe("Rodrigo Plaza");
+    expect(nomeCanonicoRepresentante("Goffredo")).toBe("Goffredo");
   });
 });

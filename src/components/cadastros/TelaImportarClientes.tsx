@@ -13,6 +13,12 @@ import {
   resolverAlvo,
   type ClienteExistente,
 } from "@/lib/cadastros/importacao";
+import {
+  COLUNAS_REPRESENTANTE,
+  acharPorNome,
+  nomesSemCadastro,
+  type Representante,
+} from "@/lib/cadastros/representantes";
 import { exigirBanco, textoErro } from "@/lib/gravacao";
 import { cn } from "@/lib/utils";
 
@@ -63,13 +69,33 @@ export function TelaImportarClientes() {
       if (erroLeitura) return void toast.error("Não foi possível ler os clientes existentes.");
       const base = (existentes ?? []) as ClienteExistente[];
 
+      // Representantes (D-028): resolve o nome da planilha e cria os que faltam.
+      const { data: reps, error: erroReps } = await db
+        .from("representantes")
+        .select(COLUNAS_REPRESENTANTE);
+      if (erroReps) return void toast.error("Não foi possível ler os representantes.");
+      const listaReps = (reps ?? []) as unknown as Representante[];
+      const novos = nomesSemCadastro(
+        registros.map((r) => r.representante_nome as string | undefined),
+        listaReps,
+      );
+      if (novos.length) {
+        const { data: criados, error: erroNovos } = await db
+          .from("representantes")
+          .insert(novos.map((nome) => ({ nome })))
+          .select(COLUNAS_REPRESENTANTE);
+        if (erroNovos) return void toast.error("Não foi possível criar os representantes novos.");
+        listaReps.push(...((criados ?? []) as unknown as Representante[]));
+      }
+      const idRepresentante = (nome: string) => acharPorNome(listaReps, nome)?.id;
+
       let atualizados = 0;
       let inseridos = 0;
       let falhas = 0;
       const erros: string[] = [];
       for (const [i, reg] of registros.entries()) {
         const alvo = resolverAlvo(reg, base);
-        const corpo = corpoGravacao(reg, alvo);
+        const corpo = corpoGravacao(reg, alvo, idRepresentante);
         const { error } = alvo
           ? await db.from("clientes").update(corpo).eq("id", alvo.id)
           : await db.from("clientes").insert(corpo);
@@ -82,12 +108,12 @@ export function TelaImportarClientes() {
       }
       setProgresso(100);
       const msg = `Carga concluída: ${atualizados} cliente(s) atualizado(s) e ${inseridos} novo(s) cadastrado(s).${
-        falhas ? ` ${falhas} com erro: ${[...new Set(erros)].slice(0, 2).join(" | ")}` : ""
-      }`;
+        novos.length ? ` Representantes criados: ${novos.join(", ")}.` : ""
+      }${falhas ? ` ${falhas} com erro: ${[...new Set(erros)].slice(0, 2).join(" | ")}` : ""}`;
       setResultado(msg);
       if (falhas) toast.warning(msg);
       else toast.success(msg);
-      await recarregar("clientes");
+      await Promise.all([recarregar("clientes"), recarregar("representantes")]);
     } catch (e) {
       toast.error(textoErro(e));
     } finally {
@@ -129,7 +155,7 @@ export function TelaImportarClientes() {
         <span className="texto-small text-muted-foreground">
           {linhas.length
             ? `${linhas.length.toLocaleString("pt-BR")} linha(s) encontradas`
-            : "Planilha de clientes do Metrics. Mesmo CNPJ ou código atualiza; os demais são criados."}
+            : "Planilha de clientes do Metrics. Mesmo CNPJ ou código atualiza; os demais são criados. A coluna de negociante, representante ou vendedor é ligada ao cadastro de representantes pelo nome (os que não existem são criados)."}
         </span>
         <input
           type="file"

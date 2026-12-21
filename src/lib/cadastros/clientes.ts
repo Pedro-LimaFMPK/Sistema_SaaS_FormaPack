@@ -1,8 +1,8 @@
 /**
  * Clientes — regras do cadastro (porte da tela de S1 + modelo de dados v2, D-011).
  * O S1 guardava "negociante" e "faturamento" em texto livre; o banco novo separa
- * empresa / representante / vendedor e tipo de faturamento, guardando o valor
- * original em *_original. A tela mantém os mesmos campos e ações do S1.
+ * empresa, representante (cadastro `representantes`, D-028) e tipo de
+ * faturamento, guardando o valor original em *_original.
  */
 import { digitos } from "@/lib/gravacao";
 
@@ -16,8 +16,9 @@ export interface Cliente {
   inscricao_estadual: string | null;
   emails: string[];
   empresa: "Formapack" | "Cubo In Box" | null;
-  representante: string | null;
-  vendedor: string | null;
+  representante_id: string | null;
+  /** Aviso para o comercial (ex.: "cliente paga o papel direto ao fornecedor"). */
+  alerta_operacional: string | null;
   negociante_original: string | null;
   comissao_pct: number;
   condicao_pagamento: string | null;
@@ -93,14 +94,17 @@ export function interpretarFaturamento(
 }
 
 /**
- * Separa o "negociante" livre do S1: "FORMA PACK (GIBA)" → empresa Formapack + vendedor Giba;
- * "CUBO IN BOX" → empresa Cubo In Box; "EMBALAÊ" → representante Embalaê; nome solto → vendedor.
+ * Separa o "negociante" livre do S1: "FORMA PACK (GIBA)" → empresa Formapack +
+ * representante Giba; "CUBO IN BOX" → empresa Cubo In Box; "EMBALAÊ" → representante
+ * Embalaê; nome solto → representante. O nome passa por `nomeCanonicoRepresentante`
+ * (Sara → Formapack, Plaza → Rodrigo Plaza, D-028).
  */
-export function separarNegociante(
-  texto: string | null | undefined,
-): Pick<Cliente, "empresa" | "representante" | "vendedor"> {
+export function separarNegociante(texto: string | null | undefined): {
+  empresa: Cliente["empresa"];
+  representante: string | null;
+} {
   const original = String(texto ?? "").trim();
-  if (!original) return { empresa: null, representante: null, vendedor: null };
+  if (!original) return { empresa: null, representante: null };
   const t = original
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -114,10 +118,22 @@ export function separarNegociante(
   let empresa: Cliente["empresa"] = null;
   if (/forma\s*pack/.test(t)) empresa = "Formapack";
   else if (/cubo/.test(t)) empresa = "Cubo In Box";
-  const representante = /embalae/.test(t) ? "Embalaê" : null;
-  let vendedor: string | null = entreParenteses ? titulo(entreParenteses) : null;
-  if (!empresa && !representante && !vendedor) vendedor = titulo(original);
-  return { empresa, representante, vendedor };
+  let representante: string | null = entreParenteses ? titulo(entreParenteses) : null;
+  if (!representante && /embalae/.test(t)) representante = "Embalaê";
+  if (!empresa && !representante) representante = titulo(original);
+  return { empresa, representante: representante && nomeCanonicoRepresentante(representante) };
+}
+
+const ALIAS_REPRESENTANTE: Record<string, string> = {
+  sara: "Formapack",
+  plaza: "Rodrigo Plaza",
+  "rodrigo plaza": "Rodrigo Plaza",
+};
+
+/** Nome do representante como está no cadastro (D-028: Sara → Formapack, Plaza → Rodrigo Plaza). */
+export function nomeCanonicoRepresentante(nome: string): string {
+  const n = nome.trim().replace(/\s+/g, " ");
+  return ALIAS_REPRESENTANTE[n.toLowerCase()] ?? n;
 }
 
 export const nomeExibicao = (c: Pick<Cliente, "nome_fantasia" | "razao_social">) =>
