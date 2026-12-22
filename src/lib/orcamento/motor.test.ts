@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   avisos,
+  cabeNaMaquina,
   calcularMarkup,
+  n,
   passadasNaMaquina,
   recalcularFicha,
   recalcularOrcamento,
@@ -10,6 +12,7 @@ import {
   velocidade,
   type CodigoParametro,
   type ContextoPrecos,
+  type Equipamento,
   type Faixa,
   type Ficha,
   type MaterialPreco,
@@ -19,26 +22,22 @@ import {
  * Preços FICTÍCIOS (o repositório é público). Os valores esperados dos casos abaixo
  * foram gerados pelo motor do sistema de orçamentos da gráfica (public/calc.js),
  * com estes mesmos preços: o porte tem que dar exatamente o mesmo resultado.
+ * Desde a D-036 a hora e a velocidade vêm da máquina de cada etapa; as máquinas
+ * fictícias abaixo têm os valores que o sistema antigo usava, então o resultado
+ * continua o mesmo.
  * Em 22/12/2026 o porte também foi conferido, fora do repositório, contra 40
  * orçamentos reais e 2.000 sorteados: nenhuma diferença.
  */
 const PARAMETROS: Record<CodigoParametro, number> = {
-  KBA_HORA: 400,
   KBA_ACERTO: 200,
   KBA_CHAPA: 100,
-  KBA_CORES_PASSADA: 4,
-  BIC_HORA: 300,
   BIC_ACERTO: 150,
   BIC_CHAPA: 90,
-  BIC_CORES_PASSADA: 2,
   BIC_VIDA_CHAPA: 30000,
   TINTA_RENDIMENTO: 450,
   CONTATO: 2,
-  CV_HORA: 100,
   CV_ACERTO: 120,
-  REL_HORA: 60,
   REL_ACERTO: 110,
-  HOT_HORA: 90,
   HOT_ACERTO: 130,
   HOT_MP_NACIONAL: 3,
   HOT_MP_IMPORTADA: 6,
@@ -50,61 +49,79 @@ const PARAMETROS: Record<CodigoParametro, number> = {
   DOBRAGEM: 0.025,
   CARRETO: 250,
 };
+/** Máquinas fictícias; custo-hora igual ao que o sistema antigo usava nos casos abaixo. */
+const maq = (
+  id: string,
+  setor_slug: string,
+  custo_hora: number,
+  extra: Partial<Equipamento> = {},
+): Equipamento => ({
+  id,
+  nome: id,
+  setor_slug,
+  custo_hora,
+  produtividade_hora: null,
+  cores_por_passada: null,
+  comp_min_mm: null,
+  comp_max_mm: null,
+  larg_min_mm: null,
+  larg_max_mm: null,
+  ativo: true,
+  ...extra,
+});
+const EQUIPAMENTOS: Equipamento[] = [
+  maq("KBA", "impressao-offset", 400, { cores_por_passada: 4, produtividade_hora: 13000 }),
+  maq("BIC", "impressao-offset", 300, { cores_por_passada: 2 }),
+  maq("CV", "corte-vinco", 100, { comp_max_mm: 1050, larg_max_mm: 750 }),
+  maq("CV2", "corte-vinco", 63, { produtividade_hora: 3200 }),
+  maq("REL", "corte-vinco", 60),
+  maq("HOT", "hotstamping", 90),
+  maq("COL", "colagem-automatica", 87),
+];
 const faixa = (
-  maquina: Faixa["maquina"],
+  equipamento_id: string,
   etapa: Faixa["etapa"],
   lista: [number | null, number][],
 ): Faixa[] =>
-  lista.map(([ate_folhas, folhas_hora]) => ({ maquina, etapa, ate_folhas, folhas_hora }));
+  lista.map(([ate_folhas, folhas_hora]) => ({ equipamento_id, etapa, ate_folhas, folhas_hora }));
 const FAIXAS: Faixa[] = [
-  ...faixa("kba", "impressao", [[null, 10000]]),
-  ...faixa("kba", "hot", [
-    [3000, 1000],
-    [6000, 1200],
-    [10000, 1250],
-    [20000, 1350],
-    [null, 1420],
-  ]),
-  ...faixa("kba", "corte_vinco", [
-    [3000, 800],
-    [6000, 900],
-    [10000, 930],
-    [20000, 1000],
-    [null, 1080],
-  ]),
-  ...faixa("kba", "relevo", [
-    [3000, 750],
-    [6000, 850],
-    [10000, 870],
-    [20000, 930],
-    [null, 1000],
-  ]),
-  ...faixa("bicolor", "impressao", [
+  ...faixa("KBA", "impressao", [[null, 10000]]),
+  ...faixa("BIC", "impressao", [
     [5000, 6000],
     [10000, 7000],
     [30000, 7500],
     [null, 8000],
   ]),
-  ...faixa("bicolor", "hot", [
+  ...faixa("HOT", "hot", [
     [5000, 1000],
     [10000, 1200],
     [30000, 1250],
     [null, 1420],
   ]),
-  ...faixa("bicolor", "corte_vinco", [
+  ...faixa("CV", "corte_vinco", [
     [5000, 800],
     [10000, 900],
     [30000, 930],
     [null, 1080],
   ]),
-  ...faixa("bicolor", "relevo", [
+  ...faixa("REL", "relevo", [
     [5000, 750],
     [10000, 850],
     [30000, 870],
     [null, 1000],
   ]),
 ];
-const ctx = (troca: Partial<Record<CodigoParametro, number>> = {}): ContextoPrecos => ({
+const PADRAO: Record<string, string> = {
+  impressao: "KBA",
+  corte_vinco: "CV",
+  relevo: "REL",
+  hot: "HOT",
+  colagem: "COL",
+};
+const ctx = (
+  troca: Partial<Record<CodigoParametro, number>> = {},
+  equipamentos = EQUIPAMENTOS,
+): ContextoPrecos => ({
   parametro: (c) => troca[c] ?? PARAMETROS[c],
   material: (tipo, codigo) =>
     (<Record<string, MaterialPreco>>{
@@ -116,6 +133,9 @@ const ctx = (troca: Partial<Record<CodigoParametro, number>> = {}): ContextoPrec
     })[`${tipo}:${codigo}`],
   papelKg: (f) => (f.SUBSTRATO_ID === "PAP" ? 10 : 0),
   faixas: FAIXAS,
+  equipamento: (id) => equipamentos.find((e) => e.id === id),
+  equipamentos,
+  maquinaPadrao: (etapa) => PADRAO[etapa],
 });
 
 const CARTUCHO: Ficha = {
@@ -250,8 +270,7 @@ describe("motor do orçamento: mesmo resultado do sistema da gráfica", () => {
     }
   });
 });
-
-describe("máquinas e velocidades (editáveis em Cadastros › Orçamentos)", () => {
+describe("máquinas de cada etapa (D-036)", () => {
   it("KBA: 4 cores por passada; bicolor: 2", () => {
     expect([1, 2, 3, 4, 5, 8, 9].map((c) => passadasNaMaquina(c, 4))).toEqual([
       1, 1, 1, 1, 2, 2, 3,
@@ -259,21 +278,74 @@ describe("máquinas e velocidades (editáveis em Cadastros › Orçamentos)", ()
     expect([1, 2, 3, 4, 5, 6].map((c) => passadasNaMaquina(c, 2))).toEqual([1, 1, 2, 2, 3, 3]);
   });
 
-  it("velocidade pela faixa de folhas; acima da última faixa usa a faixa aberta", () => {
-    expect(velocidade(ctx(), "kba", "impressao", 500)).toBe(10000);
-    expect(velocidade(ctx(), "kba", "impressao", 900000)).toBe(10000);
-    expect(velocidade(ctx(), "bicolor", "impressao", 5000)).toBe(6000);
-    expect(velocidade(ctx(), "bicolor", "impressao", 5001)).toBe(7000);
-    expect(velocidade(ctx(), "bicolor", "impressao", 40000)).toBe(8000);
+  it("velocidade pela faixa da máquina; sem faixa, a produtividade do cadastro", () => {
+    expect(velocidade(ctx(), "KBA", "impressao", 500)).toBe(10000);
+    expect(velocidade(ctx(), "KBA", "impressao", 900000)).toBe(10000);
+    expect(velocidade(ctx(), "BIC", "impressao", 5000)).toBe(6000);
+    expect(velocidade(ctx(), "BIC", "impressao", 5001)).toBe(7000);
+    expect(velocidade(ctx(), "BIC", "impressao", 40000)).toBe(8000);
+    expect(velocidade(ctx(), "CV2", "corte_vinco", 40000)).toBe(3200);
   });
 
-  it("trocar a hora da KBA no cadastro muda a impressão", () => {
+  it("o custo-hora vem da máquina do cadastro", () => {
     const f: Ficha = { MB: 1, A05: 4, LAMI: 1, A04: 20000, A07: 1, A07A: 1, A06: 0 };
-    const a = recalcularFicha(copia(f), ctx({ KBA_HORA: 301 }), null);
+    const com = (hora: number) =>
+      recalcularFicha(
+        copia(f),
+        ctx(
+          {},
+          EQUIPAMENTOS.map((e) => (e.id === "KBA" ? { ...e, custo_hora: hora } : e)),
+        ),
+        null,
+      );
     // 20.000 folhas a 10.000 fl/h = 2 horas + 1 acerto
-    expect(a.A20).toBeCloseTo(301 * 2 + PARAMETROS.KBA_ACERTO, 2);
-    const b = recalcularFicha(copia(f), ctx({ KBA_HORA: 500 }), null);
-    expect(b.A20).toBeCloseTo(500 * 2 + PARAMETROS.KBA_ACERTO, 2);
+    expect(com(301).A20).toBeCloseTo(301 * 2 + PARAMETROS.KBA_ACERTO, 2);
+    expect(com(500).A20).toBeCloseTo(500 * 2 + PARAMETROS.KBA_ACERTO, 2);
+  });
+
+  it("trocar a máquina puxa velocidade e hora da nova máquina", () => {
+    const o = recalcularFicha(copia(CARTUCHO), ctx(), null);
+    expect(o.MAQ_CV).toBe("CV");
+    recalcularFicha(Object.assign(o, { MAQ_CV: "CV2" }), ctx(), ["MAQ_CV"]);
+    expect(o.VEL_CV).toBe(3200);
+    expect(o.HORA_CV).toBe(63);
+    expect(o.A37A).toBeCloseTo((63 * 2625) / 3200 + PARAMETROS.CV_ACERTO, 2);
+  });
+
+  it("escolher a bicolor troca o tipo da impressão (2 cores por passada, chapa da bicolor)", () => {
+    const o = recalcularFicha(copia(CARTUCHO), ctx(), null);
+    recalcularFicha(Object.assign(o, { MAQ_IMP: "BIC" }), ctx(), ["MAQ_IMP"]);
+    expect(o.MB).toBe(2);
+    expect(o.CHAPA_IMP).toBe(PARAMETROS.BIC_CHAPA);
+    expect(o.ACE_IMP).toBe(PARAMETROS.BIC_ACERTO);
+    // 4 cores ÷ 2 por passada = 2 passadas; 2.625 folhas a 6.000 fl/h
+    expect(o.A20).toBeCloseTo(300 * (2625 / 6000) * 2 + 150 * 2, 2);
+  });
+
+  it("valor editado no orçamento fica, mesmo ao recalcular tudo e mudar a quantidade", () => {
+    const o = recalcularFicha(copia(CARTUCHO), ctx(), null);
+    Object.assign(o, { VEL_IMP: 5000, VEL_IMP_M: 1, HORA_IMP: 250, HORA_IMP_M: 1 });
+    recalcularFicha(o, ctx(), ["VEL_IMP", "HORA_IMP"]);
+    recalcularFicha(Object.assign(o, { A04: 30000 }), ctx(), ["A04"]);
+    recalcularFicha(o, ctx(), null);
+    expect(o.VEL_IMP).toBe(5000);
+    expect(o.HORA_IMP).toBe(250);
+    expect(o.A20).toBeCloseTo(250 * (n(o.A08) / 5000) + PARAMETROS.KBA_ACERTO, 2);
+  });
+
+  it("sem edição, a velocidade acompanha a faixa quando a quantidade muda", () => {
+    const o = recalcularFicha(copia(CARTUCHO), ctx(), null);
+    expect(o.VEL_CV).toBe(800);
+    // 120.000 × 1,05 ÷ 4 = 31.500 folhas: faixa aberta
+    recalcularFicha(Object.assign(o, { A04: 120000 }), ctx(), ["A04"]);
+    expect(o.VEL_CV).toBe(1080);
+  });
+
+  it("avisa quando a folha impressa não cabe na máquina", () => {
+    const o = recalcularFicha({ ...copia(CARTUCHO), FC1: 110, FC2: 80 }, ctx(), null);
+    expect(avisos(o, ctx()).join(" ")).toMatch(/não cabe na CV/);
+    expect(cabeNaMaquina({ FC1: 48, FC2: 66 }, EQUIPAMENTOS[2]!)).toBe(true);
+    expect(cabeNaMaquina({ FC1: 70, FC2: 100 }, EQUIPAMENTOS[2]!)).toBe(true); // girando a folha
   });
 });
 

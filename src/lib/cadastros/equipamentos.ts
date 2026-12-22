@@ -19,6 +19,29 @@ export interface Equipamento {
   tempo_acerto_min: number;
   ativo: boolean;
   observacoes: string | null;
+  /** O que a produtividade conta (D-036). */
+  unidade_produtividade?: UnidadeProducao;
+  /** Impressoras offset: cores por passada (KBA 4, bicolor 2). */
+  cores_por_passada?: number | null;
+  perda_producao?: number | null;
+  perda_producao_unidade?: UnidadePerda | null;
+  perda_acerto?: number | null;
+  perda_acerto_unidade?: UnidadePerda | null;
+}
+
+export type UnidadeProducao = "folhas" | "cartuchos";
+export type UnidadePerda = "pct" | "folhas" | "cartuchos";
+export const UNIDADES_PERDA: { id: UnidadePerda; rotulo: string }[] = [
+  { id: "pct", rotulo: "%" },
+  { id: "folhas", rotulo: "folhas" },
+  { id: "cartuchos", rotulo: "cartuchos" },
+];
+
+/** "1,5%", "200 cartuchos" ou "-". */
+export function formatPerda(valor: number | null | undefined, unidade?: UnidadePerda | null) {
+  if (valor == null || !unidade) return "-";
+  const v = Number(valor).toLocaleString("pt-BR", { maximumFractionDigits: 3 });
+  return unidade === "pct" ? `${v}%` : `${v} ${unidade}`;
 }
 
 export type EquipamentoDraft = Partial<Omit<Equipamento, "id">> & { id?: string };
@@ -33,6 +56,9 @@ export const CAMPOS_NUMERICOS = [
   "alt_max_mm",
   "custo_hora",
   "tempo_acerto_min",
+  "cores_por_passada",
+  "perda_producao",
+  "perda_acerto",
 ] as const;
 export type CampoNumerico = (typeof CAMPOS_NUMERICOS)[number];
 

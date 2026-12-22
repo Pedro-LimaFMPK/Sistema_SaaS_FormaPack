@@ -18,8 +18,9 @@ Novo sistema de orçamentos do Comercial, em vigor a partir de 22/12/2026. O cá
 
 ## Tabelas
 
-- **`orcamento_parametros`**: preços de mão de obra, máquinas e constantes, um por código (`KBA_HORA`, `COLAGEM_AUTOMATICA`…). A coluna `codigo_legado` guarda o código do sistema antigo (`*02`, `*08A`…).
-- **`orcamento_faixas`**: folhas por hora de cada máquina (KBA, bicolor) em cada etapa (impressão, corte e vinco, relevo, hot stamping). Cada faixa vale "até N folhas impressas"; a última não tem limite. A KBA imprime a 10.000 fl/h em qualquer tiragem.
+- **`equipamentos`** (o cadastro de máquinas, D-036): produtividade por hora (folhas ou cartuchos), custo-hora só da máquina, tempo de acerto, medidas mínima e máxima, cores por passada (impressoras) e perdas na produção e no acerto (em %, folhas ou cartuchos). O orçamento usa a velocidade, o custo-hora, as cores por passada e as medidas.
+- **`orcamento_parametros`**: acertos, chapas, serviços e constantes, um por código (`KBA_ACERTO`, `COLAGEM_AUTOMATICA`…). A coluna `codigo_legado` guarda o código do sistema antigo (`*16`, `*08A`…). Os custos-hora saíram daqui e são da máquina.
+- **`orcamento_faixas`**: folhas por hora de uma máquina (`equipamento_id`) numa etapa (impressão, corte e vinco, relevo, hot stamping). Cada faixa vale "até N folhas impressas"; a última não tem limite. Máquina sem faixa usa a produtividade do cadastro. A KBA imprime a 10.000 fl/h em qualquer tiragem.
 - **`orcamento_materiais`**: os materiais, cada um com a sua unidade de preço.
   - Tintas: R$/kg.
   - Vernizes: R$/m², com mínimo por folha.
@@ -27,7 +28,7 @@ Novo sistema de orçamentos do Comercial, em vigor a partir de 22/12/2026. O cá
   - Embalagens: R$/unidade.
 
   No sistema antigo o verniz era guardado em "R$ por mil folhas de 1 m²". Na carga, o valor foi dividido por 1.000; a conta dá o mesmo resultado.
-- **`orcamento_configuracao`** (uma linha só): o mark-up padrão, guardado em JSON. Tem:
+- **`orcamento_configuracao`** (uma linha só): `maquinas_padrao` (máquina sugerida de cada etapa) e o mark-up padrão, guardado em JSON. O mark-up tem:
   - `encargos`: lista de `{nome, pct}`;
   - `lucro_pct`;
   - `desp_fin_30dd_pct`;
@@ -63,11 +64,11 @@ Os campos da ficha usam os nomes do arquivo antigo (FICHAORC.DBF), para manter a
 | FC1 × FC2 | formato da folha impressa (cm) |
 | A13 | papel = m² da folha × gramatura × A09 × R$/kg do substrato |
 | A19 | copiagem (chapas) |
-| A20 | impressão: (hora × A08 ÷ fl/h + acerto) × passadas; passadas = ⌈cores ÷ cores por passada⌉ (KBA 4, bicolor 2) |
+| A20 | impressão: (custo-hora da máquina × A08 ÷ velocidade + acerto) × passadas; passadas = ⌈cores ÷ cores por passada⌉ (KBA 4, bicolor 2) |
 | A22…A32B | tintas: m² da folha × A09 ÷ rendimento × cobertura × R$/kg |
 | A33 / A34 | plástico (m² da folha impressa × A08 × R$/m²) e verniz (R$/m² por folha, com mínimo, × A08) |
 | A35, A40A, A41A, A42A | guilhotina, colagem, dobragem e empacotamento, por unidade com quebra |
-| A37A / A38A / A47 | corte e vinco, relevo e hot stamping: hora × A08 ÷ fl/h da faixa + acerto |
+| A37A / A38A / A47 | corte e vinco, relevo e hot stamping: custo-hora da máquina × A08 ÷ velocidade + acerto (no hot, × vezes na máquina) |
 | A36, A39, A44 | faca, clichê e clichê do hot (valores digitados) |
 | A43 | carreto (uma vez por orçamento) |
 | GOFR1 | gofragem: A08 × R$ por mil folhas ÷ 1.000 |
@@ -97,6 +98,24 @@ Os campos da ficha usam os nomes do arquivo antigo (FICHAORC.DBF), para manter a
 - **Acabamentos:** a laminação sugere um plástico e o verniz sugere um verniz. Hot stamping, relevo e gofragem já vêm marcados. Cartucho já vem com corte e vinco e colagem automática.
 - Tudo pode ser mudado na tela.
 
+## Máquinas (D-036)
+
+Cada componente tem o bloco **Máquinas e acertos**, com uma linha por etapa que está no componente:
+
+| Etapa | Aparece quando | Máquinas (setor) | Ferramenta |
+|---|---|---|---|
+| Impressão | há cores | Impressão Offset | chapa (R$ cada) |
+| Corte e vinco | corte e vinco = Sim | Corte e Vinco | faca |
+| Relevo | relevo = Sim | Corte e Vinco, Hotstamping | clichê |
+| Hot stamping | hot stamping = Sim | Hotstamping | clichê |
+| Colagem | colagem automática | Colagem Automática | (só informa; a colagem é por cartucho) |
+
+- A máquina vem da sugerida em Cadastros › Orçamentos › Máquinas. Na impressão, um orçamento antigo marcado como bicolor abre na bicolor.
+- Ao escolher a máquina, vêm dela a velocidade (pela faixa da tiragem ou a produtividade), o custo-hora e, na impressão, as cores por passada. Acerto e chapa vêm de Acertos, chapas e serviços (KBA ou bicolor, pelas cores por passada da máquina).
+- Qualquer um desses valores pode ser mudado só no orçamento. O campo mudado fica destacado e guardado na ficha (`VEL_IMP` com `VEL_IMP_M = 1`, por exemplo). Mudar a quantidade, recalcular ou trocar o cadastro não mexe nele. "Usar valores do cadastro" volta tudo ao cadastro.
+- Contas: impressão = custo-hora × folhas ÷ velocidade × passadas + acerto × passadas; corte e vinco e relevo = custo-hora × folhas ÷ velocidade + acerto; hot = custo-hora × folhas ÷ velocidade × vezes + acerto.
+- Avisos: máquina sem custo-hora ou sem velocidade, e folha impressa (FC1 × FC2) fora das medidas da máquina (nos dois sentidos).
+
 ## PDF
 
 O botão **Gerar PDF** da tela do orçamento tem duas opções, geradas no navegador com jsPDF (`src/lib/orcamento/pdf.ts`, textos em `documento.ts`):
@@ -110,7 +129,6 @@ Os impostos citados na proposta são os encargos do mark-up com percentual, meno
 Registradas na D-035:
 - permissão para mudar o mark-up de um orçamento;
 - levar o preço aprovado ao pedido;
-- ligar cada etapa ao seu equipamento em `equipamentos`;
 - importar os orçamentos antigos como histórico;
 - confirmar o valor da colagem manual e os percentuais de impostos.
 

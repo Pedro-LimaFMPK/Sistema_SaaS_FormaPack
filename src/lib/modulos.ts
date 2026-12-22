@@ -425,7 +425,7 @@ export const MODULOS: Modulo[] = [
         slug: "orcamentos",
         nome: "Orçamentos",
         descricao:
-          "Preços e parâmetros do cálculo do orçamento: mão de obra, velocidade das máquinas, tintas, vernizes, plásticos, mark-up e impostos (D-035).",
+          "Preços do cálculo do orçamento: máquinas (velocidade e custo-hora), acertos, tintas, vernizes, plásticos, mark-up e impostos (D-035, D-036).",
         origem: "novo",
       },
       {

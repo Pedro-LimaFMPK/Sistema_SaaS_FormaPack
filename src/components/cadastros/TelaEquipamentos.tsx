@@ -13,10 +13,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { useRecarregar, useTabela } from "@/lib/cadastros/dados";
 import {
   formatLimitesEquipamento,
+  formatPerda,
+  UNIDADES_PERDA,
   validateEquipamento,
   type CampoNumerico,
   type Equipamento,
   type EquipamentoDraft,
+  type UnidadePerda,
+  type UnidadeProducao,
 } from "@/lib/cadastros/equipamentos";
 import { exigirBanco, mensagemErro, numeroOuNulo, textoErro } from "@/lib/gravacao";
 
@@ -81,6 +85,15 @@ export function TelaEquipamentos() {
       alt_max_mm: editando.alt_max_mm ?? null,
       custo_hora: editando.custo_hora ?? 0,
       tempo_acerto_min: editando.tempo_acerto_min ?? 0,
+      unidade_produtividade: editando.unidade_produtividade ?? "folhas",
+      cores_por_passada:
+        editando.setor_slug === "impressao-offset" ? (editando.cores_por_passada ?? null) : null,
+      perda_producao: editando.perda_producao ?? null,
+      perda_producao_unidade:
+        editando.perda_producao == null ? null : (editando.perda_producao_unidade ?? "pct"),
+      perda_acerto: editando.perda_acerto ?? null,
+      perda_acerto_unidade:
+        editando.perda_acerto == null ? null : (editando.perda_acerto_unidade ?? "pct"),
       ativo: editando.ativo ?? true,
       observacoes: editando.observacoes?.trim() || null,
     };
@@ -124,7 +137,7 @@ export function TelaEquipamentos() {
       valor: (e) =>
         e.produtividade_hora == null
           ? null
-          : `${e.produtividade_hora.toLocaleString("pt-BR")} un/h`,
+          : `${e.produtividade_hora.toLocaleString("pt-BR")} ${e.unidade_produtividade === "cartuchos" ? "cartuchos" : "folhas"}/h`,
     },
     {
       chave: "limites",
@@ -144,6 +157,16 @@ export function TelaEquipamentos() {
       titulo: "Acerto",
       numero: true,
       valor: (e) => `${Number(e.tempo_acerto_min).toLocaleString("pt-BR")} min`,
+    },
+    {
+      chave: "perdas",
+      titulo: "Perdas (produção / acerto)",
+      valor: (e) => (
+        <span className="texto-small text-muted-foreground">
+          {formatPerda(e.perda_producao, e.perda_producao_unidade)} /{" "}
+          {formatPerda(e.perda_acerto, e.perda_acerto_unidade)}
+        </span>
+      ),
     },
     {
       chave: "ativo",
@@ -252,16 +275,36 @@ export function TelaEquipamentos() {
                   onChange={(e) => setEditando({ ...editando, fabricante: e.target.value })}
                 />
               </Field>
-              <Field id="eq-prod" rotulo="Produtividade (un/hora)">
-                <Input
-                  type="number"
-                  min="0"
-                  step="any"
-                  value={editando.produtividade_hora ?? ""}
-                  onChange={(e) => setNumero("produtividade_hora", e.target.value)}
-                />
+              <Field id="eq-prod" rotulo="Produtividade por hora">
+                <div className="flex gap-2">
+                  <Input
+                    type="number"
+                    min="0"
+                    step="any"
+                    value={editando.produtividade_hora ?? ""}
+                    onChange={(e) => setNumero("produtividade_hora", e.target.value)}
+                  />
+                  <SelectNativo
+                    aria-label="O que a produtividade conta"
+                    className="w-36 shrink-0"
+                    value={editando.unidade_produtividade ?? "folhas"}
+                    onChange={(e) =>
+                      setEditando({
+                        ...editando,
+                        unidade_produtividade: e.target.value as UnidadeProducao,
+                      })
+                    }
+                  >
+                    <option value="folhas">folhas</option>
+                    <option value="cartuchos">cartuchos</option>
+                  </SelectNativo>
+                </div>
               </Field>
-              <Field id="eq-custo" rotulo="Custo por hora (R$)">
+              <Field
+                id="eq-custo"
+                rotulo="Custo por hora da máquina (R$)"
+                ajuda="Só a máquina, sem o operador. É o valor que o orçamento usa."
+              >
                 <Input
                   type="number"
                   min="0"
@@ -279,7 +322,43 @@ export function TelaEquipamentos() {
                   onChange={(e) => setNumero("tempo_acerto_min", e.target.value)}
                 />
               </Field>
+              {editando.setor_slug === "impressao-offset" ? (
+                <Field
+                  id="eq-cores"
+                  rotulo="Cores por passada"
+                  ajuda="Quantas cores a impressora põe numa passada (KBA 4, bicolor 2)."
+                >
+                  <Input
+                    type="number"
+                    min="1"
+                    step="1"
+                    value={editando.cores_por_passada ?? ""}
+                    onChange={(e) => setNumero("cores_por_passada", e.target.value)}
+                  />
+                </Field>
+              ) : null}
             </div>
+            <section className="flex flex-col gap-3">
+              <h3 className="texto-h3">Perdas</h3>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Perda
+                  id="eq-perda-prod"
+                  rotulo="Durante a produção"
+                  valor={editando.perda_producao}
+                  unidade={editando.perda_producao_unidade}
+                  aoMudarValor={(v) => setNumero("perda_producao", v)}
+                  aoMudarUnidade={(u) => setEditando({ ...editando, perda_producao_unidade: u })}
+                />
+                <Perda
+                  id="eq-perda-acerto"
+                  rotulo="No acerto (perda inicial)"
+                  valor={editando.perda_acerto}
+                  unidade={editando.perda_acerto_unidade}
+                  aoMudarValor={(v) => setNumero("perda_acerto", v)}
+                  aoMudarUnidade={(u) => setEditando({ ...editando, perda_acerto_unidade: u })}
+                />
+              </div>
+            </section>
             <section className="flex flex-col gap-3">
               <h3 className="texto-h3">Limites de medida (mm)</h3>
               <div className="grid gap-3 sm:grid-cols-3">
@@ -364,5 +443,47 @@ function Dimensao({
         </Field>
       </div>
     </fieldset>
+  );
+}
+
+function Perda({
+  id,
+  rotulo,
+  valor,
+  unidade,
+  aoMudarValor,
+  aoMudarUnidade,
+}: {
+  id: string;
+  rotulo: string;
+  valor: number | null | undefined;
+  unidade: UnidadePerda | null | undefined;
+  aoMudarValor: (v: string) => void;
+  aoMudarUnidade: (u: UnidadePerda) => void;
+}) {
+  return (
+    <Field id={id} rotulo={rotulo}>
+      <div className="flex gap-2">
+        <Input
+          type="number"
+          min="0"
+          step="any"
+          value={valor ?? ""}
+          onChange={(e) => aoMudarValor(e.target.value)}
+        />
+        <SelectNativo
+          aria-label={`Unidade da perda ${rotulo.toLowerCase()}`}
+          className="w-36 shrink-0"
+          value={unidade ?? "pct"}
+          onChange={(e) => aoMudarUnidade(e.target.value as UnidadePerda)}
+        >
+          {UNIDADES_PERDA.map((u) => (
+            <option key={u.id} value={u.id}>
+              {u.rotulo}
+            </option>
+          ))}
+        </SelectNativo>
+      </div>
+    </Field>
   );
 }

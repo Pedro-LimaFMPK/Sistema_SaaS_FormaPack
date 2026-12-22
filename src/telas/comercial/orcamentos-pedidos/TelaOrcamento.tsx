@@ -33,7 +33,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { textoErro } from "@/lib/gravacao";
 import {
   avisos as avisosDe,
+  cabeNaMaquina,
   calcularMarkup,
+  ETAPAS_MAQUINA,
+  manual,
   ITENS_CUSTO,
   n,
   recalcularOrcamento,
@@ -297,6 +300,7 @@ function Editor({
           tabelaQtd,
           numero,
           materiais: precos.materiais,
+          equipamentos: precos.equipamentos,
           avisos,
         },
         tipo,
@@ -785,17 +789,8 @@ function EditorComponente({
             Aproveitamento na ficha técnica: {String(f.APROVEITAMENTO)}
           </p>
         ) : null}
-        <CardTitulo>Quantidades e máquina</CardTitulo>
+        <CardTitulo>Quantidades</CardTitulo>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Field id={id("MB")} rotulo="Máquina">
-            <SelectNativo
-              value={String(n(f.MB) || 1)}
-              onChange={(ev) => aoMudar({ MB: Number(ev.target.value) })}
-            >
-              <option value="1">KBA Rapida 105 (4 cores + verniz)</option>
-              <option value="2">Bicolor</option>
-            </SelectNativo>
-          </Field>
           {num("A05", "Cores", { inteiro: true, ajuda: "Frente + verso (4x4 = 8)." })}
           {num("A06", "Quebra (%)")}
           {num("LAMI", "Lâmina", { inteiro: true })}
@@ -806,6 +801,8 @@ function EditorComponente({
           {par("FC1", "FC2", "Formato da folha impressa (cm)")}
         </div>
       </Card>
+
+      <MaquinasDoComponente comp={comp} precos={precos} aoMudar={aoMudar} />
 
       <Card className="gap-4">
         <CardTitulo>Papel</CardTitulo>
@@ -843,8 +840,6 @@ function EditorComponente({
           {num("A17A", "Contato (qtd.)", { inteiro: true })}
           {par("A17B", "A17C", "Formato do contato (cm)")}
           {calc("A17", "Contato (R$)")}
-          {calc("A19", "Copiagem (R$)")}
-          {calc("A20", "Impressão (R$)")}
           {calc("A35", "Corte guilhotina (R$)")}
         </div>
       </Card>
@@ -943,14 +938,8 @@ function EditorComponente({
           </Field>
           {calc("A40A", "Colagem (R$)")}
           {simNao("X37", "Corte e vinco")}
-          {calc("A37A", "Corte e vinco (R$)")}
-          {num("A36", "Faca de corte e vinco (R$)", {
-            ajuda: f.FACA_EXISTENTE ? "A ficha técnica diz que a faca já existe." : undefined,
-          })}
-          {calc("A43", "Carreto (R$)")}
           {simNao("X38", "Relevo")}
-          {calc("A38A", "Relevo (R$)")}
-          {num("A39", "Clichê (R$)")}
+          {calc("A43", "Carreto (R$)")}
           {simNao("X41", "Dobragem")}
           {calc("A41A", "Dobragem (R$)")}
           {simNao("GOFR", "Gofragem")}
@@ -994,7 +983,6 @@ function EditorComponente({
               </SelectNativo>
             </Field>
             {num("VEZ", "Vezes na máquina", { inteiro: true })}
-            {num("A44", "Clichê do hot (R$)")}
             <Field id={id("DESCH")} rotulo="Cor">
               <Input
                 value={String(f.DESCH ?? "")}
@@ -1006,7 +994,6 @@ function EditorComponente({
             {par("H3A", "H3B", "Área 3 (cm)", 2)}
             {par("H4A", "H4B", "Área 4 (cm)", 2)}
             {calc("A46A", "Fita (R$)")}
-            {calc("A47", "Mão de obra (R$)")}
           </div>
         ) : null}
       </Card>
@@ -1224,3 +1211,157 @@ function DialogoMarkup({
 }
 
 export type { ContextoPrecos };
+
+// ---------- máquinas de cada etapa (D-036) ----------
+const CUSTO_DA_ETAPA: Record<string, string> = {
+  impressao: "A20",
+  corte_vinco: "A37A",
+  relevo: "A38A",
+  hot: "A47",
+  colagem: "A40A",
+};
+
+/**
+ * Em que máquina roda cada etapa, com velocidade, custo-hora, acerto e ferramenta
+ * (chapa, faca, clichê). Os valores vêm do cadastro e podem ser mudados aqui só
+ * para este orçamento; o que foi mudado fica marcado e não é sobrescrito.
+ */
+function MaquinasDoComponente({
+  comp,
+  precos,
+  aoMudar,
+}: {
+  comp: ComponenteOrcamento;
+  precos: Precos;
+  aoMudar: (campos: Ficha) => void;
+}) {
+  const f = comp.ficha;
+  const id = (c: string) => `f-${comp.id}-${c}`;
+  const etapas = ETAPAS_MAQUINA.filter((e) => e.ativa(f));
+  const editavel = (c: string, rotulo: string, opc: { inteiro?: boolean; ajuda?: string } = {}) => (
+    <Field id={id(c)} rotulo={rotulo} ajuda={opc.ajuda}>
+      <CampoNumero
+        inteiro={opc.inteiro}
+        className={cn(manual(f, c) && "border-destaque")}
+        valor={f[c] ?? 0}
+        aoMudar={(v) => aoMudar({ [c]: v, [`${c}_M`]: 1 })}
+      />
+    </Field>
+  );
+  return (
+    <Card className="gap-4">
+      <div className="flex flex-col gap-1">
+        <CardTitulo>Máquinas e acertos</CardTitulo>
+        <CardDescricao>
+          Os valores vêm de Cadastros › Equipamentos e Cadastros › Orçamentos. Mudar aqui vale só
+          para este orçamento; o campo mudado fica destacado.
+        </CardDescricao>
+      </div>
+      {etapas.length === 0 ? (
+        <p className="texto-small text-muted-foreground">
+          Informe as cores ou marque corte e vinco, relevo, hot stamping ou colagem automática para
+          escolher as máquinas.
+        </p>
+      ) : null}
+      {etapas.map((e) => {
+        const cMaq = `MAQ_${e.sufixo}`;
+        const atual = String(f[cMaq] ?? "");
+        const lista = precos.equipamentos.filter(
+          (q) => e.setores.includes(q.setor_slug) && (q.ativo || q.id === atual),
+        );
+        const q = precos.equipamentos.find((x) => x.id === atual);
+        const naoCabe = !e.informativa && q && !cabeNaMaquina(f, q);
+        const campos = [`VEL_${e.sufixo}`, `HORA_${e.sufixo}`, `ACE_${e.sufixo}`, "CHAPA_IMP"];
+        const mexido = campos.some(
+          (c) => (c !== "CHAPA_IMP" || e.etapa === "impressao") && manual(f, c),
+        );
+        const unidade = q?.unidade_produtividade === "cartuchos" ? "cartuchos/h" : "folhas/h";
+        return (
+          <div key={e.etapa} className="flex flex-col gap-3 border-t border-border pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="texto-body peso-titulo">{e.nome}</span>
+              <span className="flex items-center gap-2">
+                {mexido ? (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    title="Volta velocidade, custo-hora, acerto e chapa aos valores do cadastro"
+                    onClick={() =>
+                      aoMudar({
+                        [cMaq]: atual,
+                        ...Object.fromEntries(campos.map((c) => [`${c}_M`, 0])),
+                      })
+                    }
+                  >
+                    <RefreshCw aria-hidden />
+                    Usar valores do cadastro
+                  </Button>
+                ) : null}
+                <span className="texto-small text-muted-foreground tabular-nums">
+                  {e.informativa ? "Cobrada por cartucho: " : "Custo: "}R${" "}
+                  {fmt(f[CUSTO_DA_ETAPA[e.etapa]!])}
+                </span>
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-4 2xl:grid-cols-4">
+              <Field
+                id={id(cMaq)}
+                rotulo="Máquina"
+                className="col-span-full"
+                ajuda={naoCabe ? "A folha impressa não cabe nas medidas desta máquina." : undefined}
+              >
+                <SelectNativo
+                  value={atual}
+                  className={cn(naoCabe && "border-destaque")}
+                  onChange={(ev) => aoMudar({ [cMaq]: ev.target.value })}
+                >
+                  {atual ? null : <option value="">Escolha a máquina</option>}
+                  {lista.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.nome}
+                      {!e.informativa && !cabeNaMaquina(f, m) ? " (folha não cabe)" : ""}
+                    </option>
+                  ))}
+                </SelectNativo>
+              </Field>
+              {e.informativa ? (
+                <p className="col-span-full texto-small text-muted-foreground">
+                  A colagem continua cobrada por cartucho, pelo valor de Cadastros › Orçamentos.
+                </p>
+              ) : (
+                <>
+                  {editavel(`VEL_${e.sufixo}`, `Velocidade (${unidade})`, { inteiro: true })}
+                  {editavel(`HORA_${e.sufixo}`, "Custo-hora (R$)")}
+                  {editavel(
+                    `ACE_${e.sufixo}`,
+                    e.etapa === "impressao" ? "Acerto por passada (R$)" : "Acerto (R$)",
+                  )}
+                  {e.etapa === "impressao" ? (
+                    editavel("CHAPA_IMP", "Chapa (R$ cada)", {
+                      ajuda: `Copiagem: R$ ${fmt(f.A19)}`,
+                    })
+                  ) : e.ferramenta ? (
+                    <Field
+                      id={id(e.ferramenta.campo)}
+                      rotulo={e.ferramenta.rotulo}
+                      ajuda={
+                        e.etapa === "corte_vinco" && f.FACA_EXISTENTE
+                          ? "A ficha técnica diz que a faca já existe."
+                          : undefined
+                      }
+                    >
+                      <CampoNumero
+                        valor={f[e.ferramenta.campo] ?? 0}
+                        aoMudar={(v) => aoMudar({ [e.ferramenta!.campo]: v })}
+                      />
+                    </Field>
+                  ) : null}
+                </>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </Card>
+  );
+}

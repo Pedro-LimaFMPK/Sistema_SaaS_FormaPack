@@ -2,7 +2,16 @@
  * Conteúdo do PDF do orçamento (D-035): textos e números, sem desenho.
  * O desenho fica em pdf.ts; aqui fica só o que dá para testar.
  */
-import { n, ROTULOS, TINTAS, type Ficha, type Markup, type Totais } from "./motor";
+import {
+  ETAPAS_MAQUINA,
+  n,
+  ROTULOS,
+  TINTAS,
+  type Equipamento,
+  type Ficha,
+  type Markup,
+  type Totais,
+} from "./motor";
 import type { MaterialLinha } from "./precos";
 
 export interface Especificacao {
@@ -67,8 +76,11 @@ export function especificacoes(f: Ficha, materiais: MaterialLinha[]): Especifica
   return linhas;
 }
 
-/** Dados de produção que só a equipe vê (folha, aproveitamento, máquina). */
-export function especificacoesInternas(f: Ficha): Especificacao[] {
+/** Dados de produção que só a equipe vê (folha, aproveitamento, máquinas). */
+export function especificacoesInternas(
+  f: Ficha,
+  equipamentos: Equipamento[] = [],
+): Especificacao[] {
   const l: Especificacao[] = [];
   if (n(f.A11A) && n(f.A11B))
     l.push({
@@ -78,10 +90,15 @@ export function especificacoesInternas(f: Ficha): Especificacao[] {
   if (n(f.A07)) l.push({ rotulo: "Unidades por folha impressa", valor: numero(n(f.A07), 0) });
   if (n(f.A08)) l.push({ rotulo: "Folhas impressas", valor: numero(n(f.A08), 0) });
   if (n(f.A09)) l.push({ rotulo: "Folhas inteiras de papel", valor: numero(n(f.A09), 0) });
-  l.push({
-    rotulo: "Máquina",
-    valor: n(f.MB) === 2 ? "Bicolor" : "KBA Rapida 105",
-  });
+  for (const e of ETAPAS_MAQUINA) {
+    if (!e.ativa(f)) continue;
+    const q = equipamentos.find((x) => x.id === texto(f[`MAQ_${e.sufixo}`]));
+    if (!q) continue;
+    const detalhe = e.informativa
+      ? ""
+      : ` (${numero(n(f[`VEL_${e.sufixo}`]), 0)} por hora, ${reais(n(f[`HORA_${e.sufixo}`]))}/h, acerto ${reais(n(f[`ACE_${e.sufixo}`]))})`;
+    l.push({ rotulo: e.nome, valor: `${q.nome}${detalhe}` });
+  }
   return l;
 }
 

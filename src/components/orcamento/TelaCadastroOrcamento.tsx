@@ -10,17 +10,21 @@ import { SeloAtivo } from "@/components/ds/Selo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { exigirBanco, mensagemErro, textoErro } from "@/lib/gravacao";
+import { SelectNativo } from "@/components/ui/select-nativo";
 import {
   calcularMarkup,
+  ETAPAS_MAQUINA,
+  n,
   type Etapa,
-  type Maquina,
   type Markup,
   type TipoMaterial,
 } from "@/lib/orcamento/motor";
 import {
   usePrecos,
   useRecarregarPrecos,
+  type EquipamentoLinha,
   type FaixaLinha,
+  type MaquinasPadrao,
   type MaterialLinha,
   type Parametro,
 } from "@/lib/orcamento/precos";
@@ -32,15 +36,16 @@ import { CampoNumero, fmt } from "./CampoNumero";
  * orçamento, editáveis. Cada alteração fica na auditoria.
  */
 const ABAS = [
-  { id: "parametros", rotulo: "Mão de obra e máquinas" },
-  { id: "velocidades", rotulo: "Velocidades" },
+  { id: "maquinas", rotulo: "Máquinas" },
+  { id: "velocidades", rotulo: "Velocidades por tiragem" },
+  { id: "parametros", rotulo: "Acertos, chapas e serviços" },
   { id: "materiais", rotulo: "Tintas, vernizes e plásticos" },
   { id: "markup", rotulo: "Mark-up e impostos" },
 ] as const;
 type Aba = (typeof ABAS)[number]["id"];
 
 export function TelaCadastroOrcamento() {
-  const [aba, setAba] = useState<Aba>("parametros");
+  const [aba, setAba] = useState<Aba>("maquinas");
   const q = usePrecos();
   return (
     <div className="flex flex-col gap-6">
@@ -64,10 +69,12 @@ export function TelaCadastroOrcamento() {
           titulo="Não foi possível carregar os preços do orçamento."
           texto="Tente de novo em instantes."
         />
+      ) : aba === "maquinas" ? (
+        <Maquinas lista={q.data.equipamentos} padrao={q.data.maquinasPadrao} />
       ) : aba === "parametros" ? (
         <Parametros lista={q.data.parametros} />
       ) : aba === "velocidades" ? (
-        <Velocidades lista={q.data.faixas} />
+        <Velocidades lista={q.data.faixas} equipamentos={q.data.equipamentos} />
       ) : aba === "materiais" ? (
         <Materiais lista={q.data.materiais} />
       ) : (
@@ -77,7 +84,7 @@ export function TelaCadastroOrcamento() {
   );
 }
 
-// ---------- Mão de obra e máquinas ----------
+// ---------- Acertos, chapas e serviços ----------
 function Parametros({ lista }: { lista: Parametro[] }) {
   const recarregar = useRecarregarPrecos();
   const [mudados, setMudados] = useState<Record<string, number>>({});
@@ -188,22 +195,208 @@ function BarraSalvar({
   );
 }
 
-// ---------- Velocidades ----------
-const MAQUINAS: { id: Maquina; nome: string }[] = [
-  { id: "kba", nome: "KBA Rapida 105" },
-  { id: "bicolor", nome: "Bicolor" },
-];
-const ETAPAS: { id: Etapa; nome: string }[] = [
-  { id: "impressao", nome: "Impressão" },
-  { id: "corte_vinco", nome: "Corte e vinco" },
-  { id: "relevo", nome: "Relevo" },
-  { id: "hot", nome: "Hot stamping" },
-];
+// ---------- Máquinas ----------
+/** Setores das máquinas que o orçamento usa. */
+const SETORES_ORCAMENTO = [...new Set(ETAPAS_MAQUINA.flatMap((e) => e.setores))];
+/** Máquinas do orçamento na ordem das etapas (impressão, corte e vinco, hot, colagem). */
+const maquinasDoOrcamento = (lista: EquipamentoLinha[]) =>
+  lista
+    .filter((e) => SETORES_ORCAMENTO.includes(e.setor_slug))
+    .sort(
+      (a, b) =>
+        SETORES_ORCAMENTO.indexOf(a.setor_slug) - SETORES_ORCAMENTO.indexOf(b.setor_slug) ||
+        a.nome.localeCompare(b.nome, "pt-BR"),
+    );
 
-function Velocidades({ lista }: { lista: FaixaLinha[] }) {
+type MudancaMaquina = Partial<
+  Pick<
+    EquipamentoLinha,
+    "produtividade_hora" | "custo_hora" | "cores_por_passada" | "unidade_produtividade"
+  >
+>;
+
+function Maquinas({ lista, padrao }: { lista: EquipamentoLinha[]; padrao: MaquinasPadrao }) {
+  const recarregar = useRecarregarPrecos();
+  const [mudados, setMudados] = useState<Record<string, MudancaMaquina>>({});
+  const [padroes, setPadroes] = useState<MaquinasPadrao>(padrao);
+  const [salvando, setSalvando] = useState(false);
+  const mudouPadrao = JSON.stringify(padroes) !== JSON.stringify(padrao);
+  const qtd = Object.keys(mudados).length + (mudouPadrao ? 1 : 0);
+  const maquinas = maquinasDoOrcamento(lista);
+  const valor = <K extends keyof MudancaMaquina>(e: EquipamentoLinha, k: K) =>
+    (mudados[e.id]?.[k] ?? e[k]) as EquipamentoLinha[K];
+  const mudar = (id: string, campos: MudancaMaquina) =>
+    setMudados((m) => ({ ...m, [id]: { ...m[id], ...campos } }));
+
+  async function salvar() {
+    setSalvando(true);
+    try {
+      const db = exigirBanco();
+      for (const [id, campos] of Object.entries(mudados)) {
+        const { error } = await db.from("equipamentos").update(campos).eq("id", id);
+        if (error) return void toast.error(mensagemErro(error));
+      }
+      if (mudouPadrao) {
+        const { error } = await db
+          .from("orcamento_configuracao")
+          .update({ maquinas_padrao: padroes })
+          .eq("id", 1);
+        if (error) return void toast.error(mensagemErro(error));
+      }
+      toast.success("Máquinas salvas. Os próximos cálculos já usam os novos valores.");
+      setMudados({});
+      await recarregar();
+    } catch (e) {
+      toast.error(textoErro(e));
+    } finally {
+      setSalvando(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <BarraSalvar
+        qtd={qtd}
+        salvando={salvando}
+        aoSalvar={salvar}
+        aoDesfazer={() => {
+          setMudados({});
+          setPadroes(padrao);
+        }}
+      />
+      <Card className="gap-3">
+        <CardTitulo>Máquina sugerida em cada etapa</CardTitulo>
+        <CardDescricao>
+          É a máquina que já vem escolhida num orçamento novo. No orçamento dá para trocar.
+        </CardDescricao>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {ETAPAS_MAQUINA.map((et) => (
+            <Field key={et.etapa} id={`padrao-${et.etapa}`} rotulo={et.nome}>
+              <SelectNativo
+                value={padroes[et.etapa] ?? ""}
+                onChange={(ev) => setPadroes((p) => ({ ...p, [et.etapa]: ev.target.value }))}
+              >
+                <option value="">Nenhuma</option>
+                {lista
+                  .filter((q) => et.setores.includes(q.setor_slug) && q.ativo)
+                  .map((q) => (
+                    <option key={q.id} value={q.id}>
+                      {q.nome}
+                    </option>
+                  ))}
+              </SelectNativo>
+            </Field>
+          ))}
+        </div>
+      </Card>
+      <Card className="gap-3">
+        <CardTitulo>Velocidade e custo-hora</CardTitulo>
+        <CardDescricao>
+          Mesmo cadastro de Cadastros › Equipamentos: mudar aqui muda lá. O custo-hora é só da
+          máquina, sem o operador. Quando a máquina tem faixas na aba Velocidades, o orçamento usa a
+          faixa da tiragem.
+        </CardDescricao>
+        <div className="overflow-x-auto">
+          <table className="w-full texto-small">
+            <thead>
+              <tr className="text-left text-muted-foreground">
+                <th className="py-2 pr-3 font-normal">Máquina</th>
+                <th className="py-2 pr-3 font-normal">Produção por hora</th>
+                <th className="py-2 pr-3 font-normal">Conta</th>
+                <th className="py-2 pr-3 font-normal">Custo-hora (R$)</th>
+                <th className="py-2 font-normal">Cores por passada</th>
+              </tr>
+            </thead>
+            <tbody>
+              {maquinas.map((q) => (
+                <tr key={q.id} className="border-t border-border">
+                  <td className="py-2 pr-3">
+                    <span className="texto-body text-foreground">{q.nome}</span>
+                    {q.ativo ? null : <span className="ml-2 text-muted-foreground">(inativa)</span>}
+                  </td>
+                  <td className="py-2 pr-3">
+                    <CampoNumero
+                      aria-label={`Produção por hora da ${q.nome}`}
+                      inteiro
+                      vazioSeZero
+                      className={cn(
+                        "w-28",
+                        mudados[q.id]?.produtividade_hora !== undefined && "border-destaque",
+                      )}
+                      valor={valor(q, "produtividade_hora") ?? 0}
+                      aoMudar={(v) => mudar(q.id, { produtividade_hora: v || null })}
+                    />
+                  </td>
+                  <td className="py-2 pr-3">
+                    <SelectNativo
+                      aria-label={`O que a ${q.nome} conta`}
+                      className="w-32"
+                      value={valor(q, "unidade_produtividade")}
+                      onChange={(ev) =>
+                        mudar(q.id, {
+                          unidade_produtividade: ev.target
+                            .value as EquipamentoLinha["unidade_produtividade"],
+                        })
+                      }
+                    >
+                      <option value="folhas">folhas</option>
+                      <option value="cartuchos">cartuchos</option>
+                    </SelectNativo>
+                  </td>
+                  <td className="py-2 pr-3">
+                    <CampoNumero
+                      aria-label={`Custo-hora da ${q.nome}`}
+                      className={cn(
+                        "w-28",
+                        mudados[q.id]?.custo_hora !== undefined && "border-destaque",
+                      )}
+                      valor={valor(q, "custo_hora")}
+                      aoMudar={(v) => mudar(q.id, { custo_hora: v })}
+                    />
+                  </td>
+                  <td className="py-2">
+                    {q.setor_slug === "impressao-offset" ? (
+                      <CampoNumero
+                        aria-label={`Cores por passada da ${q.nome}`}
+                        inteiro
+                        vazioSeZero
+                        className="w-20"
+                        valor={valor(q, "cores_por_passada") ?? 0}
+                        aoMudar={(v) => mudar(q.id, { cores_por_passada: v || null })}
+                      />
+                    ) : (
+                      <span className="text-muted-foreground">-</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+// ---------- Velocidades por tiragem ----------
+function Velocidades({
+  lista,
+  equipamentos,
+}: {
+  lista: FaixaLinha[];
+  equipamentos: EquipamentoLinha[];
+}) {
   const recarregar = useRecarregarPrecos();
   const [rascunho, setRascunho] = useState<FaixaLinha[]>(lista);
   const [salvando, setSalvando] = useState(false);
+  const maquinas = maquinasDoOrcamento(equipamentos);
+  const [maqId, setMaqId] = useState<string>(
+    () => lista[0]?.equipamento_id ?? maquinas[0]?.id ?? "",
+  );
+  const maq = maquinas.find((q) => q.id === maqId);
+  const etapas = ETAPAS_MAQUINA.filter(
+    (e) => !e.informativa && maq && e.setores.includes(maq.setor_slug),
+  );
   const original = useMemo(() => new Map(lista.map((f) => [f.id, f])), [lista]);
   const removidas = lista.filter((f) => !rascunho.some((r) => r.id === f.id));
   const alteradas = rascunho.filter((r) => {
@@ -211,23 +404,28 @@ function Velocidades({ lista }: { lista: FaixaLinha[] }) {
     return !o || o.ate_folhas !== r.ate_folhas || o.folhas_hora !== r.folhas_hora;
   });
   const qtd = alteradas.length + removidas.length;
+  const nomeMaq = (id: string) => equipamentos.find((q) => q.id === id)?.nome ?? "Máquina";
   const set = (id: string, campo: "ate_folhas" | "folhas_hora", v: number | null) =>
     setRascunho((l) => l.map((f) => (f.id === id ? { ...f, [campo]: v } : f)));
+  const comFaixa = [...new Set(rascunho.map((f) => f.equipamento_id))];
 
   async function salvar() {
-    for (const m of MAQUINAS)
-      for (const e of ETAPAS) {
-        const fx = rascunho.filter((f) => f.maquina === m.id && f.etapa === e.id);
-        if (fx.length && !fx.some((f) => f.ate_folhas == null))
-          return void toast.error(
-            `${m.nome} › ${e.nome}: deixe a última faixa sem limite ("acima").`,
-          );
-        if (fx.some((f) => !(f.folhas_hora > 0)))
-          return void toast.error(`${m.nome} › ${e.nome}: informe as folhas por hora.`);
-        const ates = fx.map((f) => f.ate_folhas).filter((a) => a != null);
-        if (new Set(ates).size !== ates.length)
-          return void toast.error(`${m.nome} › ${e.nome}: há duas faixas com o mesmo limite.`);
-      }
+    const grupos = new Map<string, FaixaLinha[]>();
+    for (const f of rascunho)
+      grupos.set(`${f.equipamento_id}|${f.etapa}`, [
+        ...(grupos.get(`${f.equipamento_id}|${f.etapa}`) ?? []),
+        f,
+      ]);
+    for (const fx of grupos.values()) {
+      const rot = `${nomeMaq(fx[0]!.equipamento_id)} › ${ETAPAS_MAQUINA.find((e) => e.etapa === fx[0]!.etapa)?.nome}`;
+      if (!fx.some((f) => f.ate_folhas == null))
+        return void toast.error(`${rot}: deixe a última faixa sem limite ("acima").`);
+      if (fx.some((f) => !(f.folhas_hora > 0)))
+        return void toast.error(`${rot}: informe as folhas por hora.`);
+      const ates = fx.map((f) => f.ate_folhas).filter((a) => a != null);
+      if (new Set(ates).size !== ates.length)
+        return void toast.error(`${rot}: há duas faixas com o mesmo limite.`);
+    }
     setSalvando(true);
     try {
       const db = exigirBanco();
@@ -243,7 +441,7 @@ function Velocidades({ lista }: { lista: FaixaLinha[] }) {
       }
       for (const f of alteradas) {
         const linha = {
-          maquina: f.maquina,
+          equipamento_id: f.equipamento_id,
           etapa: f.etapa,
           ate_folhas: f.ate_folhas,
           folhas_hora: f.folhas_hora,
@@ -271,86 +469,110 @@ function Velocidades({ lista }: { lista: FaixaLinha[] }) {
         aoSalvar={salvar}
         aoDesfazer={() => setRascunho(lista)}
       />
-      <div className="grid gap-4 lg:grid-cols-2">
-        {MAQUINAS.flatMap((m) =>
-          ETAPAS.map((e) => {
-            const fx = rascunho
-              .filter((f) => f.maquina === m.id && f.etapa === e.id)
-              .sort((a, b) => (a.ate_folhas ?? Infinity) - (b.ate_folhas ?? Infinity));
-            return (
-              <Card key={m.id + e.id} className="gap-3">
-                <CardTitulo>
-                  {m.nome} › {e.nome}
-                </CardTitulo>
-                <CardDescricao>
-                  Folhas por hora conforme o nº de folhas impressas do orçamento.
-                </CardDescricao>
-                <div className="flex flex-col gap-2">
-                  {fx.map((f) => (
-                    <div key={f.id} className="flex items-center gap-2">
-                      <span className="w-10 texto-small text-muted-foreground">
-                        {f.ate_folhas == null ? "Acima" : "Até"}
-                      </span>
-                      {f.ate_folhas == null ? (
-                        <span className="w-32 texto-small text-muted-foreground">
-                          da última faixa
+      <Card className="gap-3">
+        <Field
+          id="vel-maquina"
+          rotulo="Máquina"
+          ajuda={
+            comFaixa.length
+              ? `Com faixas: ${comFaixa.map(nomeMaq).join(", ")}.`
+              : "Nenhuma máquina tem faixas: vale a produção por hora do cadastro."
+          }
+        >
+          <SelectNativo value={maqId} onChange={(ev) => setMaqId(ev.target.value)}>
+            {maquinas.map((q) => (
+              <option key={q.id} value={q.id}>
+                {q.nome}
+              </option>
+            ))}
+          </SelectNativo>
+        </Field>
+      </Card>
+      <div className="grid gap-4 2xl:grid-cols-2">
+        {maq
+          ? etapas.map((e) => {
+              const fx = rascunho
+                .filter((f) => f.equipamento_id === maq.id && f.etapa === e.etapa)
+                .sort((a, b) => (a.ate_folhas ?? Infinity) - (b.ate_folhas ?? Infinity));
+              return (
+                <Card key={e.etapa} className="gap-3">
+                  <CardTitulo>
+                    {maq.nome} › {e.nome}
+                  </CardTitulo>
+                  <CardDescricao>
+                    {fx.length
+                      ? "Folhas por hora conforme o nº de folhas impressas do orçamento."
+                      : `Sem faixas: o orçamento usa ${maq.produtividade_hora ? `${fmt(maq.produtividade_hora, 0)} por hora, do cadastro` : "a produção por hora do cadastro (vazia)"}.`}
+                  </CardDescricao>
+                  <div className="flex flex-col gap-2">
+                    {fx.map((f) => (
+                      <div key={f.id} className="flex items-center gap-2">
+                        <span className="w-10 texto-small text-muted-foreground">
+                          {f.ate_folhas == null ? "Acima" : "Até"}
                         </span>
-                      ) : (
+                        {f.ate_folhas == null ? (
+                          <span className="w-32 texto-small text-muted-foreground">
+                            {fx.length > 1 ? "da última faixa" : "qualquer tiragem"}
+                          </span>
+                        ) : (
+                          <CampoNumero
+                            aria-label="Até quantas folhas"
+                            inteiro
+                            className="w-32"
+                            valor={f.ate_folhas}
+                            aoMudar={(v) => set(f.id, "ate_folhas", v || 1)}
+                          />
+                        )}
+                        <span className="texto-small text-muted-foreground">folhas:</span>
                         <CampoNumero
-                          aria-label="Até quantas folhas"
+                          aria-label="Folhas por hora"
                           inteiro
-                          className="w-32"
-                          valor={f.ate_folhas}
-                          aoMudar={(v) => set(f.id, "ate_folhas", v || 1)}
+                          className="w-28"
+                          valor={f.folhas_hora}
+                          aoMudar={(v) => set(f.id, "folhas_hora", v)}
                         />
-                      )}
-                      <span className="texto-small text-muted-foreground">folhas:</span>
-                      <CampoNumero
-                        aria-label="Folhas por hora"
-                        inteiro
-                        className="w-28"
-                        valor={f.folhas_hora}
-                        aoMudar={(v) => set(f.id, "folhas_hora", v)}
-                      />
-                      <span className="texto-small text-muted-foreground">fl/h</span>
-                      {f.ate_folhas != null ? (
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label="Remover faixa"
-                          onClick={() => setRascunho((l) => l.filter((x) => x.id !== f.id))}
-                        >
-                          <Trash2 aria-hidden />
-                        </Button>
-                      ) : null}
-                    </div>
-                  ))}
-                </div>
-                <Button
-                  variant="ghost"
-                  className="self-start"
-                  onClick={() => {
-                    const maior = Math.max(0, ...fx.map((f) => f.ate_folhas ?? 0));
-                    const aberta = fx.find((f) => f.ate_folhas == null);
-                    setRascunho((l) => [
-                      ...l,
-                      {
+                        <span className="texto-small text-muted-foreground">fl/h</span>
+                        {f.ate_folhas != null || fx.length === 1 ? (
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            aria-label="Remover faixa"
+                            onClick={() => setRascunho((l) => l.filter((x) => x.id !== f.id))}
+                          >
+                            <Trash2 aria-hidden />
+                          </Button>
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
+                  <Button
+                    variant="ghost"
+                    className="self-start"
+                    onClick={() => {
+                      const maior = Math.max(0, ...fx.map((f) => f.ate_folhas ?? 0));
+                      const aberta = fx.find((f) => f.ate_folhas == null);
+                      const base = aberta?.folhas_hora ?? (n(maq.produtividade_hora) || 1000);
+                      const nova = (ate: number | null): FaixaLinha => ({
                         id: `novo-${crypto.randomUUID()}`,
-                        maquina: m.id,
-                        etapa: e.id,
-                        ate_folhas: maior ? maior * 2 : 5000,
-                        folhas_hora: aberta?.folhas_hora ?? 1000,
-                      },
-                    ]);
-                  }}
-                >
-                  <Plus aria-hidden />
-                  Nova faixa
-                </Button>
-              </Card>
-            );
-          }),
-        )}
+                        equipamento_id: maq.id,
+                        etapa: e.etapa as Etapa,
+                        ate_folhas: ate,
+                        folhas_hora: base || 1000,
+                      });
+                      setRascunho((l) => [
+                        ...l,
+                        ...(aberta ? [] : [nova(null)]),
+                        nova(maior ? maior * 2 : 5000),
+                      ]);
+                    }}
+                  >
+                    <Plus aria-hidden />
+                    Nova faixa
+                  </Button>
+                </Card>
+              );
+            })
+          : null}
       </div>
     </div>
   );

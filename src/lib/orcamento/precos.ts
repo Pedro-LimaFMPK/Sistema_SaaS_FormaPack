@@ -7,6 +7,8 @@ import {
   n,
   type CodigoParametro,
   type ContextoPrecos,
+  type Equipamento,
+  type EtapaMaquina,
   type Faixa,
   type Ficha,
   type Markup,
@@ -46,15 +48,25 @@ export interface SubstratoPapel {
   unidade_cobranca: string | null;
   ativo: boolean | null;
 }
+export interface EquipamentoLinha extends Equipamento {
+  fabricante: string | null;
+  tempo_acerto_min: number;
+  unidade_produtividade: "folhas" | "cartuchos";
+  updated_at?: string;
+}
+export type MaquinasPadrao = Partial<Record<EtapaMaquina, string>>;
 export interface Precos {
   parametros: Parametro[];
   faixas: FaixaLinha[];
   materiais: MaterialLinha[];
   substratos: SubstratoPapel[];
+  equipamentos: EquipamentoLinha[];
   markupPadrao: Markup;
+  maquinasPadrao: MaquinasPadrao;
 }
 
 export const TABELAS_PRECO = [
+  "equipamentos",
   "orcamento_parametros",
   "orcamento_faixas",
   "orcamento_materiais",
@@ -68,26 +80,34 @@ export const MARKUP_VAZIO: Markup = {
   prazos_dias: [30],
 };
 
-async function lerConfiguracao(): Promise<Markup> {
+async function lerConfiguracao(): Promise<{ markup: Markup; maquinas: MaquinasPadrao }> {
   if (MODO_PREVIA) {
     const [l] = await lerTabelaPrevia("orcamento_configuracao");
-    return l ? (JSON.parse(String(l["markup"])) as Markup) : MARKUP_VAZIO;
+    const json = (v: unknown) => (v ? JSON.parse(String(v)) : undefined);
+    return {
+      markup: (json(l?.["markup"]) as Markup | undefined) ?? MARKUP_VAZIO,
+      maquinas: (json(l?.["maquinas_padrao"]) as MaquinasPadrao | undefined) ?? {},
+    };
   }
   const { data, error } = await supabase()
     .from("orcamento_configuracao")
-    .select("markup")
+    .select("markup, maquinas_padrao")
     .eq("id", 1)
     .maybeSingle();
   if (error) throw error;
-  return (data?.markup as Markup | undefined) ?? MARKUP_VAZIO;
+  return {
+    markup: (data?.markup as Markup | undefined) ?? MARKUP_VAZIO,
+    maquinas: (data?.maquinas_padrao as MaquinasPadrao | undefined) ?? {},
+  };
 }
 
 export async function carregarPrecos(): Promise<Precos> {
-  const [parametros, faixas, materiais, substratos, markupPadrao] = await Promise.all([
+  const [parametros, faixas, materiais, substratos, equipamentos, config] = await Promise.all([
     lerTabela<Parametro>("orcamento_parametros", { ordem: ["ordem"] }),
-    lerTabela<FaixaLinha>("orcamento_faixas", { ordem: ["maquina", "etapa"] }),
+    lerTabela<FaixaLinha>("orcamento_faixas", { ordem: ["etapa"] }),
     lerTabela<MaterialLinha>("orcamento_materiais", { ordem: ["tipo", "codigo"] }),
     lerTabela<SubstratoPapel>("substratos", { ordem: ["nome"] }),
+    lerTabela<EquipamentoLinha>("equipamentos", { ordem: ["setor_slug", "nome"] }),
     lerConfiguracao(),
   ]);
   const num = <T extends object>(l: T, campos: (keyof T)[]) => {
@@ -102,7 +122,23 @@ export async function carregarPrecos(): Promise<Precos> {
       ativo: String(m.ativo) !== "false",
     })),
     substratos: substratos.map((s) => num(s, ["gramatura_g", "valor_unitario"])),
-    markupPadrao,
+    equipamentos: equipamentos.map((e) => ({
+      ...num(e, [
+        "produtividade_hora",
+        "custo_hora",
+        "cores_por_passada",
+        "comp_min_mm",
+        "comp_max_mm",
+        "larg_min_mm",
+        "larg_max_mm",
+        "tempo_acerto_min",
+      ]),
+      custo_hora: n(e.custo_hora),
+      unidade_produtividade: e.unidade_produtividade === "cartuchos" ? "cartuchos" : "folhas",
+      ativo: String(e.ativo) !== "false",
+    })),
+    markupPadrao: config.markup,
+    maquinasPadrao: config.maquinas,
   };
 }
 
@@ -124,6 +160,7 @@ export function contextoDe(p: Precos): ContextoPrecos {
   const par = new Map(p.parametros.map((x) => [x.codigo, n(x.valor)]));
   const mat = new Map(p.materiais.map((m) => [`${m.tipo}:${m.codigo.trim()}`, m]));
   const sub = new Map(p.substratos.map((s) => [s.id, s]));
+  const eq = new Map(p.equipamentos.map((e) => [e.id, e]));
   return {
     parametro: (c) => par.get(c) ?? 0,
     material: (tipo, codigo) => mat.get(`${tipo}:${codigo.trim()}`),
@@ -132,5 +169,8 @@ export function contextoDe(p: Precos): ContextoPrecos {
       return s && ehPapelPorKg(s) ? n(s.valor_unitario) : 0;
     },
     faixas: p.faixas,
+    equipamento: (id) => eq.get(id),
+    equipamentos: p.equipamentos,
+    maquinaPadrao: (etapa) => p.maquinasPadrao[etapa],
   };
 }

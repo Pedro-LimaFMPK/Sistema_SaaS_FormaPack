@@ -1,2 +1,2 @@
-id,markup
-1,"{""encargos"": [{""nome"": ""ICMS"", ""pct"": 18}, {""nome"": ""IBS"", ""pct"": 0.1}, {""nome"": ""CBS"", ""pct"": 10.4}, {""nome"": ""Comissão"", ""pct"": 5}], ""lucro_pct"": 25, ""desp_fin_30dd_pct"": 2, ""prazos_dias"": [30]}"
+id,markup,maquinas_padrao
+1,"{""encargos"": [{""nome"": ""ICMS"", ""pct"": 18}, {""nome"": ""IBS"", ""pct"": 0.1}, {""nome"": ""CBS"", ""pct"": 10.4}, {""nome"": ""Comissão"", ""pct"": 5}], ""lucro_pct"": 25, ""desp_fin_30dd_pct"": 2, ""prazos_dias"": [30]}","{""impressao"": ""6dd12932-8661-426f-9160-573299ef7466"", ""corte_vinco"": ""a26864eb-bd18-4572-b2c5-35b03916aec3"", ""relevo"": ""a26864eb-bd18-4572-b2c5-35b03916aec3"", ""hot"": ""41eb7f8b-82c8-4fde-a805-4d98e35a48eb"", ""colagem"": ""7a63d892-46fa-4de1-8b21-7598dfbacd41""}"

@@ -4,7 +4,9 @@
 // Porte do sistema de orçamentos da gráfica (CUSTO.EXE em FoxPro → versão web de
 // dez/2026), com o mesmo resultado. Diferenças em relação ao original:
 // * preços e parâmetros vêm do banco (Cadastros › Orçamentos), nada fixo no código;
-// * velocidades por faixa de folhas em `orcamento_faixas`;
+// * cada etapa (impressão, corte e vinco, relevo, hot stamping) roda numa máquina do
+//   cadastro `equipamentos`, com velocidade (faixas em `orcamento_faixas`), custo-hora,
+//   acerto e ferramenta (chapa, faca, clichê) editáveis no próprio orçamento (D-036);
 // * mark-up com uma lista de encargos (ICMS, IBS, CBS, comissão…), não 4 linhas fixas;
 // * o orçamento pode ter mais de um componente: os custos somam e o mark-up é
 //   aplicado uma vez no total. O carreto entra só uma vez (no 1º componente).
@@ -32,31 +34,40 @@ export interface MaterialPreco {
 }
 
 export interface Faixa {
-  maquina: Maquina;
+  equipamento_id: string;
   etapa: Etapa;
   /** Vale até este nº de folhas impressas; null = acima da última faixa. */
   ate_folhas: number | null;
   folhas_hora: number;
 }
 
+/** Máquina do cadastro `equipamentos`, no que o orçamento usa. */
+export interface Equipamento {
+  id: string;
+  nome: string;
+  setor_slug: string;
+  produtividade_hora: number | null;
+  /** Custo da hora da máquina (sem operador). */
+  custo_hora: number;
+  cores_por_passada: number | null;
+  comp_min_mm: number | null;
+  comp_max_mm: number | null;
+  larg_min_mm: number | null;
+  larg_max_mm: number | null;
+  ativo: boolean;
+}
+
 /** Códigos de `orcamento_parametros`. */
 export type CodigoParametro =
-  | "KBA_HORA"
   | "KBA_ACERTO"
   | "KBA_CHAPA"
-  | "KBA_CORES_PASSADA"
-  | "BIC_HORA"
   | "BIC_ACERTO"
   | "BIC_CHAPA"
-  | "BIC_CORES_PASSADA"
   | "BIC_VIDA_CHAPA"
   | "TINTA_RENDIMENTO"
   | "CONTATO"
-  | "CV_HORA"
   | "CV_ACERTO"
-  | "REL_HORA"
   | "REL_ACERTO"
-  | "HOT_HORA"
   | "HOT_ACERTO"
   | "HOT_MP_NACIONAL"
   | "HOT_MP_IMPORTADA"
@@ -75,6 +86,10 @@ export interface ContextoPrecos {
   /** Preço do kg do papel da ficha (substrato do SaaS). */
   papelKg(ficha: Ficha): number;
   faixas: Faixa[];
+  equipamento(id: string): Equipamento | undefined;
+  equipamentos: Equipamento[];
+  /** Máquina sugerida para a etapa (Cadastros › Orçamentos › Máquinas). */
+  maquinaPadrao(etapa: EtapaMaquina): string | undefined;
 }
 
 // ---------- utilidades ----------
@@ -172,19 +187,114 @@ export const ROTULOS: Record<string, string> = {
 
 export const maquinaDe = (f: Ficha): Maquina => (n(f.MB) === 2 ? "bicolor" : "kba");
 
-/** Folhas por hora da máquina na etapa, pela faixa de folhas impressas. */
+/**
+ * Folhas por hora de uma máquina numa etapa: pela faixa de folhas impressas, ou a
+ * produtividade do cadastro quando a máquina não tem faixas.
+ */
 export function velocidade(
   ctx: ContextoPrecos,
-  maquina: Maquina,
+  equipamentoId: string,
   etapa: Etapa,
   folhas: number,
 ): number {
   const lista = ctx.faixas
-    .filter((f) => f.maquina === maquina && f.etapa === etapa)
+    .filter((f) => f.equipamento_id === equipamentoId && f.etapa === etapa)
     .sort((a, b) => (a.ate_folhas ?? Infinity) - (b.ate_folhas ?? Infinity));
+  if (!lista.length) return n(ctx.equipamento(equipamentoId)?.produtividade_hora);
   const f = lista.find((x) => x.ate_folhas == null || folhas <= x.ate_folhas);
-  return f ? f.folhas_hora : 0;
+  return f ? f.folhas_hora : n(lista[lista.length - 1]!.folhas_hora);
 }
+
+export type EtapaMaquina = Etapa | "colagem";
+
+export interface EtapaDeMaquina {
+  etapa: EtapaMaquina;
+  /** Sufixo dos campos da ficha: MAQ_IMP, VEL_IMP, HORA_IMP, ACE_IMP. */
+  sufixo: string;
+  nome: string;
+  /** Setores de `equipamentos` que fazem a etapa. */
+  setores: string[];
+  /** A etapa está no componente? */
+  ativa(f: Ficha): boolean;
+  /** Ferramenta da etapa: campo da ficha (R$) e rótulo. */
+  ferramenta?: { campo: string; rotulo: string };
+  /** Só informa a máquina; o preço continua por unidade (colagem). */
+  informativa?: boolean;
+}
+
+/** Etapas que rodam numa máquina escolhida no orçamento. */
+export const ETAPAS_MAQUINA: EtapaDeMaquina[] = [
+  {
+    etapa: "impressao",
+    sufixo: "IMP",
+    nome: "Impressão",
+    setores: ["impressao-offset"],
+    ativa: (f) => n(f.A05) > 0,
+    ferramenta: { campo: "CHAPA_IMP", rotulo: "Chapa (R$ cada)" },
+  },
+  {
+    etapa: "corte_vinco",
+    sufixo: "CV",
+    nome: "Corte e vinco",
+    setores: ["corte-vinco"],
+    ativa: (f) => n(f.X37) === 1,
+    ferramenta: { campo: "A36", rotulo: "Faca (R$)" },
+  },
+  {
+    etapa: "relevo",
+    sufixo: "REL",
+    nome: "Relevo",
+    setores: ["corte-vinco", "hotstamping"],
+    ativa: (f) => n(f.X38) === 1,
+    ferramenta: { campo: "A39", rotulo: "Clichê (R$)" },
+  },
+  {
+    etapa: "hot",
+    sufixo: "HOT",
+    nome: "Hot stamping",
+    setores: ["hotstamping"],
+    ativa: (f) => n(f.HS) === 1,
+    ferramenta: { campo: "A44", rotulo: "Clichê (R$)" },
+  },
+  {
+    etapa: "colagem",
+    sufixo: "COL",
+    nome: "Colagem",
+    setores: ["colagem-automatica"],
+    ativa: (f) => n(f.X40) === 3,
+    informativa: true,
+  },
+];
+
+/** Máquinas que fazem a etapa (ativas, ou a já escolhida). */
+export function maquinasDaEtapa(
+  ctx: ContextoPrecos,
+  e: EtapaDeMaquina,
+  atual?: unknown,
+): Equipamento[] {
+  return ctx.equipamentos.filter(
+    (q) => e.setores.includes(q.setor_slug) && (q.ativo || q.id === s(atual)),
+  );
+}
+
+/**
+ * A folha impressa (FC1 × FC2, em cm) cabe na máquina? Confere nos dois sentidos
+ * com as medidas mínima e máxima do cadastro (mm). Sem medida, cabe.
+ */
+export function cabeNaMaquina(f: Ficha, q: Equipamento): boolean {
+  const a = n(f.FC1) * 10;
+  const b = n(f.FC2) * 10;
+  if (!a || !b) return true;
+  const ok = (c: number, l: number) =>
+    (q.comp_max_mm == null || c <= q.comp_max_mm) &&
+    (q.comp_min_mm == null || c >= q.comp_min_mm) &&
+    (q.larg_max_mm == null || l <= q.larg_max_mm) &&
+    (q.larg_min_mm == null || l >= q.larg_min_mm);
+  return ok(a, b) || ok(b, a);
+}
+
+/** Campo editado à mão no orçamento: o cadastro não sobrescreve. */
+export const manual = (o: Ficha, campo: string) => n(o[`${campo}_M`]) === 1;
 
 /** Nº de passadas: cores ÷ cores por passada, arredondado para cima. */
 export function passadasNaMaquina(cores: number, porPassada: number): number {
@@ -234,6 +344,68 @@ export const BLOCOS: Bloco[] = [
     },
   },
   {
+    id: "maquinas",
+    deps: [
+      "A05",
+      "LAMI",
+      "MB",
+      "X37",
+      "X38",
+      "HS",
+      "X40",
+      "A08",
+      ...ETAPAS_MAQUINA.map((e) => `MAQ_${e.sufixo}`),
+    ],
+    out: [
+      "MB",
+      "CHAPA_IMP",
+      ...ETAPAS_MAQUINA.flatMap((e) => [`VEL_${e.sufixo}`, `HORA_${e.sufixo}`, `ACE_${e.sufixo}`]),
+    ],
+    run(o, ctx, sujo) {
+      const todos = sujo.has("*");
+      for (const e of ETAPAS_MAQUINA) {
+        const cMaq = `MAQ_${e.sufixo}`;
+        let trocou = todos || sujo.has(cMaq) || (e.etapa === "impressao" && sujo.has("MB"));
+        if (!ctx.equipamento(s(o[cMaq])) || (e.etapa === "impressao" && sujo.has("MB"))) {
+          // Sem máquina (componente novo ou máquina apagada): a sugerida da etapa.
+          // Na impressão, respeita a escolha antiga KBA/bicolor (MB).
+          const lista = maquinasDaEtapa(ctx, e);
+          const bic = n(o.MB) === 2;
+          const porTipo =
+            e.etapa === "impressao"
+              ? lista.find(
+                  (q) => (n(q.cores_por_passada) > 0 && n(q.cores_por_passada) <= 2) === bic,
+                )
+              : undefined;
+          const padrao = ctx.maquinaPadrao(e.etapa);
+          const escolhida =
+            e.etapa === "impressao" && porTipo && (bic || !padrao) ? porTipo.id : padrao;
+          o[cMaq] = escolhida && ctx.equipamento(escolhida) ? escolhida : (lista[0]?.id ?? "");
+          trocou = true;
+        }
+        const q = ctx.equipamento(s(o[cMaq]));
+        if (e.etapa === "impressao" && q && n(q.cores_por_passada))
+          o.MB = n(q.cores_por_passada) <= 2 ? 2 : 1;
+        if (e.informativa || !q) continue;
+        const por = (campo: string, valor: number, gatilho = false) => {
+          if (manual(o, campo)) return;
+          if (trocou || gatilho || o[campo] == null || o[campo] === "") o[campo] = valor;
+        };
+        por(`VEL_${e.sufixo}`, velocidade(ctx, q.id, e.etapa as Etapa, n(o.A08)), sujo.has("A08"));
+        por(`HORA_${e.sufixo}`, n(q.custo_hora));
+        const bic = n(o.MB) === 2;
+        const acerto: Record<Etapa, CodigoParametro> = {
+          impressao: bic ? "BIC_ACERTO" : "KBA_ACERTO",
+          corte_vinco: "CV_ACERTO",
+          relevo: "REL_ACERTO",
+          hot: "HOT_ACERTO",
+        };
+        por(`ACE_${e.sufixo}`, P(ctx, acerto[e.etapa as Etapa]));
+        if (e.etapa === "impressao") por("CHAPA_IMP", P(ctx, bic ? "BIC_CHAPA" : "KBA_CHAPA"));
+      }
+    },
+  },
+  {
     id: "papel",
     deps: ["A10", "SUBSTRATO_ID", "A11A", "A11B", "A12", "A09"],
     out: ["A13"],
@@ -253,29 +425,21 @@ export const BLOCOS: Bloco[] = [
   },
   {
     id: "impressao",
-    deps: ["MB", "A05", "LAMI", "A08"],
+    deps: ["MB", "A05", "LAMI", "A08", "MAQ_IMP", "VEL_IMP", "HORA_IMP", "ACE_IMP", "CHAPA_IMP"],
     out: ["A19", "A20"],
     run(o, ctx) {
-      const maq = maquinaDe(o);
-      const fh = velocidade(ctx, maq, "impressao", n(o.A08));
+      const q = ctx.equipamento(s(o.MAQ_IMP));
+      const bic = maquinaDe(o) === "bicolor";
       const cores = n(o.A05) * n(o.LAMI);
-      if (maq === "kba") {
-        o.A19 = rnd(cores * P(ctx, "KBA_CHAPA"), 2); // uma chapa por cor
-        const passadas = passadasNaMaquina(cores, P(ctx, "KBA_CORES_PASSADA"));
-        o.A20 = rnd(
-          P(ctx, "KBA_HORA") * div(n(o.A08), fh) * passadas + P(ctx, "KBA_ACERTO") * passadas,
-          2,
-        );
-      } else {
-        const vida = P(ctx, "BIC_VIDA_CHAPA");
-        const jogos = vida ? passadasNaMaquina(n(o.A08), vida) : 1;
-        o.A19 = rnd(cores * P(ctx, "BIC_CHAPA") * jogos, 2);
-        const passadas = passadasNaMaquina(cores, P(ctx, "BIC_CORES_PASSADA"));
-        o.A20 = rnd(
-          P(ctx, "BIC_HORA") * div(n(o.A08), fh) * passadas + P(ctx, "BIC_ACERTO") * passadas,
-          2,
-        );
-      }
+      // Chapas: uma por cor; na bicolor, um jogo novo a cada "vida da chapa" folhas.
+      const vida = bic ? P(ctx, "BIC_VIDA_CHAPA") : 0;
+      const jogos = vida ? passadasNaMaquina(n(o.A08), vida) : 1;
+      o.A19 = rnd(cores * n(o.CHAPA_IMP) * jogos, 2);
+      const passadas = passadasNaMaquina(cores, n(q?.cores_por_passada) || (bic ? 2 : 4));
+      o.A20 = rnd(
+        n(o.HORA_IMP) * div(n(o.A08), n(o.VEL_IMP)) * passadas + n(o.ACE_IMP) * passadas,
+        2,
+      );
     },
   },
   {
@@ -335,23 +499,21 @@ export const BLOCOS: Bloco[] = [
   },
   {
     id: "corteVinco",
-    deps: ["X37", "MB", "A08"],
+    deps: ["X37", "A08", "MAQ_CV", "VEL_CV", "HORA_CV", "ACE_CV"],
     out: ["A37A", "A37"],
-    run(o, ctx, sujo) {
+    run(o, _ctx, sujo) {
       if (flag(o, "A37", "X37", sujo)) {
-        const fh = velocidade(ctx, maquinaDe(o), "corte_vinco", n(o.A08));
-        o.A37A = rnd(P(ctx, "CV_HORA") * div(n(o.A08), fh) + P(ctx, "CV_ACERTO"), 2);
+        o.A37A = rnd(n(o.HORA_CV) * div(n(o.A08), n(o.VEL_CV)) + n(o.ACE_CV), 2);
       } else o.A37A = 0;
     },
   },
   {
     id: "relevo",
-    deps: ["X38", "MB", "A08"],
+    deps: ["X38", "A08", "MAQ_REL", "VEL_REL", "HORA_REL", "ACE_REL"],
     out: ["A38A", "A38"],
-    run(o, ctx, sujo) {
+    run(o, _ctx, sujo) {
       if (flag(o, "A38", "X38", sujo)) {
-        const fh = velocidade(ctx, maquinaDe(o), "relevo", n(o.A08));
-        o.A38A = rnd(P(ctx, "REL_HORA") * div(n(o.A08), fh) + P(ctx, "REL_ACERTO"), 2);
+        o.A38A = rnd(n(o.HORA_REL) * div(n(o.A08), n(o.VEL_REL)) + n(o.ACE_REL), 2);
       } else o.A38A = 0;
     },
   },
@@ -427,7 +589,10 @@ export const BLOCOS: Bloco[] = [
       "VEZ",
       "A04",
       "A08",
-      "MB",
+      "MAQ_HOT",
+      "VEL_HOT",
+      "HORA_HOT",
+      "ACE_HOT",
     ],
     out: ["A46", "A46A", "A47", "A44"],
     run(o, ctx) {
@@ -449,9 +614,8 @@ export const BLOCOS: Bloco[] = [
         n(o.H1A) * n(o.H1B) + n(o.H2A) * n(o.H2B) + n(o.H3A) * n(o.H3B) + n(o.H4A) * n(o.H4B);
       const fita = div(n(o.A04), div(P(ctx, "HOT_DIVISOR"), area));
       o.A46A = rnd(fita * P(ctx, n(o.HT1) === 1 ? "HOT_MP_NACIONAL" : "HOT_MP_IMPORTADA"), 2);
-      const fh = velocidade(ctx, maquinaDe(o), "hot", n(o.A08));
-      const horas = div(n(o.A08), fh) * (n(o.VEZ) || 1);
-      o.A47 = rnd(horas * P(ctx, "HOT_HORA") + P(ctx, "HOT_ACERTO"), 2);
+      const horas = div(n(o.A08), n(o.VEL_HOT)) * (n(o.VEZ) || 1);
+      o.A47 = rnd(horas * n(o.HORA_HOT) + n(o.ACE_HOT), 2);
     },
   },
 ];
@@ -469,7 +633,7 @@ export function custoDaFicha(o: Ficha): number {
  * @param alterados campos editados; null = recalcula tudo (Ajuste).
  */
 export function recalcularFicha(o: Ficha, ctx: ContextoPrecos, alterados: string[] | null): Ficha {
-  const sujo = new Set(alterados ?? []);
+  const sujo = new Set(alterados ?? ["*"]);
   for (const b of BLOCOS) {
     if (alterados === null || b.deps.some((d) => sujo.has(d))) {
       b.run(o, ctx, sujo);
@@ -629,5 +793,18 @@ export function avisos(o: Ficha, ctx: ContextoPrecos, nome = ""): string[] {
     av.push(`${pre}hot stamping sem o formato 1: ficou com custo zero.`);
   if (n(o.X37) === 1 && !n(o.A36))
     av.push(`${pre}corte e vinco sem valor da faca. Se o cliente já tem a faca, ignore.`);
+  for (const e of ETAPAS_MAQUINA) {
+    if (!e.ativa(o)) continue;
+    const q = ctx.equipamento(s(o[`MAQ_${e.sufixo}`]));
+    const etapa = e.nome.toLowerCase();
+    if (!q) {
+      av.push(`${pre}escolha a máquina de ${etapa}.`);
+      continue;
+    }
+    if (e.informativa) continue;
+    if (!cabeNaMaquina(o, q)) av.push(`${pre}a folha impressa não cabe na ${q.nome} (${etapa}).`);
+    if (!n(o[`VEL_${e.sufixo}`])) av.push(`${pre}${etapa} sem velocidade da máquina: custo zero.`);
+    if (!n(o[`HORA_${e.sufixo}`])) av.push(`${pre}custo-hora da ${q.nome} está zerado (${etapa}).`);
+  }
   return av;
 }

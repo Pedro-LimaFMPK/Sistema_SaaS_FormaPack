@@ -10,7 +10,7 @@ import logoUrl from "@/assets/formapack-logo.png";
 import type { PackagingRequest, RequestItem } from "@/lib/s1/requests";
 import { MODELS } from "@/lib/s1/pricing";
 import { formatCNPJ } from "@/lib/s1/client-mapping";
-import { calcularMarkup, n, type Totais } from "./motor";
+import { calcularMarkup, n, type Equipamento, type Totais } from "./motor";
 import type { MaterialLinha } from "./precos";
 import type { EntradasOrcamento } from "./salvo";
 import {
@@ -39,6 +39,7 @@ export interface DadosPdf {
   tabelaQtd: Totais[];
   numero: number | null;
   materiais: MaterialLinha[];
+  equipamentos: Equipamento[];
   avisos: string[];
 }
 
@@ -233,7 +234,7 @@ export async function gerarPdfOrcamento(d: DadosPdf, tipo: TipoPdf): Promise<voi
     }
     fichaTecnica([
       ...especificacoes(c.ficha, d.materiais),
-      ...(interno ? especificacoesInternas(c.ficha) : []),
+      ...(interno ? especificacoesInternas(c.ficha, d.equipamentos) : []),
     ]);
     y += 8;
   }
