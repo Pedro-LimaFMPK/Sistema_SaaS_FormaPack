@@ -1,0 +1,27 @@
+codigo,codigo_legado,grupo,nome,unidade,valor,ordem,ajuda
+KBA_HORA,*02,Impressão — KBA Rapida 105,Hora de impressão,R$/hora,400,1,
+KBA_ACERTO,*16,Impressão — KBA Rapida 105,Acerto por passada,R$/passada,200,2,
+KBA_CHAPA,*01,Impressão — KBA Rapida 105,Chapa (copiagem),R$/chapa,100,3,Uma chapa por cor.
+KBA_CORES_PASSADA,,Impressão — KBA Rapida 105,Cores por passada,cores,4,4,Baterias de cor da máquina. 5 cores = 2 passadas.
+BIC_HORA,*02B,Impressão — Bicolor,Hora de impressão,R$/hora,300,5,
+BIC_ACERTO,*16B,Impressão — Bicolor,Acerto por passada,R$/passada,150,6,
+BIC_CHAPA,*01B,Impressão — Bicolor,Chapa (copiagem),R$/chapa,90,7,
+BIC_CORES_PASSADA,,Impressão — Bicolor,Cores por passada,cores,2,8,
+BIC_VIDA_CHAPA,,Impressão — Bicolor,Vida útil da chapa,folhas,30000,9,Acima disso entra um novo jogo de chapas.
+TINTA_RENDIMENTO,,Impressão — geral,Rendimento da tinta,m²/kg,450,10,Área impressa por kg de tinta a 100% de cobertura.
+CONTATO,*21,Pré-impressão,Contato,R$/cm²,2,11,
+CV_HORA,*06,Corte e vinco,Hora de corte e vinco,R$/hora,100,12,
+CV_ACERTO,*17,Corte e vinco,Acerto,R$/serviço,120,13,
+REL_HORA,*07,Relevo,Hora de relevo,R$/hora,60,14,
+REL_ACERTO,*18,Relevo,Acerto,R$/serviço,110,15,
+HOT_HORA,*14,Hot stamping,Hora de hot stamping,R$/hora,90,16,
+HOT_ACERTO,*19,Hot stamping,Acerto,R$/serviço,130,17,
+HOT_MP_NACIONAL,*13,Hot stamping,Fita nacional,R$/m,3,18,
+HOT_MP_IMPORTADA,*15,Hot stamping,Fita importada,R$/m,6,19,
+HOT_DIVISOR,,Hot stamping,Divisor da fita,cm²,6000,20,Fita = quantidade × área do hot (cm²) ÷ este divisor.
+GOFRAGEM,*GF,Acabamento,Gofragem,R$/mil folhas,400,21,
+GUILHOTINA,*05,Acabamento,Corte na guilhotina,R$/unidade,0.002,22,
+COLAGEM_MANUAL,*08,Acabamento,Colagem manual,R$/unidade,0.05,23,"No sistema antigo o código *08 se chamava ""Colagem automática especial"". Confirmar o valor."
+COLAGEM_AUTOMATICA,*08A,Acabamento,Colagem automática,R$/unidade,0.03,24,
+DOBRAGEM,*09,Acabamento,Dobragem,R$/unidade,0.025,25,
+CARRETO,*12,Entrega,Carreto,R$/orçamento,250,26,Valor fixo por orçamento.

@@ -9,6 +9,7 @@ import { TelaInsumos } from "@/components/cadastros/TelaInsumos";
 import { TelaImportarClientes } from "@/components/cadastros/TelaImportarClientes";
 import { TelaRepresentantes } from "@/components/cadastros/TelaRepresentantes";
 import { TelaSubstratos } from "@/components/cadastros/TelaSubstratos";
+import { TelaCadastroOrcamento } from "@/components/orcamento/TelaCadastroOrcamento";
 import { DataTable } from "@/components/ds/DataTable";
 import { ExigeModulo } from "@/components/layout/ExigeModulo";
 import { Pagina } from "@/components/layout/Pagina";
@@ -26,6 +27,7 @@ const TELAS: Record<string, ComponentType> = {
   substratos: TelaSubstratos,
   acabamentos: TelaAcabamentos,
   equipamentos: TelaEquipamentos,
+  orcamentos: TelaCadastroOrcamento,
   "importar-clientes": TelaImportarClientes,
 };
 

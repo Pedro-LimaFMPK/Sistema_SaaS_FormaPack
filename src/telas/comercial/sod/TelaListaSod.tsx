@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import {
+  Calculator,
   ChevronLeft,
   ChevronRight,
   Copy,
@@ -525,6 +526,7 @@ function AcoesLinha({
   aoDuplicar: () => void;
   aoExcluir: () => void;
 }) {
+  const fichaConcluida = req.items.find((it) => it.engineering?.concluida);
   const [pdf, setPdf] = useState(false);
   const anexos = totalAnexos(req);
   return (
@@ -570,7 +572,21 @@ function AcoesLinha({
           {anexos}
         </Button>
       ) : null}
-      {/* Botão "Orçamento" volta com o novo sistema de orçamentos (D-034). */}
+      {fichaConcluida ? (
+        <Button
+          asChild
+          variant="secondary"
+          size="sm"
+          title="Abrir o orçamento do item (ficha concluída)"
+        >
+          <a
+            href={`/comercial/orcamentos/${encodeURIComponent(req.id)}?item=${encodeURIComponent(fichaConcluida.itemId)}`}
+          >
+            <Calculator aria-hidden />
+            Orçamento
+          </a>
+        </Button>
+      ) : null}
       <Button variant="outline" size="sm" title="Duplicar solicitação" onClick={aoDuplicar}>
         <Copy aria-hidden />
         Duplicar

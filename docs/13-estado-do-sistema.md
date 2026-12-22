@@ -66,7 +66,7 @@ As telas dos dois sistemas antigos foram portadas em 21/12 pelo Júlio, com o Cl
 | Módulo | Situação |
 |---|---|
 | **Compras** | ✅ Fechado e validado pelo Pedro (D-029 a D-033). Detalhes na seção 6. |
-| **Comercial** | Têm tela: S.O.D., Item de repetição, Pedidos, Gerenciamento de contas (D-028) e Previsões de entrega. **Orçamentos foi esvaziado para o novo sistema (D-034).** |
+| **Comercial** | Têm tela: S.O.D., Item de repetição, Pedidos, Gerenciamento de contas (D-028), Previsões de entrega e **Orçamentos (novo sistema, D-035)**. |
 | **Expedição** | Têm tela: Entregas, Rotas, Motorista e Notas assinadas. |
 | **Estoque** | Têm tela: Controle (do S1) e Itens/Kardex (do S2). Ainda não recebe os insumos de Compras. |
 | **Financeiro** | Têm tela: Faturamento, Etiquetas e romaneios, Documentos e vencimentos. Faltam: Emissão de NF-e, Pagamentos e DHO/RH. |
@@ -108,6 +108,8 @@ Para mais detalhes: as pendências estão em `docs/09-pendencias.md`, e o que fo
   - `insumos`, `grupos_insumo` e `insumo_fornecedores` (D-030).
   - `clientes` e `representantes` (comissão, D-028).
 - **Pedidos** (`TelaPedidos.tsx`, `TelaPedido.tsx` e `GeradorPedido.tsx`, em `src/telas/comercial/orcamentos-pedidos/`): o pedido é gerado a partir da S.O.D. e **não lê** a tabela `orcamentos`. Se o novo orçamento tiver que alimentar o preço do pedido, essa ligação ainda precisa ser feita.
+
+> **Atualização 22/12/2026 (D-035):** o novo sistema de orçamentos já entrou nos pontos abaixo. Veja `docs/14-orcamento-grafica.md`.
 
 ### Onde encaixar
 1. A tela vai na seção **Comercial › Orçamentos**, que já existe no menu com o slug `orcamentos` em `src/lib/modulos.ts`. Registre-a em `src/telas/comercial/orcamentos-pedidos.registro.ts`:

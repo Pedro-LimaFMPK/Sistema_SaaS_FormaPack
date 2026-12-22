@@ -1,0 +1,31 @@
+id,tipo,codigo,nome,unidade,preco,preco_minimo,ativo
+528e4798-1ee6-58d3-9b4f-b0478c7bb9ef,tinta,T01,Amarelo,kg,60,0,True
+d4246cfb-475b-51c4-9e13-d3ba03c1aaa9,tinta,T02,Azul,kg,60,0,True
+3e5d8137-edda-5bd9-94c7-03f47ac3e25a,tinta,T03,Vermelho,kg,60,0,True
+77103b6f-1978-5653-97fb-1ae5f9b5edce,tinta,T04,Preto,kg,60,0,True
+cc900bbe-c78f-5894-9062-fdb1fef4850e,tinta,T05,Prata,kg,60,0,True
+b9bdfa57-0c97-564f-8e05-79aab5631fe3,tinta,T06,Ouro,kg,60,0,True
+26e2be5a-4e89-54e5-b936-81e9f1dbe049,tinta,T10,Tinta Uv Offset,kg,60,0,True
+24b70847-fa21-59ab-8330-c132930fe92f,verniz,01,VERNIZ BASE D AGUA,m²,0.15,0.02,True
+ca6e0f9c-bddd-54fd-95b2-aeb0b2b158c1,verniz,02,VERNIZ AGUA FUGICIDA,m²,0.15,0.02,True
+2cdd5636-3e2b-537e-8738-c55ee8230b05,verniz,03,VERNIZ BLISTER,m²,0.15,0.02,True
+5cbc6188-aaf4-563d-81b3-016cb0cbc8f0,verniz,04,VERNIZ ALTO BRILHO,m²,0.15,0.02,True
+3a42a680-2c92-5ba0-b4cf-a8b7e1a5805d,verniz,05,VERNIZ UV,m²,0.15,0.02,True
+9b0adcdc-f2c3-5aae-b4a2-91196443d811,verniz,06,VERNIZ PEROLADA CORMOS,m²,0.15,0.02,True
+2c8d9e50-a838-5b2f-8264-20912f2f6b1d,verniz,07,VERNIZ UV COM GLITER,m²,0.15,0.02,True
+ba974507-028a-5c4c-a6eb-e9f53842d75e,verniz,08,VERNIZ SOFHT TOUCH,m²,0.15,0.02,True
+fd07dbb8-74e6-506a-ad70-83b0f3475149,verniz,09,VERNIZ BLISTER,m²,0.15,0.02,True
+c8b76efb-b528-5aec-9d06-cfa5febf57c4,plastico,01,BOPP ESPECIAL PROLAN PAPAEL,m²,1.2,0,True
+950c08dd-3295-52fe-b8e5-70063307404b,plastico,02,BOPP FOSCO,m²,1.2,0,True
+89c8e994-1ac2-5b24-af6a-3782c519a668,plastico,03,BOPP BRILHO,m²,1.2,0,True
+588e32cd-88e4-5d93-ad07-1271f222611a,plastico,04,LAMINAÇÃO PRATA,m²,1.2,0,True
+6ee4cd63-88e0-5110-bd21-f510697718a0,plastico,05,BOPP ALIMENTACAO,m²,1.2,0,True
+2feb2ea6-d569-5950-8a57-764cb390ec72,plastico,06,BOPP SOFT TOUCH,m²,1.2,0,True
+da1c88da-b135-5e97-b2d6-a64e88b8c8a8,plastico,07,BOPP FOSCO ANTI RISCO,m²,1.2,0,True
+9eb4329b-a0d8-54da-aef5-821fb3dc40c6,plastico,08,BOPP GLITER,m²,1.2,0,True
+bd51bc01-12f5-5efc-a0a5-8ab162e28d37,plastico,09,LAMINADO PRATA PARANA,m²,1.2,0,True
+08ccaf50-5cc7-5587-859a-8491fb0e8249,plastico,10,LAM. CAQUINHO HOLOGRAFICO,m²,1.2,0,True
+ee601e96-c8df-5dcd-845d-db0c1e042c12,plastico,11,LAMINADO PRATA UV PACK,m²,1.2,0,True
+a9d72f8a-cda8-5be8-bebb-16a76cd7a200,plastico,12,PLASTIFICACAO PE,m²,1.2,0,True
+62314417-b1f5-592f-9acb-73d4d1514ff6,embalagem,*10,Empacotamento craft,un,0.01,0,True
+69a44216-b050-5675-9b9f-0aaefa49c780,embalagem,*11,Embalagem (caixa de papelão ondulado),un,0.01,0,True

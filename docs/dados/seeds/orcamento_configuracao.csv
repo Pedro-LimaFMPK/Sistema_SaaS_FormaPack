@@ -1,0 +1,2 @@
+id,markup
+1,"{""encargos"": [{""nome"": ""ICMS"", ""pct"": 18}, {""nome"": ""IBS"", ""pct"": 0.1}, {""nome"": ""CBS"", ""pct"": 10.4}, {""nome"": ""Comissão"", ""pct"": 5}], ""lucro_pct"": 25, ""desp_fin_30dd_pct"": 2, ""prazos_dias"": [30]}"

@@ -422,6 +422,13 @@ export const MODULOS: Modulo[] = [
         origem: "S1",
       },
       {
+        slug: "orcamentos",
+        nome: "Orçamentos",
+        descricao:
+          "Preços e parâmetros do cálculo do orçamento: mão de obra, velocidade das máquinas, tintas, vernizes, plásticos, mark-up e impostos (D-035).",
+        origem: "novo",
+      },
+      {
         slug: "setores-produtivos",
         nome: "Setores produtivos",
         descricao: "Os 14 setores de Produção.",
