@@ -41,6 +41,8 @@ export function DataTable<T>({
   barra,
   limite,
   unidade = "registro(s)",
+  aoAbrirLinha,
+  cabecalhoEscuro,
 }: {
   colunas: Coluna<T>[];
   linhas: T[];
@@ -57,6 +59,10 @@ export function DataTable<T>({
   /** Mostra no máximo N linhas e pede para refinar a busca (S1: 300). */
   limite?: number;
   unidade?: string;
+  /** Clicar (ou Enter) em qualquer parte da linha abre o registro. */
+  aoAbrirLinha?: (linha: T) => void;
+  /** Cabeçalho em cinza escuro (lista de solicitações). */
+  cabecalhoEscuro?: boolean;
 }) {
   const [termo, setTermo] = React.useState("");
   const filtradas = React.useMemo(() => {
@@ -104,7 +110,10 @@ export function DataTable<T>({
                   key={c.chave}
                   scope="col"
                   className={cn(
-                    "sticky top-0 z-10 h-9 border-b border-border bg-muted px-3 text-left font-normal whitespace-nowrap texto-rotulo text-muted-foreground",
+                    "sticky top-0 z-10 h-9 border-b border-border px-3 text-left font-normal whitespace-nowrap texto-rotulo",
+                    cabecalhoEscuro
+                      ? "bg-tabela-cabecalho text-tabela-cabecalho-foreground"
+                      : "bg-muted text-muted-foreground",
                     (c.numero || c.acoes) && "text-right",
                   )}
                 >
@@ -128,7 +137,20 @@ export function DataTable<T>({
                   <tr
                     key={chaveLinha(l)}
                     style={{ "--i": i } as React.CSSProperties}
-                    className="group/linha fluido hover:bg-muted"
+                    className={cn(
+                      "group/linha fluido hover:bg-muted",
+                      aoAbrirLinha &&
+                        "cursor-pointer focus-visible:bg-muted focus-visible:outline-none",
+                    )}
+                    {...(aoAbrirLinha
+                      ? {
+                          tabIndex: 0,
+                          onClick: () => aoAbrirLinha(l),
+                          onKeyDown: (e: React.KeyboardEvent) => {
+                            if (e.key === "Enter") aoAbrirLinha(l);
+                          },
+                        }
+                      : {})}
                   >
                     {colunas.map((c) => (
                       <td

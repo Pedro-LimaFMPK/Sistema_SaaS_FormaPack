@@ -8,6 +8,7 @@ import { EstadoVazio } from "@/components/ds/EstadoVazio";
 import { Field } from "@/components/ds/Field";
 import { Pagina } from "@/components/layout/Pagina";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { SelectNativo } from "@/components/ui/select-nativo";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -23,6 +24,8 @@ import {
   dataHora,
   dataSimples,
   pedeFornecedor,
+  FORNECEDOR_OUTRO,
+  nomeFornecedor,
   nomeProduto,
   paraBanco,
   paraRascunho,
@@ -61,6 +64,7 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
   const [motivo, setMotivo] = useState("");
   const [avancando, setAvancando] = useState(false);
   const [fornecedor, setFornecedor] = useState("");
+  const [outroNome, setOutroNome] = useState("");
   const [salvando, setSalvando] = useState(false);
   const s = q.data;
 
@@ -126,10 +130,14 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
 
   async function avancar() {
     if (!proximo) return;
+    if (precisaFornecedor && fornecedor === FORNECEDOR_OUTRO && !outroNome.trim())
+      return void toast.error("Digite onde a compra foi feita (ex.: Mercado Livre).");
     if (precisaFornecedor && !fornecedor)
       return void toast.error("Escolha o fornecedor da compra.");
     const mudanca: Record<string, unknown> = { status: proximo };
-    if (precisaFornecedor) mudanca.fornecedor_id = fornecedor;
+    if (precisaFornecedor && fornecedor === FORNECEDOR_OUTRO)
+      mudanca.fornecedor_outro = outroNome.trim();
+    else if (precisaFornecedor) mudanca.fornecedor_id = fornecedor;
     if (await gravar(mudanca, `Status: ${ROTULO_STATUS[proximo]}.`)) setAvancando(false);
   }
 
@@ -171,6 +179,7 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
           variant="destaque"
           onClick={() => {
             setFornecedor("");
+            setOutroNome("");
             setAvancando(true);
           }}
         >
@@ -203,7 +212,7 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
               {s.tem_os ? `Sim · O.S. ${s.numero_os}` : "Não"}
             </LinhaResumo>
             <LinhaResumo rotulo="Fornecedor">
-              {s.fornecedor?.nome ?? "Ainda não definido"}
+              {nomeFornecedor(s) ?? "Ainda não definido"}
             </LinhaResumo>
             <LinhaResumo rotulo="Solicitante">{s.solicitante_nome}</LinhaResumo>
             <LinhaResumo rotulo="Tipo">{ROTULO_TIPO[s.tipo]}</LinhaResumo>
@@ -293,6 +302,19 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
           {precisaFornecedor ? (
             <div className="flex flex-col gap-2">
               <SeletorFornecedor s={s} valor={fornecedor} aoMudar={setFornecedor} />
+              {fornecedor === FORNECEDOR_OUTRO ? (
+                <Field
+                  id="sol-fornecedor-outro"
+                  rotulo="Onde foi comprado *"
+                  ajuda="Ex.: Mercado Livre, Amazon, loja do bairro."
+                >
+                  <Input
+                    autoFocus
+                    value={outroNome}
+                    onChange={(e) => setOutroNome(e.target.value)}
+                  />
+                </Field>
+              ) : null}
               <p className="texto-small text-muted-foreground">
                 Confira antes de confirmar: depois desta etapa o fornecedor não pode ser trocado.
               </p>
@@ -302,7 +324,7 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
               <p>
                 {ROTULO_STATUS[s.status]} → {ROTULO_STATUS[proximo]}
               </p>
-              {s.fornecedor ? <p>Fornecedor: {s.fornecedor.nome}</p> : null}
+              {nomeFornecedor(s) ? <p>Fornecedor: {nomeFornecedor(s)}</p> : null}
             </div>
           )}
         </DialogoFormulario>
@@ -332,6 +354,7 @@ function SeletorFornecedor({
     >
       <SelectNativo value={valor} onChange={(e) => aoMudar(e.target.value)}>
         <option value="">{q.isLoading ? "Carregando…" : "Escolha o fornecedor"}</option>
+        <option value={FORNECEDOR_OUTRO}>Outros (digitar onde comprou)</option>
         {fornecem.length ? (
           <optgroup label="Fornecem este insumo">
             {fornecem.map((f) => (

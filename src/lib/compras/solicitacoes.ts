@@ -30,6 +30,8 @@ export interface Solicitacao {
   observacao: string | null;
   status: StatusSolicitacao;
   fornecedor_id: string | null;
+  /** Onde comprou, quando não é fornecedor cadastrado (ex.: Mercado Livre). */
+  fornecedor_outro: string | null;
   motivo_cancelamento: string | null;
   solicitante_id: string;
   solicitante_nome: string | null;
@@ -200,6 +202,12 @@ export function paraRascunho(s: Solicitacao): Rascunho {
     observacao: s.observacao ?? "",
   };
 }
+
+/** Fornecedor cadastrado ou o nome digitado em "Outros". */
+export const nomeFornecedor = (s: Solicitacao) => s.fornecedor?.nome ?? s.fornecedor_outro ?? null;
+
+/** Valor da opção "Outros" na lista de fornecedores. */
+export const FORNECEDOR_OUTRO = "__outro";
 
 export const nomeProduto = (s: Solicitacao) =>
   (s.tipo === "producao" ? s.insumo?.nome : s.descricao) ?? "Sem produto";

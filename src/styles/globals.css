@@ -218,6 +218,9 @@
   --duracao-tela: 650ms;
   --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
   --curva-tela: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Cabeçalho escuro de tabela (pedido do Pedro, 22/12/2026: lista de solicitações). */
+  --tabela-cabecalho: var(--cinza-700);
+  --tabela-cabecalho-foreground: var(--cinza-50);
 }
 
 /* ---------- 3) Tokens expostos ao Tailwind ---------- */
@@ -238,6 +241,8 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-muted: var(--muted);
+  --color-tabela-cabecalho: var(--tabela-cabecalho);
+  --color-tabela-cabecalho-foreground: var(--tabela-cabecalho-foreground);
   --color-muted-foreground: var(--muted-foreground);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);

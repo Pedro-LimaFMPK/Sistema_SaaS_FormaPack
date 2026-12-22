@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Plus, Wrench } from "lucide-react";
 import { DataTable, type Coluna } from "@/components/ds/DataTable";
 import { Pagina } from "@/components/layout/Pagina";
@@ -32,6 +32,7 @@ export default function TelaSolicitacoes({ modulo, secao }: PropsTela) {
   const q = useSolicitacoes();
   const perm = usePermissoesCompras();
   const [filtro, setFiltro] = useState(TODAS);
+  const navigate = useNavigate();
 
   const linhas = useMemo(() => {
     const todas = q.data ?? [];
@@ -45,6 +46,7 @@ export default function TelaSolicitacoes({ modulo, secao }: PropsTela) {
       to="/$modulo/$secao/$id"
       params={{ modulo: modulo.slug, secao: secao.slug, id: s.id }}
       className="text-foreground underline-offset-4 hover:underline"
+      onClick={(e) => e.stopPropagation()}
     >
       {conteudo}
     </Link>
@@ -133,6 +135,13 @@ export default function TelaSolicitacoes({ modulo, secao }: PropsTela) {
           );
         }}
         unidade="solicitações"
+        cabecalhoEscuro
+        aoAbrirLinha={(s) =>
+          void navigate({
+            to: "/$modulo/$secao/$id",
+            params: { modulo: modulo.slug, secao: secao.slug, id: s.id },
+          })
+        }
         barra={
           <SelectNativo
             aria-label="Filtrar por status"
