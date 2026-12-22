@@ -1,0 +1,222 @@
+/**
+ * Solicitações de compra (D-031): um produto por solicitação.
+ * As regras valem no banco (gatilho e RLS); aqui ficam os rótulos, a ordem dos
+ * status e as mesmas regras para a tela mostrar só os botões que funcionam.
+ */
+
+export type TipoSolicitacao = "producao" | "facilities";
+export type Prioridade = "baixa" | "media" | "alta" | "urgente";
+export type StatusSolicitacao =
+  | "aguardando_aprovacao"
+  | "em_andamento"
+  | "aguardando_pagamento"
+  | "aguardando_chegada"
+  | "finalizado"
+  | "cancelado";
+
+export interface Solicitacao {
+  id: string;
+  numero: number;
+  tipo: TipoSolicitacao;
+  insumo_id: string | null;
+  descricao: string | null;
+  quantidade: number;
+  unidade: string;
+  medida: string | null;
+  tem_os: boolean;
+  numero_os: string | null;
+  prioridade: Prioridade;
+  data_ideal: string | null;
+  observacao: string | null;
+  status: StatusSolicitacao;
+  fornecedor_id: string | null;
+  motivo_cancelamento: string | null;
+  solicitante_id: string;
+  solicitante_nome: string | null;
+  created_at: string;
+  aprovado_em: string | null;
+  finalizado_em: string | null;
+  cancelado_em: string | null;
+  insumo?: { nome: string | null; grupo_id: string | null } | null;
+  fornecedor?: { nome: string } | null;
+}
+
+export interface PermissoesCompras {
+  gerir: boolean;
+  ver_todas: boolean;
+  usuario: string | null;
+}
+
+/** Campos que quem abre preenche (e edita enquanto aguarda aprovação). */
+export interface Rascunho {
+  insumo_id: string;
+  descricao: string;
+  quantidade: string;
+  unidade: string;
+  medida: string;
+  tem_os: boolean;
+  numero_os: string;
+  prioridade: Prioridade | "";
+  data_ideal: string;
+  observacao: string;
+}
+
+export const RASCUNHO_VAZIO: Rascunho = {
+  insumo_id: "",
+  descricao: "",
+  quantidade: "",
+  unidade: "",
+  medida: "",
+  tem_os: false,
+  numero_os: "",
+  prioridade: "",
+  data_ideal: "",
+  observacao: "",
+};
+
+export const ORDEM_STATUS: StatusSolicitacao[] = [
+  "aguardando_aprovacao",
+  "em_andamento",
+  "aguardando_pagamento",
+  "aguardando_chegada",
+  "finalizado",
+];
+
+export const ROTULO_STATUS: Record<StatusSolicitacao, string> = {
+  aguardando_aprovacao: "Aguardando aprovação",
+  em_andamento: "Em andamento",
+  aguardando_pagamento: "Aguardando pagamento",
+  aguardando_chegada: "Aguardando chegada",
+  finalizado: "Finalizado",
+  cancelado: "Cancelado",
+};
+
+export const ROTULO_TIPO: Record<TipoSolicitacao, string> = {
+  producao: "Produção",
+  facilities: "Facilities",
+};
+
+export const PRIORIDADES: { valor: Prioridade; rotulo: string }[] = [
+  { valor: "baixa", rotulo: "Baixa" },
+  { valor: "media", rotulo: "Média" },
+  { valor: "alta", rotulo: "Alta" },
+  { valor: "urgente", rotulo: "Urgente" },
+];
+export const rotuloPrioridade = (p: Prioridade) =>
+  PRIORIDADES.find((x) => x.valor === p)?.rotulo ?? p;
+
+export const UNIDADES = [
+  "un",
+  "kg",
+  "g",
+  "rolo",
+  "m",
+  "m²",
+  "folha",
+  "caixa",
+  "pacote",
+  "litro",
+  "galão",
+  "serviço",
+];
+
+export const encerrada = (s: StatusSolicitacao) => s === "finalizado" || s === "cancelado";
+
+export function proximoStatus(s: StatusSolicitacao): StatusSolicitacao | null {
+  const i = ORDEM_STATUS.indexOf(s);
+  return i >= 0 && i < ORDEM_STATUS.length - 1 ? ORDEM_STATUS[i + 1]! : null;
+}
+
+/** O próximo status exige o fornecedor (a partir de "aguardando pagamento"). */
+export const exigeFornecedor = (s: StatusSolicitacao | null) =>
+  s === "aguardando_pagamento" || s === "aguardando_chegada" || s === "finalizado";
+
+export const eDono = (s: Pick<Solicitacao, "solicitante_id">, p: PermissoesCompras | undefined) =>
+  !!p?.usuario && s.solicitante_id === p.usuario;
+
+export const podeEditar = (s: Solicitacao, p: PermissoesCompras | undefined) =>
+  s.status === "aguardando_aprovacao" && eDono(s, p);
+
+export const podeCancelar = (s: Solicitacao, p: PermissoesCompras | undefined) =>
+  !encerrada(s.status) && (!!p?.gerir || (s.status === "aguardando_aprovacao" && eDono(s, p)));
+
+export const podeAvancar = (s: Solicitacao, p: PermissoesCompras | undefined) =>
+  !!p?.gerir && proximoStatus(s.status) !== null && !encerrada(s.status);
+
+/** "1,5" ou "1.5" → 1.5; inválido → null. */
+export function lerQuantidade(t: string): number | null {
+  const s = t.trim();
+  // Com vírgula, o ponto é separador de milhar ("1.200,5"); sem vírgula, é decimal ("2.5").
+  const n = Number(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s);
+  return s && Number.isFinite(n) && n > 0 ? n : null;
+}
+
+export type ErrosRascunho = Partial<Record<keyof Rascunho, string>>;
+
+/** Erros que dizem como corrigir; vazio quando pode seguir. */
+export function validar(r: Rascunho, tipo: TipoSolicitacao): ErrosRascunho {
+  const e: ErrosRascunho = {};
+  if (tipo === "producao" && !r.insumo_id) e.insumo_id = "Escolha o insumo.";
+  if (tipo === "facilities" && !r.descricao.trim()) e.descricao = "Descreva o que precisa comprar.";
+  if (lerQuantidade(r.quantidade) === null) e.quantidade = "Informe uma quantidade maior que zero.";
+  if (!r.unidade) e.unidade = "Escolha a unidade.";
+  if (r.tem_os && !r.numero_os.trim()) e.numero_os = "Informe o número da O.S.";
+  if (!r.prioridade) e.prioridade = "Escolha a prioridade.";
+  return e;
+}
+
+/** Linha para gravar no banco (o gatilho completa solicitante, status e datas). */
+export function paraBanco(r: Rascunho, tipo: TipoSolicitacao) {
+  const vazio = (v: string) => v.trim() || null;
+  return {
+    tipo,
+    insumo_id: tipo === "producao" ? r.insumo_id || null : null,
+    descricao: tipo === "facilities" ? vazio(r.descricao) : null,
+    quantidade: lerQuantidade(r.quantidade)!,
+    unidade: r.unidade,
+    medida: vazio(r.medida),
+    tem_os: r.tem_os,
+    numero_os: r.tem_os ? vazio(r.numero_os) : null,
+    prioridade: r.prioridade as Prioridade,
+    data_ideal: r.data_ideal || null,
+    observacao: vazio(r.observacao),
+  };
+}
+
+export function paraRascunho(s: Solicitacao): Rascunho {
+  return {
+    insumo_id: s.insumo_id ?? "",
+    descricao: s.descricao ?? "",
+    quantidade: String(s.quantidade).replace(".", ","),
+    unidade: s.unidade,
+    medida: s.medida ?? "",
+    tem_os: s.tem_os,
+    numero_os: s.numero_os ?? "",
+    prioridade: s.prioridade,
+    data_ideal: s.data_ideal ?? "",
+    observacao: s.observacao ?? "",
+  };
+}
+
+export const nomeProduto = (s: Solicitacao) =>
+  (s.tipo === "producao" ? s.insumo?.nome : s.descricao) ?? "Sem produto";
+
+export function textoQuantidade(q: number, unidade: string, medida?: string | null) {
+  const n = q.toLocaleString("pt-BR", { maximumFractionDigits: 3 });
+  return `${n} ${unidade}${medida ? ` · ${medida}` : ""}`;
+}
+
+const FUSO = "America/Sao_Paulo";
+export const dataHora = (iso: string | null) =>
+  iso
+    ? new Date(iso).toLocaleString("pt-BR", {
+        timeZone: FUSO,
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      })
+    : null;
+/** Data sem hora ("2026-12-30") → "30/12/2026", sem mudar o dia por fuso. */
+export const dataSimples = (d: string | null) => (d ? d.split("-").reverse().join("/") : null);

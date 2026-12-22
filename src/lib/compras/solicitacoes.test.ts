@@ -1,0 +1,113 @@
+import { describe, expect, it } from "vitest";
+import {
+  RASCUNHO_VAZIO,
+  dataSimples,
+  exigeFornecedor,
+  lerQuantidade,
+  paraBanco,
+  podeAvancar,
+  podeCancelar,
+  podeEditar,
+  proximoStatus,
+  validar,
+  type PermissoesCompras,
+  type Solicitacao,
+} from "./solicitacoes";
+
+const base = {
+  id: "s1",
+  numero: 1,
+  tipo: "producao",
+  insumo_id: "i1",
+  descricao: null,
+  quantidade: 3,
+  unidade: "rolo",
+  medida: null,
+  tem_os: false,
+  numero_os: null,
+  prioridade: "alta",
+  data_ideal: null,
+  observacao: null,
+  status: "aguardando_aprovacao",
+  fornecedor_id: null,
+  motivo_cancelamento: null,
+  solicitante_id: "dono",
+  solicitante_nome: "Fulano",
+  created_at: "2026-12-22T12:00:00Z",
+  aprovado_em: null,
+  finalizado_em: null,
+  cancelado_em: null,
+} as Solicitacao;
+
+const dono: PermissoesCompras = { gerir: false, ver_todas: false, usuario: "dono" };
+const compras: PermissoesCompras = { gerir: true, ver_todas: true, usuario: "outro" };
+const gestor: PermissoesCompras = { gerir: false, ver_todas: true, usuario: "gestor" };
+
+describe("status", () => {
+  it("segue a ordem e para no finalizado", () => {
+    expect(proximoStatus("aguardando_aprovacao")).toBe("em_andamento");
+    expect(proximoStatus("aguardando_chegada")).toBe("finalizado");
+    expect(proximoStatus("finalizado")).toBeNull();
+    expect(proximoStatus("cancelado")).toBeNull();
+  });
+  it("fornecedor é exigido a partir de aguardando pagamento", () => {
+    expect(exigeFornecedor("em_andamento")).toBe(false);
+    expect(exigeFornecedor("aguardando_pagamento")).toBe(true);
+  });
+});
+
+describe("quem pode", () => {
+  it("dono edita e cancela só enquanto aguarda aprovação", () => {
+    expect(podeEditar(base, dono)).toBe(true);
+    expect(podeCancelar(base, dono)).toBe(true);
+    const andamento = { ...base, status: "em_andamento" as const };
+    expect(podeEditar(andamento, dono)).toBe(false);
+    expect(podeCancelar(andamento, dono)).toBe(false);
+  });
+  it("Compras avança e cancela, mas não edita o pedido de outro", () => {
+    expect(podeAvancar(base, compras)).toBe(true);
+    expect(podeCancelar({ ...base, status: "aguardando_chegada" }, compras)).toBe(true);
+    expect(podeEditar(base, compras)).toBe(false);
+  });
+  it("gestor só acompanha; encerrada não muda", () => {
+    expect(podeAvancar(base, gestor)).toBe(false);
+    expect(podeCancelar(base, gestor)).toBe(false);
+    expect(podeAvancar({ ...base, status: "finalizado" }, compras)).toBe(false);
+    expect(podeCancelar({ ...base, status: "cancelado" }, compras)).toBe(false);
+  });
+});
+
+describe("formulário", () => {
+  it("lê quantidade com vírgula ou ponto", () => {
+    expect(lerQuantidade("1,5")).toBe(1.5);
+    expect(lerQuantidade("2.5")).toBe(2.5);
+    expect(lerQuantidade("1.200,5")).toBe(1200.5);
+    expect(lerQuantidade("0")).toBeNull();
+    expect(lerQuantidade("abc")).toBeNull();
+  });
+  it("aponta o que falta", () => {
+    const e = validar({ ...RASCUNHO_VAZIO, tem_os: true }, "producao");
+    expect(Object.keys(e).sort()).toEqual(
+      ["insumo_id", "numero_os", "prioridade", "quantidade", "unidade"].sort(),
+    );
+    expect(validar(RASCUNHO_VAZIO, "facilities").descricao).toBeDefined();
+  });
+  it("grava só o campo do tipo e a O.S. quando marcada", () => {
+    const r = {
+      ...RASCUNHO_VAZIO,
+      insumo_id: "i1",
+      descricao: "não vai",
+      quantidade: "3",
+      unidade: "rolo",
+      numero_os: "123",
+      prioridade: "alta" as const,
+    };
+    const linha = paraBanco(r, "producao");
+    expect(linha.descricao).toBeNull();
+    expect(linha.numero_os).toBeNull();
+    expect(linha.quantidade).toBe(3);
+  });
+  it("data sem hora não muda de dia", () => {
+    expect(dataSimples("2026-12-30")).toBe("30/12/2026");
+  });
+});

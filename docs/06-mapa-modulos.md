@@ -13,7 +13,7 @@ Tela inicial com acesso aos módulos. Cada usuário vê só os módulos do seu p
 | Módulo | Seções | Origem |
 |---|---|---|
 | **Comercial** | **Gerenciamento de contas** (área principal: carteira por marca, radar de pendências, funil, faturamento e comissões, com Clientes e Métricas comerciais em abas — D-028), Sistema S.O.D. (abertura da solicitação), Item de repetição, Sistema de Orçamento, Gestão de Pedidos, Previsões de entrega | 🟢 S1 |
-| **Compras** | Facilities 🆕, Substratos 🆕 (fornecedores e insumos em Cadastros, D-030) | Misto |
+| **Compras** | Solicitações, Substratos (insumo para produção) e Facilities (manutenção) 🟢 D-031; Entrada e saída de insumos 🆕 (fornecedores e insumos em Cadastros, D-030) | Misto |
 | **Produção** | **Pré-Impressão / Desenvolvimento** 🟢 S1 (recebe as S.O.D. do Comercial; prototipagem, ficha F8, catálogo de facas, aprovação de arte), **PCP** 🟢 S1 (ordens, HUB O.S., métricas, painel de TV), Almoxarifado, Qualidade, Corte/Refile, Impressão Offset, Impressão Silk (inclui Verniz), Laminação, Corte e Vinco, Hotstamping, **Fresa**, Colagem Automática, **Montagem de Caixa Rígida**, Acabamento 🆕. Cada setor com apontamento por QR Code | Misto |
 | **Estoque** | Controle de estoque (entrada e retirada) 🟢 S1 (tela existente), Lista de itens ativos/inativos 🟢 S2 (produtos e histórico de movimentação) | 🟢 parcial |
 | **Expedição** | Solicitações e controle de entregas 🟢 S2, Rotas, motoristas e veículos 🟢 S2, Paletização 💡🆕 | Misto |

@@ -149,6 +149,13 @@
 **Pendente:** regra dos papéis (Júlio e Compras); cadastro e edição de insumos e ligações na tela; solicitação de compra.
 **Motivo:** o mesmo material aparecia várias vezes (um por fornecedor e por medida), o que dificultava achar e comprar.
 
+## D-031 · 22/12/2026 · Pedro
+**Decisão:** Compras passa a ter **solicitações de compra**, um produto por solicitação. Menu: Solicitações (acompanhar), Substratos (pedir insumo para a produção, escolhido no cadastro) e Facilities (pedir peças e manutenção da empresa, descritas em texto). Campos: produto, quantidade, unidade, medida, tem O.S.? (sim/não e número), prioridade (baixa, média, alta, urgente), data ideal na fábrica e observação sem limite. Antes de enviar, um resumo pede confirmação.
+**Status, em sequência:** Aguardando aprovação → Em andamento → Aguardando pagamento → Aguardando chegada → Finalizado, mais Cancelado. Datas gravadas pelo banco: abertura, aprovação (ao entrar em andamento), finalização e cancelamento.
+**Quem faz o quê:** quem abriu vê as suas, edita e cancela só enquanto aguarda aprovação; gestor e administrador veem todas; Compras vê todas, muda o status um passo por vez, informa o fornecedor (obrigatório a partir de Aguardando pagamento) e pode cancelar. Enquanto não houver setores de usuário, "Compras" é o administrador; depois, o setor `compras`. Regras no banco (gatilho e RLS), migração 20261222120000.
+**Pendente:** vários produtos por solicitação (Pedro avaliando); ligar o número da O.S. à tabela de O.S. quando existir; entrada e saída de insumos.
+**Motivo:** organizar as compras da fábrica com responsável, prazo e histórico de cada pedido.
+
 ---
 
 ## Prompt padrão de fim de conversa

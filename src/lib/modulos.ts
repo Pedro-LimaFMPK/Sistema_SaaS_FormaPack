@@ -106,15 +106,21 @@ export const MODULOS: Modulo[] = [
     cor: "bg-destaque text-destaque-foreground",
     secoes: [
       {
-        slug: "facilities",
-        nome: "Facilities",
-        descricao: "Compras e serviços de manutenção da empresa.",
+        slug: "solicitacoes",
+        nome: "Solicitações",
+        descricao: "Acompanhe as solicitações de compra.",
         origem: "novo",
       },
       {
         slug: "substratos",
         nome: "Substratos",
-        descricao: "Compra de substratos e reserva para as O.S.",
+        descricao: "Solicite insumo para a produção.",
+        origem: "novo",
+      },
+      {
+        slug: "facilities",
+        nome: "Facilities",
+        descricao: "Solicite peças e serviços de manutenção da empresa (ex.: lâmpada queimada).",
         origem: "novo",
       },
     ],
