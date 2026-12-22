@@ -24,6 +24,17 @@
 - [ ] Confirmar duplicados: "Agabê" × "Agabê/ screen"; "Progresso Fitas" × "COMPLEMENTUM / Progresso". — a definir
 - [ ] Nomear os 32 insumos sem nome e classificar os 13 do grupo "Não encontrado". — a definir
 - [ ] Explicar a coluna "FRETE" da planilha (0, 100, Retirada). — a definir
+- [ ] Planilha de bobinas de hot stamping (fabricante, código, cor) para Crown, MP do Brasil e Kurz. — Compras
+- [ ] Regra dos papéis no cadastro de insumos (juntar ou não, como o BOPP). — Pedro, Júlio, Compras
+- [ ] Vários produtos por solicitação de compra? — Pedro
+
+## Compras — ligações com outros módulos (módulo fechado em 22/12/2026)
+- [ ] **Estoque:** ao mover uma solicitação para Finalizado, o Almoxarifado dá entrada do insumo no estoque; consultar o estoque antes de abrir solicitação (D-031). — próxima etapa
+- [ ] **Financeiro:** usar a tela Pagamentos (D-033) no fluxo de pagamento; Financeiro mover "Aguardando pagamento" → "Aguardando chegada". — próxima etapa
+- [ ] **Usuários e setores:** cadastrar os setores `pcp`, `compras`, `financeiro` (e Almoxarifado) e os cargos; até lá, todos são administradores e veem tudo, inclusive valores (D-024, D-032). — Júlio
+- [ ] Ligar o número da O.S. da solicitação à tabela de O.S. quando existir. — a definir
+- [ ] Esconder do menu as seções restritas (Pagamentos) para quem não tem acesso. — a definir
+- [ ] Cadastro e edição de insumos pela tela (hoje só consulta). — a definir
 
 ## Custos e prazos — Orçamento e PCP
 - [ ] Informar **custo/hora e tempo de acerto dos 29 equipamentos** (sem isso o orçamento não calcula custo de máquina) e a produtividade das 3 guilhotinas. — Pedro

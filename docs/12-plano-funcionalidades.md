@@ -26,6 +26,7 @@
 | Financeiro → Etiquetas e romaneios | S2 `/romaneios`, `/etiquetas` |
 | Financeiro → Documentos e vencimentos | S2 `/documentos`, `/documentos/novo`, `/planner` |
 | ~~Compras → Cotações e avaliação~~ | Retirada (D-029) |
+| Compras → Solicitações, Pagamentos, Substratos, Facilities | **Novo, concluído em 22/12/2026** (D-030 a D-033); falta ligar ao Estoque e ao Financeiro |
 | Estoque → Itens | S2 produtos + extrato Kardex |
 | Cadastros | S1 `/cadastros` (substratos, acabamentos, equipamentos, importador, manutenção de anexos) + S2 produtos, emissores |
 | Configurações | S2 `/configuracoes` (usuários, setores, auditoria) |
