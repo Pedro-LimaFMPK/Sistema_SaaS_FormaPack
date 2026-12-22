@@ -4,6 +4,7 @@ import {
   dataSimples,
   pedeFornecedor,
   lerQuantidade,
+  moeda,
   paraBanco,
   podeAvancar,
   podeCancelar,
@@ -108,6 +109,10 @@ describe("formulário", () => {
     expect(linha.descricao).toBeNull();
     expect(linha.numero_os).toBeNull();
     expect(linha.quantidade).toBe(3);
+  });
+  it("valor em reais", () => {
+    expect(moeda(89.9)).toMatch(/R\$\s?89,90/);
+    expect(moeda(null)).toBeNull();
   });
   it("data sem hora não muda de dia", () => {
     expect(dataSimples("2026-12-30")).toBe("30/12/2026");

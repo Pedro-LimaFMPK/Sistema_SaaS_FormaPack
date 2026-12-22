@@ -32,6 +32,8 @@ export interface Solicitacao {
   fornecedor_id: string | null;
   /** Onde comprou, quando não é fornecedor cadastrado (ex.: Mercado Livre). */
   fornecedor_outro: string | null;
+  /** Valor total da compra, informado por Compras com o fornecedor. */
+  valor_total: number | null;
   motivo_cancelamento: string | null;
   solicitante_id: string;
   solicitante_nome: string | null;
@@ -216,6 +218,12 @@ export function textoQuantidade(q: number, unidade: string, medida?: string | nu
   const n = q.toLocaleString("pt-BR", { maximumFractionDigits: 3 });
   return `${n} ${unidade}${medida ? ` · ${medida}` : ""}`;
 }
+
+/** R$ 1.234,56; nulo → null. */
+export const moeda = (v: number | null) =>
+  v === null || v === undefined
+    ? null
+    : Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 const FUSO = "America/Sao_Paulo";
 export const dataHora = (iso: string | null) =>

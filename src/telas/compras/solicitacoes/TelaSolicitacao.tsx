@@ -25,6 +25,8 @@ import {
   dataSimples,
   pedeFornecedor,
   FORNECEDOR_OUTRO,
+  lerQuantidade,
+  moeda,
   nomeFornecedor,
   nomeProduto,
   paraBanco,
@@ -65,6 +67,7 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
   const [avancando, setAvancando] = useState(false);
   const [fornecedor, setFornecedor] = useState("");
   const [outroNome, setOutroNome] = useState("");
+  const [valor, setValor] = useState("");
   const [salvando, setSalvando] = useState(false);
   const s = q.data;
 
@@ -132,9 +135,13 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
     if (!proximo) return;
     if (precisaFornecedor && fornecedor === FORNECEDOR_OUTRO && !outroNome.trim())
       return void toast.error("Digite onde a compra foi feita (ex.: Mercado Livre).");
+    const valorNum = lerQuantidade(valor);
+    if (precisaFornecedor && valorNum === null)
+      return void toast.error("Informe o valor total da compra.");
     if (precisaFornecedor && !fornecedor)
       return void toast.error("Escolha o fornecedor da compra.");
     const mudanca: Record<string, unknown> = { status: proximo };
+    if (precisaFornecedor) mudanca.valor_total = valorNum;
     if (precisaFornecedor && fornecedor === FORNECEDOR_OUTRO)
       mudanca.fornecedor_outro = outroNome.trim();
     else if (precisaFornecedor) mudanca.fornecedor_id = fornecedor;
@@ -180,6 +187,7 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
           onClick={() => {
             setFornecedor("");
             setOutroNome("");
+            setValor("");
             setAvancando(true);
           }}
         >
@@ -213,6 +221,9 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
             </LinhaResumo>
             <LinhaResumo rotulo="Fornecedor">
               {nomeFornecedor(s) ?? "Ainda não definido"}
+            </LinhaResumo>
+            <LinhaResumo rotulo="Valor total da compra">
+              {moeda(s.valor_total) ?? "Ainda não definido"}
             </LinhaResumo>
             <LinhaResumo rotulo="Solicitante">{s.solicitante_nome}</LinhaResumo>
             <LinhaResumo rotulo="Tipo">{ROTULO_TIPO[s.tipo]}</LinhaResumo>
@@ -315,8 +326,21 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
                   />
                 </Field>
               ) : null}
+              <Field
+                id="sol-valor"
+                rotulo="Valor total da compra (R$) *"
+                ajuda="O valor cotado. O Financeiro usa para o pagamento."
+              >
+                <Input
+                  inputMode="decimal"
+                  placeholder="0,00"
+                  value={valor}
+                  onChange={(e) => setValor(e.target.value)}
+                />
+              </Field>
               <p className="texto-small text-muted-foreground">
-                Confira antes de confirmar: depois desta etapa o fornecedor não pode ser trocado.
+                Confira antes de confirmar: depois desta etapa fornecedor e valor não podem ser
+                trocados.
               </p>
             </div>
           ) : (
@@ -325,6 +349,7 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
                 {ROTULO_STATUS[s.status]} → {ROTULO_STATUS[proximo]}
               </p>
               {nomeFornecedor(s) ? <p>Fornecedor: {nomeFornecedor(s)}</p> : null}
+              {s.valor_total !== null ? <p>Valor: {moeda(s.valor_total)}</p> : null}
             </div>
           )}
         </DialogoFormulario>
