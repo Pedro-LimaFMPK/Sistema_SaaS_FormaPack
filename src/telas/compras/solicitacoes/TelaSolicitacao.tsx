@@ -22,7 +22,7 @@ import {
   ROTULO_TIPO,
   dataHora,
   dataSimples,
-  exigeFornecedor,
+  pedeFornecedor,
   nomeProduto,
   paraBanco,
   paraRascunho,
@@ -122,7 +122,7 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
   }
 
   const proximo = proximoStatus(s.status);
-  const precisaFornecedor = exigeFornecedor(proximo);
+  const precisaFornecedor = pedeFornecedor(proximo);
 
   async function avancar() {
     if (!proximo) return;
@@ -170,7 +170,7 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
         <Button
           variant="destaque"
           onClick={() => {
-            setFornecedor(s.fornecedor_id ?? "");
+            setFornecedor("");
             setAvancando(true);
           }}
         >
@@ -291,11 +291,19 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
           aoSalvar={() => void avancar()}
         >
           {precisaFornecedor ? (
-            <SeletorFornecedor s={s} valor={fornecedor} aoMudar={setFornecedor} />
+            <div className="flex flex-col gap-2">
+              <SeletorFornecedor s={s} valor={fornecedor} aoMudar={setFornecedor} />
+              <p className="texto-small text-muted-foreground">
+                Confira antes de confirmar: depois desta etapa o fornecedor não pode ser trocado.
+              </p>
+            </div>
           ) : (
-            <p className="text-muted-foreground">
-              {ROTULO_STATUS[s.status]} → {ROTULO_STATUS[proximo]}
-            </p>
+            <div className="flex flex-col gap-1 text-muted-foreground">
+              <p>
+                {ROTULO_STATUS[s.status]} → {ROTULO_STATUS[proximo]}
+              </p>
+              {s.fornecedor ? <p>Fornecedor: {s.fornecedor.nome}</p> : null}
+            </div>
           )}
         </DialogoFormulario>
       ) : null}

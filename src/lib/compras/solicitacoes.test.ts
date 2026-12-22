@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   RASCUNHO_VAZIO,
   dataSimples,
-  exigeFornecedor,
+  pedeFornecedor,
   lerQuantidade,
   paraBanco,
   podeAvancar,
@@ -50,9 +50,11 @@ describe("status", () => {
     expect(proximoStatus("finalizado")).toBeNull();
     expect(proximoStatus("cancelado")).toBeNull();
   });
-  it("fornecedor é exigido a partir de aguardando pagamento", () => {
-    expect(exigeFornecedor("em_andamento")).toBe(false);
-    expect(exigeFornecedor("aguardando_pagamento")).toBe(true);
+  it("fornecedor é pedido só na passagem para aguardando pagamento", () => {
+    expect(pedeFornecedor("em_andamento")).toBe(false);
+    expect(pedeFornecedor("aguardando_pagamento")).toBe(true);
+    expect(pedeFornecedor("aguardando_chegada")).toBe(false);
+    expect(pedeFornecedor("finalizado")).toBe(false);
   });
 });
 

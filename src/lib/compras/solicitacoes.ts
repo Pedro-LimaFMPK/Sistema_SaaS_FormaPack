@@ -127,9 +127,12 @@ export function proximoStatus(s: StatusSolicitacao): StatusSolicitacao | null {
   return i >= 0 && i < ORDEM_STATUS.length - 1 ? ORDEM_STATUS[i + 1]! : null;
 }
 
-/** O próximo status exige o fornecedor (a partir de "aguardando pagamento"). */
-export const exigeFornecedor = (s: StatusSolicitacao | null) =>
-  s === "aguardando_pagamento" || s === "aguardando_chegada" || s === "finalizado";
+/**
+ * O fornecedor é informado só ao passar para "aguardando pagamento"; depois disso
+ * ninguém o altera (nem Financeiro, nem Almoxarifado). O banco garante.
+ */
+export const pedeFornecedor = (proximo: StatusSolicitacao | null) =>
+  proximo === "aguardando_pagamento";
 
 export const eDono = (s: Pick<Solicitacao, "solicitante_id">, p: PermissoesCompras | undefined) =>
   !!p?.usuario && s.solicitante_id === p.usuario;

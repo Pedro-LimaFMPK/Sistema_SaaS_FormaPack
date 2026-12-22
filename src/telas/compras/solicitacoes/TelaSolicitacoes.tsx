@@ -22,6 +22,7 @@ import type { PropsTela } from "@/telas/registro";
 import { SeloPrioridade, SeloStatus } from "./componentes";
 
 const ABERTAS = "abertas";
+const TODAS = "todas";
 
 /**
  * Solicitações de compra (D-031). Cada um vê as suas; gestor, administrador e
@@ -30,12 +31,12 @@ const ABERTAS = "abertas";
 export default function TelaSolicitacoes({ modulo, secao }: PropsTela) {
   const q = useSolicitacoes();
   const perm = usePermissoesCompras();
-  const [filtro, setFiltro] = useState(ABERTAS);
+  const [filtro, setFiltro] = useState(TODAS);
 
   const linhas = useMemo(() => {
     const todas = q.data ?? [];
     if (filtro === ABERTAS) return todas.filter((s) => !encerrada(s.status));
-    if (filtro === "todas") return todas;
+    if (filtro === TODAS) return todas;
     return todas.filter((s) => s.status === filtro);
   }, [q.data, filtro]);
 
@@ -67,6 +68,12 @@ export default function TelaSolicitacoes({ modulo, secao }: PropsTela) {
           </span>
         </span>
       ),
+    },
+    {
+      chave: "os",
+      titulo: "O.S.",
+      codigo: true,
+      valor: (s) => (s.tem_os ? s.numero_os : "Sem O.S."),
     },
     {
       chave: "prio",
@@ -115,7 +122,7 @@ export default function TelaSolicitacoes({ modulo, secao }: PropsTela) {
         erro={q.error ? "Não foi possível carregar as solicitações." : null}
         chaveLinha={(s) => s.id}
         vazio="Nenhuma solicitação neste filtro."
-        placeholderBusca="Buscar por número, produto ou solicitante"
+        placeholderBusca="Buscar por número, O.S., produto ou solicitante"
         filtro={(s, t) => {
           const n = semAcento(t);
           return (
@@ -133,13 +140,13 @@ export default function TelaSolicitacoes({ modulo, secao }: PropsTela) {
             onChange={(e) => setFiltro(e.target.value)}
             className="w-56"
           >
+            <option value={TODAS}>Todas</option>
             <option value={ABERTAS}>Em aberto</option>
             {[...ORDEM_STATUS, "cancelado" as const].map((s) => (
               <option key={s} value={s}>
                 {ROTULO_STATUS[s]}
               </option>
             ))}
-            <option value="todas">Todas</option>
           </SelectNativo>
         }
       />
