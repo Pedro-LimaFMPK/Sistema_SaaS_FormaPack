@@ -5,6 +5,7 @@ import { TelaAcabamentos } from "@/components/cadastros/TelaAcabamentos";
 import { TelaClientes } from "@/components/cadastros/TelaClientes";
 import { TelaEquipamentos } from "@/components/cadastros/TelaEquipamentos";
 import { TelaFornecedores } from "@/components/cadastros/TelaFornecedores";
+import { TelaInsumos } from "@/components/cadastros/TelaInsumos";
 import { TelaImportarClientes } from "@/components/cadastros/TelaImportarClientes";
 import { TelaRepresentantes } from "@/components/cadastros/TelaRepresentantes";
 import { TelaSubstratos } from "@/components/cadastros/TelaSubstratos";
@@ -21,6 +22,7 @@ const TELAS: Record<string, ComponentType> = {
   clientes: TelaClientes,
   representantes: TelaRepresentantes,
   fornecedores: TelaFornecedores,
+  insumos: TelaInsumos,
   substratos: TelaSubstratos,
   acabamentos: TelaAcabamentos,
   equipamentos: TelaEquipamentos,

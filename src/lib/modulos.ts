@@ -101,20 +101,20 @@ export const MODULOS: Modulo[] = [
   {
     slug: "compras",
     nome: "Compras",
-    descricao: "Fornecedores, insumos, cotações e empenho",
+    descricao: "Fornecedores, insumos, facilities e substratos",
     icone: ShoppingCart,
     cor: "bg-destaque text-destaque-foreground",
     secoes: [
       {
         slug: "fornecedores",
         nome: "Fornecedores",
-        descricao: "Cadastro de fornecedores (planilha CADASTRO_FORNECEDORES).",
+        descricao: "Contato e insumos oferecidos por fornecedor.",
         origem: "planilha",
       },
       {
         slug: "insumos",
         nome: "Insumos",
-        descricao: "Insumos por fornecedor, com prazo e condição de pagamento.",
+        descricao: "Insumos por grupo e quem fornece cada um.",
         origem: "planilha",
       },
       {
@@ -125,7 +125,7 @@ export const MODULOS: Modulo[] = [
       },
       {
         slug: "substratos",
-        nome: "Compras e empenho de substratos",
+        nome: "Substratos",
         descricao: "Compra de substratos e reserva para as O.S.",
         origem: "novo",
       },
@@ -400,7 +400,7 @@ export const MODULOS: Modulo[] = [
       {
         slug: "insumos",
         nome: "Insumos",
-        descricao: "Insumos por fornecedor.",
+        descricao: "Insumos por grupo, com os fornecedores de cada um.",
         origem: "planilha",
       },
       {

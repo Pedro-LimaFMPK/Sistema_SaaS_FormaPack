@@ -1,6 +1,10 @@
+import { lazy } from "react";
 import type { RegistroModulo } from "@/telas/registro";
 
-/** Compras — seções ainda sem tela (Cotações e avaliação retiradas: D-029). */
+/** Compras (D-029, D-030). Facilities e Substratos ainda sem tela. */
 export default {
-  secoes: {},
+  secoes: {
+    fornecedores: lazy(() => import("./TelaFornecedoresCompras")),
+    insumos: lazy(() => import("./TelaInsumosCompras")),
+  },
 } satisfies RegistroModulo;

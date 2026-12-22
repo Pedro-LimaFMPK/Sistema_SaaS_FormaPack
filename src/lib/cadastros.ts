@@ -127,29 +127,10 @@ export const CADASTROS: Record<string, DefinicaoCadastro> = {
     ],
   },
   insumos: {
+    // A tela de insumos é TelaInsumos (D-030); esta definição serve só à contagem do HUB.
     tabela: "insumos",
     ordem: "nome",
-    relacao: {
-      tabela: "fornecedores",
-      chaveLocal: "fornecedor_id",
-      chaveRemota: "id",
-      campo: "nome",
-      alias: "fornecedor",
-    },
-    colunas: [
-      col("nome", "Insumo"),
-      col("grupo", "Grupo"),
-      col("fornecedor", "Fornecedor"),
-      col("prazo_entrega_dias", "Prazo", {
-        numero: true,
-        valor: (l) =>
-          inteiro(
-            l["prazo_entrega_dias"],
-            verdadeiro(l["prazo_dias_uteis"]) ? " dias úteis" : " dias",
-          ),
-      }),
-      col("condicao_pagamento", "Pagamento", { valor: (l) => rotulo(l["condicao_pagamento"]) }),
-    ],
+    colunas: [col("nome", "Insumo"), col("uso", "Uso")],
   },
   substratos: {
     tabela: "substratos",
