@@ -11,10 +11,7 @@ import { ROTULO_ORIGEM, acharModulo, acharSecao } from "@/lib/modulos";
 import { telaDaSecao } from "@/telas/registro";
 
 /** Cadastro mestre correspondente, quando a seção do módulo usa um. */
-const CADASTRO_LIGADO: Record<string, string> = {
-  "compras/fornecedores": "fornecedores",
-  "compras/insumos": "insumos",
-};
+const CADASTRO_LIGADO: Record<string, string> = {};
 
 export const Route = createFileRoute("/_app/$modulo/$secao")({
   loader: ({ params }) => {

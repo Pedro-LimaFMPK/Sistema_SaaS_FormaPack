@@ -101,22 +101,10 @@ export const MODULOS: Modulo[] = [
   {
     slug: "compras",
     nome: "Compras",
-    descricao: "Fornecedores, insumos, facilities e substratos",
+    descricao: "Solicitações de compra, facilities e substratos",
     icone: ShoppingCart,
     cor: "bg-destaque text-destaque-foreground",
     secoes: [
-      {
-        slug: "fornecedores",
-        nome: "Fornecedores",
-        descricao: "Contato e insumos oferecidos por fornecedor.",
-        origem: "planilha",
-      },
-      {
-        slug: "insumos",
-        nome: "Insumos",
-        descricao: "Insumos por grupo. Clique no grupo para ver o que há dentro.",
-        origem: "planilha",
-      },
       {
         slug: "facilities",
         nome: "Facilities",

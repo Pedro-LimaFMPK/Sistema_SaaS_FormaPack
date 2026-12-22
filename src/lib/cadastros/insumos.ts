@@ -18,14 +18,6 @@ export interface Insumo {
   grupo_id: string | null;
 }
 
-export interface FornecedorCompras {
-  id: string;
-  nome: string;
-  telefone_comercial: string | null;
-  emails_comercial: string[] | null;
-  insumo_fornecedores: { insumo: { nome: string | null } | null }[] | null;
-}
-
 export const semAcento = (t: string) =>
   t
     .normalize("NFD")
@@ -44,26 +36,10 @@ export function useInsumos() {
   });
 }
 
-export function useFornecedoresCompras() {
-  return useTabela<FornecedorCompras>("fornecedores", {
-    ordem: ["nome"],
-    somente: { ativo: true },
-    select:
-      "id, nome, telefone_comercial, emails_comercial, insumo_fornecedores(insumo:insumos(nome))",
-  });
-}
-
 /** "Plastificação › BOPP" para um tipo; só o nome para um grupo de primeiro nível. */
 export function caminhoGrupo(grupos: GrupoInsumo[], id: string | null): string | null {
   const g = grupos.find((x) => x.id === id);
   if (!g) return null;
   const pai = g.grupo_pai_id ? grupos.find((x) => x.id === g.grupo_pai_id) : null;
   return pai ? `${pai.nome} › ${g.nome}` : g.nome;
-}
-
-export function nomesInsumos(f: FornecedorCompras): string[] {
-  return (f.insumo_fornecedores ?? [])
-    .map((l) => l.insumo?.nome)
-    .filter((n): n is string => !!n)
-    .sort((a, b) => a.localeCompare(b, "pt-BR"));
 }
