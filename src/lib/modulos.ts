@@ -114,7 +114,7 @@ export const MODULOS: Modulo[] = [
       {
         slug: "insumos",
         nome: "Insumos",
-        descricao: "Insumos por grupo e quem fornece cada um.",
+        descricao: "Insumos por grupo. Clique no grupo para ver o que há dentro.",
         origem: "planilha",
       },
       {
@@ -400,7 +400,7 @@ export const MODULOS: Modulo[] = [
       {
         slug: "insumos",
         nome: "Insumos",
-        descricao: "Insumos por grupo, com os fornecedores de cada um.",
+        descricao: "Insumos por grupo. Clique no grupo para ver o que há dentro.",
         origem: "planilha",
       },
       {

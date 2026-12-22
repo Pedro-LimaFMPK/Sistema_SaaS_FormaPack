@@ -16,7 +16,6 @@ export interface Insumo {
   nome: string | null;
   uso: string | null;
   grupo_id: string | null;
-  insumo_fornecedores: { fornecedor: { nome: string } | null }[] | null;
 }
 
 export interface FornecedorCompras {
@@ -41,7 +40,7 @@ export function useInsumos() {
   return useTabela<Insumo>("insumos", {
     ordem: ["nome"],
     somente: { ativo: true },
-    select: "id, nome, uso, grupo_id, insumo_fornecedores(fornecedor:fornecedores(nome))",
+    select: "id, nome, uso, grupo_id",
   });
 }
 
@@ -60,18 +59,6 @@ export function caminhoGrupo(grupos: GrupoInsumo[], id: string | null): string |
   if (!g) return null;
   const pai = g.grupo_pai_id ? grupos.find((x) => x.id === g.grupo_pai_id) : null;
   return pai ? `${pai.nome} › ${g.nome}` : g.nome;
-}
-
-/** Ids do grupo e dos tipos dentro dele (para filtrar "Plastificação" inteira). */
-export function idsDoGrupo(grupos: GrupoInsumo[], id: string): Set<string> {
-  return new Set([id, ...grupos.filter((g) => g.grupo_pai_id === id).map((g) => g.id)]);
-}
-
-export function nomesFornecedores(i: Insumo): string[] {
-  return (i.insumo_fornecedores ?? [])
-    .map((l) => l.fornecedor?.nome)
-    .filter((n): n is string => !!n)
-    .sort((a, b) => a.localeCompare(b, "pt-BR"));
 }
 
 export function nomesInsumos(f: FornecedorCompras): string[] {
