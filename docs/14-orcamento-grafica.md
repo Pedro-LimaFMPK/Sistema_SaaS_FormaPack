@@ -97,10 +97,17 @@ Os campos da ficha usam os nomes do arquivo antigo (FICHAORC.DBF), para manter a
 - **Acabamentos:** a laminação sugere um plástico e o verniz sugere um verniz. Hot stamping, relevo e gofragem já vêm marcados. Cartucho já vem com corte e vinco e colagem automática.
 - Tudo pode ser mudado na tela.
 
+## PDF
+
+O botão **Gerar PDF** da tela do orçamento tem duas opções, geradas no navegador com jsPDF (`src/lib/orcamento/pdf.ts`, textos em `documento.ts`):
+- **Proposta para o cliente:** cliente, produto (papel, impressão e acabamentos em palavras simples), preço, outras quantidades e condições. Não mostra custo nem margem. Se houver preço negociado, é ele que vai no PDF.
+- **Relatório interno:** a proposta mais a folha, as unidades por folha, a máquina, o custo de cada etapa, o mark-up item a item, a conta do fator e os avisos. Todas as páginas levam "uso interno".
+
+Os impostos citados na proposta são os encargos do mark-up com percentual, menos a comissão. A condição de pagamento vem do cadastro do cliente; se estiver vazia, vem dos prazos do mark-up.
+
 ## Pendências
 
 Registradas na D-035:
-- PDF para o cliente;
 - permissão para mudar o mark-up de um orçamento;
 - levar o preço aprovado ao pedido;
 - ligar cada etapa ao seu equipamento em `equipamentos`;

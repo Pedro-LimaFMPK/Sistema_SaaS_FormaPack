@@ -1,7 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, ArrowLeft, Calculator, Plus, RefreshCw, Save, Trash2 } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  Calculator,
+  FileDown,
+  Plus,
+  RefreshCw,
+  Save,
+  Trash2,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Card, CardDescricao, CardTitulo } from "@/components/ds/Card";
 import { DialogoFormulario } from "@/components/ds/DialogoFormulario";
@@ -12,6 +21,12 @@ import { Pagina } from "@/components/layout/Pagina";
 import { CampoNumero, fmt } from "@/components/orcamento/CampoNumero";
 import { Linha } from "@/components/orcamento/TelaCadastroOrcamento";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { SelectNativo } from "@/components/ui/select-nativo";
 import { Textarea } from "@/components/ui/textarea";
@@ -44,6 +59,7 @@ import {
   quantidadesDoItem,
   type ComponenteOrcamento,
 } from "@/lib/orcamento/sod";
+import type { TipoPdf } from "@/lib/orcamento/pdf";
 import { MODO_PREVIA } from "@/lib/previa";
 import { getRequestFn } from "@/lib/s1/requests.functions";
 import type { PackagingRequest, RequestItem } from "@/lib/s1/requests";
@@ -174,6 +190,7 @@ function Editor({
   const [sujo, setSujo] = useState(!salvo);
   const [salvando, setSalvando] = useState(false);
   const [mkAberto, setMkAberto] = useState(false);
+  const [gerandoPdf, setGerandoPdf] = useState(false);
 
   useEffect(() => {
     const aviso = (ev: BeforeUnloadEvent) => {
@@ -265,6 +282,33 @@ function Editor({
     }
   }
 
+  async function pdf(tipo: TipoPdf) {
+    if (!e.quantidade) return void toast.error("Informe a quantidade antes de gerar o PDF.");
+    setGerandoPdf(true);
+    try {
+      const { gerarPdfOrcamento } = await import("@/lib/orcamento/pdf");
+      await gerarPdfOrcamento(
+        {
+          req,
+          item,
+          nomeItem: nomeDoItem(item),
+          entradas: e,
+          totais: t,
+          tabelaQtd,
+          numero,
+          materiais: precos.materiais,
+          avisos,
+        },
+        tipo,
+      );
+      if (sujo) toast.info("PDF gerado. Lembre de salvar o orçamento para guardar estes valores.");
+    } catch (err) {
+      toast.error(textoErro(err));
+    } finally {
+      setGerandoPdf(false);
+    }
+  }
+
   const comp = e.componentes[ativo] ?? e.componentes[0]!;
   const cliente = req.client?.nomeFantasia || req.client?.name || "Cliente";
 
@@ -285,6 +329,22 @@ function Editor({
             <RefreshCw aria-hidden />
             Recalcular preços
           </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" disabled={gerandoPdf}>
+                <FileDown aria-hidden />
+                {gerandoPdf ? "Gerando PDF…" : "Gerar PDF"}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onSelect={() => void pdf("cliente")}>
+                Proposta para o cliente
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => void pdf("interno")}>
+                Relatório interno (com custos e margem)
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <Button variant="destaque" onClick={salvar} disabled={salvando}>
             <Save aria-hidden />
             {salvando ? "Salvando…" : "Salvar orçamento"}
