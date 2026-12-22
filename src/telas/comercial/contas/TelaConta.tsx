@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SelectNativo } from "@/components/ui/select-nativo";
 import { formatCNPJ } from "@/lib/s1/client-mapping";
-import { brl } from "@/lib/s1/orcamento-calc";
+import { brl } from "@/lib/s1/formatos";
 import { formatSodId, type RequestStatus } from "@/lib/s1/requests";
 import type { PropsDetalhe } from "@/telas/registro";
 import { Aviso, SeloStatusPedido } from "../orcamentos-pedidos/comum";

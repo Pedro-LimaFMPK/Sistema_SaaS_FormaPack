@@ -167,6 +167,11 @@
 **Pendente:** esconder o item "Pagamentos" do menu para quem não tem acesso (hoje a tela mostra "Acesso restrito"); setores `pcp`, `compras` e `financeiro` a cadastrar.
 **Motivo:** o Financeiro saber o que pagar primeiro quando o material é urgente.
 
+## D-034 · 22/12/2026 · Pedro
+**Decisão:** o orçamento portado do S1 sai do sistema para entrar um **novo sistema de orçamentos**, preparado por Pedro em outra conversa do Claude. O Júlio liberou a área.
+**Consequências:** retirados a lista e a tela de orçamento, o motor de cálculo (`orcamento-calc`), o markup divisor, a alocação de máquinas na tela do orçamento e os 3 PDFs do orçamento; a seção Comercial › Orçamentos mostra "Em construção"; os botões "Gerar orçamento"/"Orçamento" da S.O.D. foram tirados. Ficam: a tabela `orcamentos` (vazia em 22/12/2026), a leitura dela para o Gerenciamento de Contas, `brl`/`parseQuantities` (`src/lib/s1/formatos.ts`), o catálogo antigo de substratos para S.O.D. antigas (`substratos-legado.ts`), Pedidos e a S.O.D. Pontos de encaixe do novo sistema: `docs/13-estado-do-sistema.md`.
+**Motivo:** substituir a lógica de orçamento pela versão nova, sem quebrar Contas, Pedidos e S.O.D.
+
 ---
 
 ## Prompt padrão de fim de conversa

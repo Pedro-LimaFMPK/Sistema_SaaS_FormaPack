@@ -17,7 +17,7 @@ import { Field } from "@/components/ds/Field";
 import { Selo } from "@/components/ds/Selo";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { brl } from "@/lib/s1/orcamento-calc";
+import { brl } from "@/lib/s1/formatos";
 import { registrarMotivoPerdaFn } from "@/lib/s1/requests.functions";
 import { STATUSES, formatSodId, type PackagingRequest } from "@/lib/s1/requests";
 import { cn } from "@/lib/utils";

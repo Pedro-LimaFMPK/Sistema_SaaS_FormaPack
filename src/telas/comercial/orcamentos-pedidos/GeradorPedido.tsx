@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { SelectNativo } from "@/components/ui/select-nativo";
 import { Textarea } from "@/components/ui/textarea";
 import { syncClientMasterFn } from "@/lib/s1/clients.functions";
-import { brl, parseQuantities } from "@/lib/s1/orcamento-calc";
+import { brl, parseQuantities } from "@/lib/s1/formatos";
 import { calcEntrada } from "@/lib/s1/pedido-entrada";
 import { saveRequestFn } from "@/lib/s1/requests.functions";
 import {

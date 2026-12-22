@@ -7,7 +7,7 @@ import { DataTable, type Coluna } from "@/components/ds/DataTable";
 import { DialogoConfirmar } from "@/components/ds/DialogoFormulario";
 import { Pagina } from "@/components/layout/Pagina";
 import { Button } from "@/components/ui/button";
-import { brl } from "@/lib/s1/orcamento-calc";
+import { brl } from "@/lib/s1/formatos";
 import { generatePedidoPDF } from "@/lib/s1/pedido-pdf";
 import { deletePedidoFn, saveRequestFn } from "@/lib/s1/requests.functions";
 import { PEDIDO_STATUSES, type PackagingRequest, type PedidoStatus } from "@/lib/s1/requests";

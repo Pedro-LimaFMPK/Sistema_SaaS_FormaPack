@@ -4,7 +4,6 @@ import { useServerFn } from "@tanstack/react-start";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
-  Calculator,
   ChevronDown,
   ChevronsDownUp,
   ChevronsUpDown,
@@ -790,16 +789,7 @@ function CartaoItem({
             {aberto ? <EyeOff aria-hidden /> : <Eye aria-hidden />}
             {aberto ? "Ocultar" : "Ver detalhes"}
           </Button>
-          {item.engineering?.concluida ? (
-            <Button asChild variant="secondary" size="sm">
-              <a
-                href={`/comercial/orcamentos/${encodeURIComponent(requestId)}?item=${encodeURIComponent(item.itemId)}`}
-              >
-                <Calculator aria-hidden />
-                Gerar orçamento
-              </a>
-            </Button>
-          ) : null}
+          {/* "Gerar orçamento" volta com o novo sistema de orçamentos (D-034). */}
           {podeEditar ? (
             <>
               <Button variant="outline" size="sm" onClick={aoEditar}>

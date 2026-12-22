@@ -17,7 +17,7 @@ import { Pagina } from "@/components/layout/Pagina";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SelectNativo } from "@/components/ui/select-nativo";
-import { brl } from "@/lib/s1/orcamento-calc";
+import { brl } from "@/lib/s1/formatos";
 import type { PropsTela } from "@/telas/registro";
 import { Aviso } from "../orcamentos-pedidos/comum";
 import {

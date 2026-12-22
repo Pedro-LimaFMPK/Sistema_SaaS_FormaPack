@@ -11,7 +11,7 @@ import { Interruptor } from "@/components/ds/Interruptor";
 import { useRecarregar } from "@/lib/cadastros/dados";
 import { chaveNome, type Representante } from "@/lib/cadastros/representantes";
 import { exigirBanco, mensagemErro, numeroOuNulo, textoErro, vazioParaNulo } from "@/lib/gravacao";
-import { brl } from "@/lib/s1/orcamento-calc";
+import { brl } from "@/lib/s1/formatos";
 import { useRepresentantes } from "./SeletorRepresentante";
 
 /**

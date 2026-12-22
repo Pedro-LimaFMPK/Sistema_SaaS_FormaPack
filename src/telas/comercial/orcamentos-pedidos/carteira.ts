@@ -4,9 +4,20 @@
  * partir das S.O.D. (`requests`) e dos orçamentos salvos.
  */
 import { MODELS } from "@/lib/s1/pricing";
-import type { PackagingRequest, RequestItem, RequestStatus } from "@/lib/s1/requests";
+import {
+  getEngineeringComponents,
+  type PackagingRequest,
+  type RequestItem,
+  type RequestStatus,
+} from "@/lib/s1/requests";
 import type { ResumoOrcamento } from "./orcamentos.functions";
-import { itensElegiveis } from "./orcamento-tela";
+
+/** Itens da S.O.D. que podem ter orçamento: ficha técnica concluída ou com componentes. */
+export function itensElegiveis(req: PackagingRequest | null | undefined): RequestItem[] {
+  return (req?.items ?? []).filter(
+    (x) => !!x && (x.engineering?.concluida || getEngineeringComponents(x.engineering).length > 0),
+  );
+}
 
 export const nomeDoItem = (it: RequestItem, i?: number) =>
   it.nomeProduto?.trim() ||

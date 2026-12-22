@@ -18,7 +18,6 @@ import {
   Repeat,
   Search,
   Trash2,
-  Calculator,
   Zap,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -528,7 +527,6 @@ function AcoesLinha({
 }) {
   const [pdf, setPdf] = useState(false);
   const anexos = totalAnexos(req);
-  const fichaConcluida = req.items.find((it) => it.engineering?.concluida);
   return (
     <div className="flex items-center justify-end gap-1 whitespace-nowrap">
       <Button
@@ -572,21 +570,7 @@ function AcoesLinha({
           {anexos}
         </Button>
       ) : null}
-      {fichaConcluida ? (
-        <Button
-          asChild
-          variant="secondary"
-          size="sm"
-          title="Abrir calculadora de orçamento (ficha concluída)"
-        >
-          <a
-            href={`/comercial/orcamentos/${encodeURIComponent(req.id)}?item=${encodeURIComponent(fichaConcluida.itemId)}`}
-          >
-            <Calculator aria-hidden />
-            Orçamento
-          </a>
-        </Button>
-      ) : null}
+      {/* Botão "Orçamento" volta com o novo sistema de orçamentos (D-034). */}
       <Button variant="outline" size="sm" title="Duplicar solicitação" onClick={aoDuplicar}>
         <Copy aria-hidden />
         Duplicar

@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SelectNativo } from "@/components/ui/select-nativo";
 import { Textarea } from "@/components/ui/textarea";
-import { brl } from "@/lib/s1/orcamento-calc";
+import { brl } from "@/lib/s1/formatos";
 import { calcEntrada } from "@/lib/s1/pedido-entrada";
 import { generatePedidoPDF, pedidoTotals } from "@/lib/s1/pedido-pdf";
 import { FINISHINGS, MATERIALS, MODELS } from "@/lib/s1/pricing";

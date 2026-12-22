@@ -1,5 +1,7 @@
 # Porte — Orçamentos, Pedidos, Contas e Métricas (Frente B)
 
+> **22/12/2026 (D-034):** a parte de **orçamento** deste porte foi retirada para entrar o novo sistema de orçamentos. Pedidos, Contas e Métricas continuam. Ver `docs/13-estado-do-sistema.md`.
+
 Módulo Comercial. Origem: S1 (formapackorc). Código em `src/telas/comercial/orcamentos-pedidos/`,
 registro em `src/telas/comercial/orcamentos-pedidos.registro.ts`.
 

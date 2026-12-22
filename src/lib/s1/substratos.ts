@@ -1,7 +1,7 @@
 /** Porte de S1 src/lib/substratos.ts (aplicações como slugs do cadastro v2). */
 import { queryOptions } from "@tanstack/react-query";
 import { lerTabela } from "@/lib/cadastros/dados";
-import { BUDGET_SUBSTRATES } from "./orcamento-calc";
+import { BUDGET_SUBSTRATES } from "./substratos-legado";
 
 export interface Substrato {
   id: string;
