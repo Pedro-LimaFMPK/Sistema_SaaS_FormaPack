@@ -48,6 +48,8 @@ export interface Solicitacao {
 export interface PermissoesCompras {
   gerir: boolean;
   ver_todas: boolean;
+  /** Vê o valor das compras: PCP, Compras ou Financeiro com cargo de coordenação+ (D-032). */
+  ver_valores: boolean;
   usuario: string | null;
 }
 

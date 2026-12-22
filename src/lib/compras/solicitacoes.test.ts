@@ -40,9 +40,24 @@ const base = {
   cancelado_em: null,
 } as Solicitacao;
 
-const dono: PermissoesCompras = { gerir: false, ver_todas: false, usuario: "dono" };
-const compras: PermissoesCompras = { gerir: true, ver_todas: true, usuario: "outro" };
-const gestor: PermissoesCompras = { gerir: false, ver_todas: true, usuario: "gestor" };
+const dono: PermissoesCompras = {
+  gerir: false,
+  ver_todas: false,
+  ver_valores: false,
+  usuario: "dono",
+};
+const compras: PermissoesCompras = {
+  gerir: true,
+  ver_todas: true,
+  ver_valores: true,
+  usuario: "outro",
+};
+const gestor: PermissoesCompras = {
+  gerir: false,
+  ver_todas: true,
+  ver_valores: false,
+  usuario: "gestor",
+};
 
 describe("status", () => {
   it("segue a ordem e para no finalizado", () => {

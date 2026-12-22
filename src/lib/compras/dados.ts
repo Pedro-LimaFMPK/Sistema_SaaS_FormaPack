@@ -3,7 +3,34 @@ import { MODO_PREVIA } from "@/lib/previa";
 import { supabase } from "@/lib/supabase/client";
 import type { PermissoesCompras, Solicitacao } from "./solicitacoes";
 
-const SELECT = "*, insumo:insumos(nome, grupo_id), fornecedor:fornecedores(nome)";
+/**
+ * Colunas lidas (sem `*`): o valor da compra é restrito (D-032) e não pode ser lido
+ * direto da tabela; vem de `valores_solicitacoes_compra`, que devolve vazio para quem
+ * não é de PCP, Compras ou Financeiro com cargo de coordenação para cima.
+ */
+const SELECT = [
+  "id, numero, tipo, insumo_id, descricao, quantidade, unidade, medida, tem_os, numero_os",
+  "prioridade, data_ideal, observacao, status, fornecedor_id, fornecedor_outro",
+  "motivo_cancelamento, solicitante_id, solicitante_nome, created_at, aprovado_em",
+  "finalizado_em, cancelado_em",
+  "insumo:insumos(nome, grupo_id), fornecedor:fornecedores(nome)",
+].join(", ");
+
+/** Junta o valor de cada solicitação, para quem pode ver; os demais ficam sem valor. */
+async function comValores(linhas: Solicitacao[]): Promise<Solicitacao[]> {
+  if (!linhas.length) return linhas;
+  const { data, error } = await supabase().rpc("valores_solicitacoes_compra", {
+    ids: linhas.map((l) => l.id),
+  });
+  if (error) throw error;
+  const valores = new Map(
+    ((data ?? []) as { id: string; valor_total: number | null }[]).map((v) => [
+      v.id,
+      v.valor_total === null ? null : Number(v.valor_total),
+    ]),
+  );
+  return linhas.map((l) => ({ ...l, valor_total: valores.get(l.id) ?? null }));
+}
 
 /** Quem pode gerir (Compras) e quem vê todas (gestor, admin, Compras): decide o banco. */
 export function usePermissoesCompras() {
@@ -11,7 +38,7 @@ export function usePermissoesCompras() {
     queryKey: ["compras", "permissoes"],
     staleTime: 5 * 60_000,
     queryFn: async (): Promise<PermissoesCompras> => {
-      if (MODO_PREVIA) return { gerir: true, ver_todas: true, usuario: null };
+      if (MODO_PREVIA) return { gerir: true, ver_todas: true, ver_valores: true, usuario: null };
       const { data, error } = await supabase().rpc("minhas_permissoes_compras");
       if (error) throw error;
       return data as PermissoesCompras;
@@ -31,7 +58,7 @@ export function useSolicitacoes() {
         .order("created_at", { ascending: false })
         .limit(2000);
       if (error) throw error;
-      return (data ?? []) as unknown as Solicitacao[];
+      return comValores((data ?? []) as unknown as Solicitacao[]);
     },
   });
 }
@@ -47,7 +74,9 @@ export function useSolicitacao(id: string) {
         .eq("id", id)
         .maybeSingle();
       if (error) throw error;
-      return data as unknown as Solicitacao | null;
+      if (!data) return null;
+      const [s] = await comValores([data as unknown as Solicitacao]);
+      return s ?? null;
     },
   });
 }

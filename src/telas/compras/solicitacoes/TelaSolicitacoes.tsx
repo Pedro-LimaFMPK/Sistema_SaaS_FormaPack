@@ -87,7 +87,16 @@ export default function TelaSolicitacoes({ modulo, secao }: PropsTela) {
     ...(perm.data?.ver_todas
       ? [{ chave: "quem", titulo: "Solicitante", valor: (s: Solicitacao) => s.solicitante_nome }]
       : []),
-    { chave: "valor", titulo: "Valor", numero: true, valor: (s) => moeda(s.valor_total) },
+    ...(perm.data?.ver_valores
+      ? [
+          {
+            chave: "valor",
+            titulo: "Valor",
+            numero: true,
+            valor: (s: Solicitacao) => moeda(s.valor_total),
+          },
+        ]
+      : []),
     { chave: "aberta", titulo: "Aberta em", valor: (s) => dataHora(s.created_at) },
     { chave: "ideal", titulo: "Data ideal", valor: (s) => dataSimples(s.data_ideal) },
   ];

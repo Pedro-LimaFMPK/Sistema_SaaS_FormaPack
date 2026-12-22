@@ -222,9 +222,11 @@ export default function TelaSolicitacao({ modulo, secao, id }: PropsDetalhe) {
             <LinhaResumo rotulo="Fornecedor">
               {nomeFornecedor(s) ?? "Ainda não definido"}
             </LinhaResumo>
-            <LinhaResumo rotulo="Valor total da compra">
-              {moeda(s.valor_total) ?? "Ainda não definido"}
-            </LinhaResumo>
+            {perm.data?.ver_valores ? (
+              <LinhaResumo rotulo="Valor total da compra">
+                {moeda(s.valor_total) ?? "Ainda não definido"}
+              </LinhaResumo>
+            ) : null}
             <LinhaResumo rotulo="Solicitante">{s.solicitante_nome}</LinhaResumo>
             <LinhaResumo rotulo="Tipo">{ROTULO_TIPO[s.tipo]}</LinhaResumo>
             <div className="sm:col-span-2">

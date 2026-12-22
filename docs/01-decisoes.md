@@ -156,6 +156,11 @@
 **Pendente:** ao mover para Finalizado, o Almoxarifado dará entrada do item no estoque de insumos (estoque ainda não construído); Financeiro e Almoxarifado movendo os status deles quando houver setores de usuário; vários produtos por solicitação (Pedro avaliando); ligar o número da O.S. à tabela de O.S. quando existir; entrada e saída de insumos.
 **Motivo:** organizar as compras da fábrica com responsável, prazo e histórico de cada pedido.
 
+## D-032 · 22/12/2026 · Pedro
+**Decisão:** o valor das compras é restrito. Só veem o valor o administrador e quem é do setor **PCP, Compras ou Financeiro** com cargo de **coordenação para cima** (papel gestor). Os demais veem a solicitação sem o valor.
+**Consequências:** a coluna `valor_total` de `solicitacoes_compra` não é lida pela tabela por nenhum usuário; quem pode lê pela função `valores_solicitacoes_compra` (migração 20261222160000). Coluna nova nessa tabela precisa entrar no GRANT de colunas. Setores esperados com os identificadores `pcp`, `compras` e `financeiro`; enquanto não houver setores de usuário, só o administrador vê (e hoje todos são administradores, D-024).
+**Motivo:** proteger a imagem financeira da empresa e evitar comentários sobre valores de compra.
+
 ---
 
 ## Prompt padrão de fim de conversa
