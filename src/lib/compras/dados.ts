@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { MODO_PREVIA } from "@/lib/previa";
 import { supabase } from "@/lib/supabase/client";
-import type { PermissoesCompras, Solicitacao } from "./solicitacoes";
+import { ordenarPagamentos, type PermissoesCompras, type Solicitacao } from "./solicitacoes";
 
 /**
  * Colunas lidas (sem `*`): o valor da compra é restrito (D-032) e não pode ser lido
@@ -12,7 +12,7 @@ const SELECT = [
   "id, numero, tipo, insumo_id, descricao, quantidade, unidade, medida, tem_os, numero_os",
   "prioridade, data_ideal, observacao, status, fornecedor_id, fornecedor_outro",
   "motivo_cancelamento, solicitante_id, solicitante_nome, created_at, aprovado_em",
-  "finalizado_em, cancelado_em",
+  "finalizado_em, cancelado_em, ordem_pagamento",
   "insumo:insumos(nome, grupo_id), fornecedor:fornecedores(nome)",
 ].join(", ");
 
@@ -38,7 +38,15 @@ export function usePermissoesCompras() {
     queryKey: ["compras", "permissoes"],
     staleTime: 5 * 60_000,
     queryFn: async (): Promise<PermissoesCompras> => {
-      if (MODO_PREVIA) return { gerir: true, ver_todas: true, ver_valores: true, usuario: null };
+      if (MODO_PREVIA)
+        return {
+          gerir: true,
+          ver_todas: true,
+          ver_valores: true,
+          ver_pagamentos: true,
+          priorizar_pagamentos: true,
+          usuario: null,
+        };
       const { data, error } = await supabase().rpc("minhas_permissoes_compras");
       if (error) throw error;
       return data as PermissoesCompras;
@@ -59,6 +67,24 @@ export function useSolicitacoes() {
         .limit(2000);
       if (error) throw error;
       return comValores((data ?? []) as unknown as Solicitacao[]);
+    },
+  });
+}
+
+/** O que aguarda pagamento (o banco libera para PCP, Compras e Financeiro), já na ordem. */
+export function usePagamentos(liberado: boolean) {
+  return useQuery({
+    queryKey: ["compras", "solicitacoes", "pagamentos"],
+    enabled: liberado,
+    queryFn: async (): Promise<Solicitacao[]> => {
+      if (MODO_PREVIA) return [];
+      const { data, error } = await supabase()
+        .from("solicitacoes_compra")
+        .select(SELECT)
+        .eq("status", "aguardando_pagamento")
+        .limit(2000);
+      if (error) throw error;
+      return ordenarPagamentos(await comValores((data ?? []) as unknown as Solicitacao[]));
     },
   });
 }

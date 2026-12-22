@@ -10,6 +10,7 @@ const nova = () => import("./solicitacoes/TelaNovaSolicitacao");
 export default {
   secoes: {
     solicitacoes: lazy(() => import("./solicitacoes/TelaSolicitacoes")),
+    pagamentos: lazy(() => import("./solicitacoes/TelaPagamentos")),
     substratos: lazy(() => nova().then((m) => ({ default: m.TelaSolicitarSubstratos }))),
     facilities: lazy(() => nova().then((m) => ({ default: m.TelaSolicitarFacilities }))),
   },

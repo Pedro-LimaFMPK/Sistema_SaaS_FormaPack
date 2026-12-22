@@ -3,7 +3,9 @@ import {
   RASCUNHO_VAZIO,
   dataSimples,
   pedeFornecedor,
+  lerOrdem,
   lerQuantidade,
+  ordenarPagamentos,
   moeda,
   paraBanco,
   podeAvancar,
@@ -44,18 +46,24 @@ const dono: PermissoesCompras = {
   gerir: false,
   ver_todas: false,
   ver_valores: false,
+  ver_pagamentos: false,
+  priorizar_pagamentos: false,
   usuario: "dono",
 };
 const compras: PermissoesCompras = {
   gerir: true,
   ver_todas: true,
   ver_valores: true,
+  ver_pagamentos: true,
+  priorizar_pagamentos: true,
   usuario: "outro",
 };
 const gestor: PermissoesCompras = {
   gerir: false,
   ver_todas: true,
   ver_valores: false,
+  ver_pagamentos: false,
+  priorizar_pagamentos: false,
   usuario: "gestor",
 };
 
@@ -92,6 +100,32 @@ describe("quem pode", () => {
     expect(podeCancelar(base, gestor)).toBe(false);
     expect(podeAvancar({ ...base, status: "finalizado" }, compras)).toBe(false);
     expect(podeCancelar({ ...base, status: "cancelado" }, compras)).toBe(false);
+  });
+});
+
+describe("pagamentos", () => {
+  it("ordem 0 primeiro, empates pela data ideal, sem ordem por último", () => {
+    const s = (id: string, ordem: number | null, ideal: string | null) =>
+      ({ ...base, id, ordem_pagamento: ordem, data_ideal: ideal }) as Solicitacao;
+    const lista = [
+      s("semOrdem", null, "2026-12-01"),
+      s("um", 1, null),
+      s("zeroTarde", 0, "2026-12-30"),
+      s("zeroCedo", 0, "2026-12-24"),
+    ];
+    expect(ordenarPagamentos(lista).map((x) => x.id)).toEqual([
+      "zeroCedo",
+      "zeroTarde",
+      "um",
+      "semOrdem",
+    ]);
+  });
+  it("lê a ordem digitada", () => {
+    expect(lerOrdem("")).toBeNull();
+    expect(lerOrdem(" 0 ")).toBe(0);
+    expect(lerOrdem("12")).toBe(12);
+    expect(lerOrdem("-1")).toBeUndefined();
+    expect(lerOrdem("1,5")).toBeUndefined();
   });
 });
 

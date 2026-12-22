@@ -34,6 +34,8 @@ export interface Solicitacao {
   fornecedor_outro: string | null;
   /** Valor total da compra, informado por Compras com o fornecedor. */
   valor_total: number | null;
+  /** Ordem de pagamento: 0 paga primeiro; vários itens podem ter o mesmo número. */
+  ordem_pagamento: number | null;
   motivo_cancelamento: string | null;
   solicitante_id: string;
   solicitante_nome: string | null;
@@ -50,6 +52,10 @@ export interface PermissoesCompras {
   ver_todas: boolean;
   /** Vê o valor das compras: PCP, Compras ou Financeiro com cargo de coordenação+ (D-032). */
   ver_valores: boolean;
+  /** Acessa a tela Pagamentos: PCP, Compras e Financeiro (D-033). */
+  ver_pagamentos: boolean;
+  /** Define a ordem de pagamento: PCP e Compras (D-033). */
+  priorizar_pagamentos: boolean;
   usuario: string | null;
 }
 
@@ -219,6 +225,25 @@ export const nomeProduto = (s: Solicitacao) =>
 export function textoQuantidade(q: number, unidade: string, medida?: string | null) {
   const n = q.toLocaleString("pt-BR", { maximumFractionDigits: 3 });
   return `${n} ${unidade}${medida ? ` · ${medida}` : ""}`;
+}
+
+/** Ordem de pagamento: menor número primeiro, sem ordem por último; empate pela data ideal e abertura. */
+export function ordenarPagamentos(lista: Solicitacao[]): Solicitacao[] {
+  const ordem = (s: Solicitacao) => s.ordem_pagamento ?? Number.POSITIVE_INFINITY;
+  const ideal = (s: Solicitacao) => s.data_ideal ?? "9999-12-31";
+  return [...lista].sort(
+    (a, b) =>
+      ordem(a) - ordem(b) ||
+      ideal(a).localeCompare(ideal(b)) ||
+      a.created_at.localeCompare(b.created_at),
+  );
+}
+
+/** Campo de ordem: vazio → sem ordem; inteiro ≥ 0; outro → inválido (undefined). */
+export function lerOrdem(t: string): number | null | undefined {
+  const s = t.trim();
+  if (!s) return null;
+  return /^\d+$/.test(s) ? Number(s) : undefined;
 }
 
 /** R$ 1.234,56; nulo → null. */

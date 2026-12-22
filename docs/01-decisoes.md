@@ -161,6 +161,12 @@
 **Consequências:** a coluna `valor_total` de `solicitacoes_compra` não é lida pela tabela por nenhum usuário; quem pode lê pela função `valores_solicitacoes_compra` (migração 20261222160000). Coluna nova nessa tabela precisa entrar no GRANT de colunas. Setores esperados com os identificadores `pcp`, `compras` e `financeiro`; enquanto não houver setores de usuário, só o administrador vê (e hoje todos são administradores, D-024).
 **Motivo:** proteger a imagem financeira da empresa e evitar comentários sobre valores de compra.
 
+## D-033 · 22/12/2026 · Pedro
+**Decisão:** Compras ganha a tela **Pagamentos**: tudo que está em "Aguardando pagamento", na **ordem de pagamento** definida por PCP ou Compras (0 paga primeiro, depois 1, 2…; vários itens podem ter o mesmo número; sem ordem vai para o fim; empate pela data ideal). O Financeiro vê a lista para saber o que pagar primeiro.
+**Acesso:** só PCP, Compras e Financeiro (e administrador) abrem a tela e veem essas solicitações; só PCP e Compras mudam a ordem, e só enquanto aguarda pagamento. O valor segue a D-032 (coordenação para cima). Regras no banco: migração 20261222200000.
+**Pendente:** esconder o item "Pagamentos" do menu para quem não tem acesso (hoje a tela mostra "Acesso restrito"); setores `pcp`, `compras` e `financeiro` a cadastrar.
+**Motivo:** o Financeiro saber o que pagar primeiro quando o material é urgente.
+
 ---
 
 ## Prompt padrão de fim de conversa

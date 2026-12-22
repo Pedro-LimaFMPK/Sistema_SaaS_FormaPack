@@ -112,6 +112,12 @@ export const MODULOS: Modulo[] = [
         origem: "novo",
       },
       {
+        slug: "pagamentos",
+        nome: "Pagamentos",
+        descricao: "O que aguarda pagamento, na ordem definida por PCP e Compras.",
+        origem: "novo",
+      },
+      {
         slug: "substratos",
         nome: "Substratos",
         descricao: "Solicite insumo para a produção.",
