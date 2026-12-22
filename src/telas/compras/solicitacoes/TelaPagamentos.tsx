@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { Lock } from "lucide-react";
+import { ChevronDown, ChevronUp, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { DataTable, type Coluna } from "@/components/ds/DataTable";
 import { EstadoVazio } from "@/components/ds/EstadoVazio";
 import { Pagina } from "@/components/layout/Pagina";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { semAcento } from "@/lib/cadastros/insumos";
 import {
@@ -56,6 +57,7 @@ export default function TelaPagamentos({ modulo, secao }: PropsTela) {
   }
 
   const priorizar = !!perm.data?.priorizar_pagamentos;
+  const maiorOrdem = Math.max(-1, ...(q.data ?? []).map((x) => x.ordem_pagamento ?? -1));
   const colunas: Coluna<Solicitacao>[] = [
     {
       chave: "ordem",
@@ -63,7 +65,7 @@ export default function TelaPagamentos({ modulo, secao }: PropsTela) {
       numero: true,
       valor: (s) =>
         priorizar ? (
-          <CampoOrdem s={s} />
+          <CampoOrdem s={s} maiorOrdem={maiorOrdem} />
         ) : (
           <span className="num">{s.ordem_pagamento ?? "Sem ordem"}</span>
         ),
@@ -156,21 +158,20 @@ export default function TelaPagamentos({ modulo, secao }: PropsTela) {
   );
 }
 
-/** Ordem editável na própria linha: grava ao sair do campo ou com Enter. */
-function CampoOrdem({ s }: { s: Solicitacao }) {
+/**
+ * Ordem editável na própria linha: setas para subir (paga antes) e descer (paga
+ * depois), ou digitar o número e sair do campo / Enter. Sem ordem + subir = entra
+ * logo depois do último item com ordem.
+ */
+function CampoOrdem({ s, maiorOrdem }: { s: Solicitacao; maiorOrdem: number }) {
   const recarregar = useRecarregarSolicitacoes();
-  const inicial = s.ordem_pagamento === null ? "" : String(s.ordem_pagamento);
+  const atual = s.ordem_pagamento;
+  const inicial = atual === null ? "" : String(atual);
   const [texto, setTexto] = useState(inicial);
   const [salvando, setSalvando] = useState(false);
 
-  async function gravar() {
-    if (texto === inicial) return;
-    const ordem = lerOrdem(texto);
-    if (ordem === undefined) {
-      toast.error("A ordem é um número inteiro: 0, 1, 2…");
-      setTexto(inicial);
-      return;
-    }
+  async function gravar(ordem: number | null) {
+    if (ordem === atual) return setTexto(inicial);
     setSalvando(true);
     try {
       const { error } = await exigirBanco()
@@ -182,6 +183,7 @@ function CampoOrdem({ s }: { s: Solicitacao }) {
         setTexto(inicial);
         return;
       }
+      setTexto(ordem === null ? "" : String(ordem));
       toast.success(
         ordem === null ? `Nº ${s.numero} sem ordem.` : `Nº ${s.numero} na ordem ${ordem}.`,
       );
@@ -194,21 +196,63 @@ function CampoOrdem({ s }: { s: Solicitacao }) {
     }
   }
 
+  function aoSair() {
+    if (texto === inicial) return;
+    const ordem = lerOrdem(texto);
+    if (ordem === undefined) {
+      toast.error("A ordem é um número inteiro: 0, 1, 2…");
+      setTexto(inicial);
+      return;
+    }
+    void gravar(ordem);
+  }
+
+  const subir = () => void gravar(atual === null ? maiorOrdem + 1 : atual - 1);
+  const descer = () => void gravar(atual === null ? null : atual + 1);
+  const parar = (e: React.SyntheticEvent) => e.stopPropagation();
+
   return (
-    <Input
-      aria-label={`Ordem de pagamento da solicitação ${s.numero}`}
-      inputMode="numeric"
-      placeholder="—"
-      className="ml-auto w-16 text-right num"
-      value={texto}
-      disabled={salvando}
-      onClick={(e) => e.stopPropagation()}
-      onKeyDown={(e) => {
-        e.stopPropagation();
-        if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-      }}
-      onChange={(e) => setTexto(e.target.value)}
-      onBlur={() => void gravar()}
-    />
+    <div className="flex items-center justify-end gap-1" onClick={parar}>
+      <Button
+        type="button"
+        variant="ghost"
+        size="sm"
+        className="w-8 px-0"
+        aria-label={`Subir a solicitação ${s.numero} na ordem (pagar antes)`}
+        title="Subir: pagar antes"
+        disabled={salvando || atual === 0}
+        onClick={subir}
+        onKeyDown={parar}
+      >
+        <ChevronUp aria-hidden />
+      </Button>
+      <Input
+        aria-label={`Ordem de pagamento da solicitação ${s.numero}`}
+        inputMode="numeric"
+        placeholder="—"
+        className="w-14 text-right num"
+        value={texto}
+        disabled={salvando}
+        onKeyDown={(e) => {
+          e.stopPropagation();
+          if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+        }}
+        onChange={(e) => setTexto(e.target.value)}
+        onBlur={aoSair}
+      />
+      <Button
+        type="button"
+        variant="ghost"
+        size="sm"
+        className="w-8 px-0"
+        aria-label={`Descer a solicitação ${s.numero} na ordem (pagar depois)`}
+        title="Descer: pagar depois"
+        disabled={salvando || atual === null}
+        onClick={descer}
+        onKeyDown={parar}
+      >
+        <ChevronDown aria-hidden />
+      </Button>
+    </div>
   );
 }
