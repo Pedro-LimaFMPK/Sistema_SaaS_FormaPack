@@ -110,15 +110,24 @@ export function TelaInsumos() {
           <span className="text-muted-foreground">{rotuloQtd(doGrupo.length)}</span>
         </div>
         {tipos.length ? (
-          tipos.map((t) => {
-            const itens = doGrupo.filter((i) => i.grupo_id === t.id);
-            return itens.length ? (
-              <section key={t.id} className="flex flex-col gap-2">
-                <h3 className="peso-titulo">{t.nome}</h3>
-                <ListaInsumos itens={itens} />
+          <>
+            {tipos.map((t) => {
+              const itens = doGrupo.filter((i) => i.grupo_id === t.id);
+              return itens.length ? (
+                <section key={t.id} className="flex flex-col gap-2">
+                  <h3 className="peso-titulo">{t.nome}</h3>
+                  <ListaInsumos itens={itens} />
+                </section>
+              ) : null;
+            })}
+            {/* Itens do grupo que não estão em nenhum tipo (ex.: Teflon no Hot Stamping) */}
+            {doGrupo.some((i) => i.grupo_id === aberto) ? (
+              <section className="flex flex-col gap-2">
+                <h3 className="peso-titulo">Outros</h3>
+                <ListaInsumos itens={doGrupo.filter((i) => i.grupo_id === aberto)} />
               </section>
-            ) : null;
-          })
+            ) : null}
+          </>
         ) : (
           <ListaInsumos itens={doGrupo} />
         )}

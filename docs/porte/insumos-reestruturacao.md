@@ -70,3 +70,7 @@ Hoje são fornecedores ligados só a um grupo. Proposta:
 
 - **Papel calibrado (Metalgamica):** é papel de calço da impressora, não substrato. Por ora não mexo; continua como está.
 - O campo de texto "insumos fornecidos" do fornecedor continua guardado; a lista oficial passa a vir das ligações insumo × fornecedor.
+
+## Ajuste de 22/12/2026 — Hot Stamping por fabricante
+
+No Hot Stamping o material é um código do fabricante (ex.: Crown XP77-260E, ouro). O grupo ganhou os tipos **Crown**, **Kurz** e **MP do Brasil** (migração 20261222170000). As "linhas" antigas (Linha Xp, Linha Sp, M816, MKC, WAP, Kurz — Diversos) ficaram embaixo do fabricante até a equipe cadastrar os códigos. Teflon fica no grupo, em "Outros".
