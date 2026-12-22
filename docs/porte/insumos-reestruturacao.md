@@ -73,6 +73,6 @@ Hoje são fornecedores ligados só a um grupo. Proposta:
 
 ## Ajuste de 22/12/2026 — Hot Stamping por fabricante
 
-No Hot Stamping o material é um código do fabricante (ex.: Crown XP77-260E, ouro). O grupo ganhou os tipos **Crown**, **Kurz** e **MP do Brasil** (migração 20261222170000). As "linhas" antigas (Linha Xp, Linha Sp, M816, MKC, WAP, Kurz — Diversos) ficaram embaixo do fabricante até a equipe cadastrar os códigos. Teflon fica no grupo, em "Outros".
+No Hot Stamping o material é um código do fabricante (ex.: Crown XP77-260E, ouro). O grupo ganhou os tipos **Crown**, **Kurz** e **MP do Brasil** (migração 20261222170000). As "linhas" antigas (Linha Xp, Linha Sp, M816, MKC, WAP, Kurz — Diversos) ficaram embaixo do fabricante até a equipe cadastrar os códigos. Teflon saiu do cadastro (não é insumo de hot stamping; migração 20261222190000).
 
 **Códigos de bobina (22/12/2026):** cada bobina é cadastrada pelo código e pela cor. Crown: XP77-260E — Ouro, XP77-100E — Prata, XP77-000E — Preto (migração 20261222180000); a "Linha Xp" ficou inativa. **Pendente:** lista de códigos da Crown (linha SP e outras cores), da MP do Brasil (M816, MKC, WAP) e da Kurz, para trocar as linhas genéricas.
